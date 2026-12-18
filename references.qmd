@@ -1,0 +1,13 @@
+---
+nocite: |
+  @berger1989, @fontolliet2018, @hayano2019, @heathers2014, @kawadasugimachi2015,
+  @laborde2017, @niewinski2025, @notarius1999, @rahman2011, @reyesdelpaso2013,
+  @sayegh2017, @shaffer2014, @zhang2002
+---
+
+# Referencias {.unnumbered}
+
+Marcadores de verificación en el campo `note` de cada entrada de `bib/references.bib`: **[TC]** texto completo leído, **[R]** solo resumen, **[S]** caracterizado por fuente secundaria y no recuperado.
+
+::: {#refs}
+:::

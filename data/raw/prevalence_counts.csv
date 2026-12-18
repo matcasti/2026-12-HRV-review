@@ -1,0 +1,24 @@
+query,filter,total_shown,year,annual_count,database,consulted_on
+"""heart rate variability""[tiab] AND ""sympathetic activity""[tiab]",2024-2026,235,2024,80,PubMed web,2026-12-07
+"""heart rate variability""[tiab] AND ""sympathetic activity""[tiab]",2024-2026,235,2025,91,PubMed web,2026-12-07
+"""heart rate variability""[tiab] AND ""sympathetic activity""[tiab]",2024-2026,235,2026,78,PubMed web,2026-12-07
+"""heart rate variability""[tiab]",none,30616,2024,1947,PubMed web,2026-12-07
+"""heart rate variability""[tiab]",none,30616,2025,2374,PubMed web,2026-12-07
+"""heart rate variability""[tiab]",none,30616,2026,2512,PubMed web,2026-12-07
+"""sympathovagal balance""[tiab]",2020-2026,341,2020,73,PubMed web,2026-12-07
+"""sympathovagal balance""[tiab]",2020-2026,341,2021,59,PubMed web,2026-12-07
+"""sympathovagal balance""[tiab]",2020-2026,341,2022,49,PubMed web,2026-12-07
+"""sympathovagal balance""[tiab]",2020-2026,341,2023,51,PubMed web,2026-12-07
+"""sympathovagal balance""[tiab]",2020-2026,341,2024,51,PubMed web,2026-12-07
+"""sympathovagal balance""[tiab]",2020-2026,341,2025,48,PubMed web,2026-12-07
+"""sympathovagal balance""[tiab]",2020-2026,341,2026,48,PubMed web,2026-12-07
+"(""LF/HF""[tiab]) AND (""sympathetic activity""[tiab])",2020-2026,117,2020,18,PubMed web,2026-12-07
+"(""LF/HF""[tiab]) AND (""sympathetic activity""[tiab])",2020-2026,117,2021,16,PubMed web,2026-12-07
+"(""LF/HF""[tiab]) AND (""sympathetic activity""[tiab])",2020-2026,117,2022,17,PubMed web,2026-12-07
+"(""LF/HF""[tiab]) AND (""sympathetic activity""[tiab])",2020-2026,117,2023,14,PubMed web,2026-12-07
+"(""LF/HF""[tiab]) AND (""sympathetic activity""[tiab])",2020-2026,117,2024,19,PubMed web,2026-12-07
+"(""LF/HF""[tiab]) AND (""sympathetic activity""[tiab])",2020-2026,117,2025,25,PubMed web,2026-12-07
+"(""LF/HF""[tiab]) AND (""sympathetic activity""[tiab])",2020-2026,117,2026,18,PubMed web,2026-12-07
+"SDNN[tiab] AND ""sympathetic""[tiab]",2024-2026,155,2024,50,PubMed web,2026-12-07
+"SDNN[tiab] AND ""sympathetic""[tiab]",2024-2026,155,2025,58,PubMed web,2026-12-07
+"SDNN[tiab] AND ""sympathetic""[tiab]",2024-2026,155,2026,53,PubMed web,2026-12-07

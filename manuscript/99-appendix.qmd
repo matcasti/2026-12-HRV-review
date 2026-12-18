@@ -1,0 +1,40 @@
+# Apéndice de transparencia {#sec-apendice}
+
+```{r}
+#| label: setup-appendix
+#| include: false
+source(here::here("R", "00-setup.R"))
+source(here::here("R", "01-load-data.R"))
+unretrieved <- load_unretrieved()
+```
+
+Todas las búsquedas se ejecutaron el 7 de diciembre de 2026.
+
+## Estudios no recuperables
+
+Cada fila es una celda faltante del conjunto de datos. Un lector con acceso institucional puede completarla y recomputar las síntesis sin rehacer la búsqueda.
+
+```{r}
+#| label: tbl-unretrieved
+#| tbl-cap: "Estudios no recuperados, su DOI, lo que falta y la prioridad."
+knitr::kable(unretrieved[order(factor(priority, levels = c("highest", "high", "medium", "low")))])
+```
+
+Tres estudios fueron **excluidos definitivamente** tras recuperarlos: Bootsma et al. (2003) no reporta HRV posterior al bloqueo, de modo que el dato no existe; Ng et al. (2009) administró los fármacos durante el ejercicio y sus registros son de recuperación, no de reposo estacionario; Jardine (2002) y Piccirillo (2009), citados habitualmente como evidencia humana, son en ovejas y perros respectivamente.
+
+## Consultas de búsqueda
+
+Las consultas de la auditoría de prevalencia están en `data/raw/prevalence_counts.csv` con sus conteos. Las cincuenta y una consultas de la verificación adversarial de novedad están en `search/queries-novelty.txt`. El protocolo completo, con criterios de inclusión y exclusión por corriente, está en `search/protocol.md`.
+
+## Dominios inalcanzables
+
+Bloqueados por el entorno de búsqueda: las API de Europe PMC, NCBI E-utilities, Semantic Scholar y arXiv, y los dominios `journals.physiology.org`, `ahajournals.org`, `sciencedirect.com`, parte de Wiley y Oxford University Press. Bloqueados por el sitio: la búsqueda de Semantic Scholar, CORE, la interfaz web de Europe PMC y la de bioRxiv, y las páginas de artículo individual de PubMed.
+
+La consecuencia más seria es que **no fue posible hacer búsqueda de citas hacia adelante** desde los trabajos precursores.
+
+## Entorno de cómputo
+
+```{r}
+#| label: session-info
+sessionInfo()
+```

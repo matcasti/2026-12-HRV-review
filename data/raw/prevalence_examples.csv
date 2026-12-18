@@ -1,0 +1,22 @@
+study,year,journal,field,index,interpretation,recording_condition,doi
+Pongwattanapakin et al.,2025,Scientific Reports,endocrinology,"LF, LFnu, LF/HF",LF declared as predominantly reflecting sympathetic activity in short recordings,supine after 15 min rest,10.1038/s41598-025-21757-1
+Felicio et al.,2025,Cardiovascular Diabetology,diabetes and nephrology,"VLF, LF/HF, SDNN",VLF mapped to vasomotor sympathetic control; LF/HF to sympathovagal balance,supine rest 300 s,10.1186/s12933-025-02666-z
+Li et al.,2026,Clinical Autonomic Research,geriatrics,"SDNN, LF, HF, LF/HF",lower LF/HF attributed to decreased cardiac sympathetic activity,short 10 min ECG,10.1007/s10286-026-01221-4
+Shiffer et al.,2026,European Journal of Internal Medicine,clinical autonomics,LF/HF,described as index of sinoatrial sympathovagal interaction,supine plus 75 deg tilt,10.1016/j.ejim.2025.106529
+Helanova et al.,2024,Pflugers Archiv,developmental physiology,LF/HF,age changes read as maturation of the sympathetic branch,"supine, seated, standing",10.1007/s00424-024-02979-0
+Cai et al.,2024,Physiological Reports,neurology,LF/HF,attenuated response read as sympathetic dysfunction,supine baseline plus tilt,10.14814/phy2.16000
+Trybulski et al.,2025,PLoS One,microcirculation,"SDNN, LF/HF",rise when upright read as greater sympathetic activity,"supine, seated, standing",10.1371/journal.pone.0335931
+Alabdo et al.,2025,Neurourology and Urodynamics,urology,"LF/HF, SDNN, pNN50",rise in LF/HF attributed to increased sympathetic tone from bladder distension,supine ECG 5 min,10.1002/nau.70105
+Georgieva-Tsaneva et al.,2025,Applied Sciences,sport science,"LF, nLF, LF/HF, SD2/SD1",LF stated as marker of sympathetic activity in methods,seated after 10 min rest,10.3390/app151910547
+O'Connor et al.,2025,BMC Medicine,geriatrics and wearables,"lnLF:HF, lnRMSSD",changes read as shift toward sympathetic dominance,nocturnal sleep wearable,10.1186/s12916-025-04513-0
+Romero-Elias et al.,2026,Biological Research for Nursing,oncology,LF/HF,raised LF/HF read as sympathetic predominance,supine plus standing,10.1177/10998004261504977
+Fukuda et al.,2025,Cureus,anaesthesia,"LF/HF, HF",LF/HF named as index of sympathetic nerve activity,baseline plus two timepoints,10.7759/cureus.92015
+Milovanovic et al.,2026,Diagnostics,clinical autonomics,"SD2, SD2/SD1",SD2/SD1 proposed as geometric surrogate of sympathovagal balance,supine ECG 5 min,10.3390/diagnostics16071016
+Machado et al.,2025,Clin Pract Epidemiol Ment Health,sport psychology,"SDNN, rMSSD, LF/HF",worse profile attributed to greater sympathetic activation,10 min rest pre and post match,10.2174/0117450179293069250507074009
+Chernozub et al.,2025,PeerJ,sport and ageing,"SDNN, VLF, LF",pre-exercise profile described as shifted to sympathetic dominance,pre-exercise rest,10.7717/peerj.19844
+Penati et al.,2025,Adv Rehabil Sci Pract,neurorehabilitation,LF,resting sympathetic predominance concluded post-stroke,5 min rest,10.1177/27536351251335133
+Munoz et al.,2026,Neurourology and Urodynamics,neuromodulation,"LF/HF, SNS index",fall in SNS index read as suppression of sympathetic activity,10 min rest plus stimulation,10.1002/nau.70245
+Schipke et al.,2026,Diving Hyperb Med,hyperbaric medicine,LF/HF,methods declare LF/HF indicates sympathetic activity,rest poolside and at 4 m,10.28920/dhm56.3.280-285
+Alauddin et al.,2025,Cureus,clinical autonomics,LF/HF,LF/HF 3.7 vs 1.8 read as sympathetic predominance,supine ECG 5 min,10.7759/cureus.98693
+Liu et al.,2025,Front Cardiovasc Med,review,"LF/HF, SD2/SD1",review table labels LF/HF as sympathovagal balance despite cautioning against it in text,narrative review,10.3389/fcvm.2025.1630668
+Zhang et al.,2025,Front Cardiovasc Med,meta-analysis,LF/HF,LF/HF aggregated as primary sympathovagal balance outcome,systematic meta-analysis,10.3389/fcvm.2025.1364905

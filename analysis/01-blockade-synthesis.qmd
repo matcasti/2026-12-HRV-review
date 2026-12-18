@@ -1,0 +1,79 @@
+# Síntesis cuantitativa: bloqueo autonómico {#sec-sintesis-bloqueo}
+
+Este apéndice muestra el cálculo completo de los tamaños de efecto de @sec-bloqueo y el razonamiento que lleva a **no** publicar un estimador combinado. El código está a la vista a propósito: la decisión de no agregar es un resultado, no una omisión.
+
+```{r}
+#| label: setup
+source(here::here("R", "00-setup.R"))
+source(here::here("R", "utils.R"))
+source(here::here("R", "01-load-data.R"))
+source(here::here("R", "02-effect-sizes.R"))
+
+blockade <- load_blockade()
+effects  <- compute_blockade_effects(blockade, rho_values = c(0, 0.5))
+```
+
+## Tamaños de efecto
+
+```{r}
+#| label: tbl-effects
+#| tbl-cap: "Razón, lnRR, lnRR con corrección de segundo orden, y varianza pareada bajo dos supuestos de correlación pre-post."
+knitr::kable(
+  effects[stratum == "pharmacological",
+          .(author, band, intervention,
+            ratio       = round(ratio, 5),
+            lnrr        = round(lnrr, 3),
+            lnrr_corr   = round(lnrr_corrected, 3),
+            var_rho0    = round(var_lnrr_rho0, 4),
+            var_rho05   = round(var_lnrr_rho05, 4),
+            delta_unreliable)]
+)
+```
+
+La corrección de segundo orden y la varianza divergen de forma visible en las filas donde la media posterior se aproxima a cero. Eso no es un defecto del cálculo: es la señal de que el estimador no es apropiado en ese régimen.
+
+## Por qué k decide
+
+```{r}
+#| label: tbl-k
+#| tbl-cap: "Filas frente a estudios independientes, por intervención."
+knitr::kable(count_independent_studies(effects[stratum == "pharmacological"]))
+```
+
+El umbral preespecificado fue de cinco estudios independientes por subgrupo. Ningún subgrupo lo alcanza.
+
+```{r}
+#| label: k-check
+k <- count_independent_studies(effects[stratum == "pharmacological"])
+k[, suficiente_para_efectos_aleatorios := n_studies >= 5]
+k[]
+```
+
+## Qué pasaría si se forzara el modelo
+
+Se deja deliberadamente sin ejecutar. Con `metafor` instalado, un `rma(yi = lnrr, vi = var_lnrr_rho0)` sobre el subgrupo muscarínico devuelve un número, pero su intervalo depende casi por completo del estimador de heterogeneidad elegido, y la fila con dispersión cero debe excluirse a mano. Ese número no sería evidencia.
+
+```{r}
+#| label: forced-model
+#| eval: false
+# Ejemplo de lo que NO se reporta en el manuscrito.
+library(metafor)
+musc <- effects[intervention == "muscarinic" & delta_unreliable == FALSE]
+rma(yi = musc$lnrr, vi = musc$var_lnrr_rho0, method = "REML", test = "knha")
+```
+
+## Sensibilidad a la correlación pre-post
+
+```{r}
+#| label: fig-rho-sensitivity
+#| fig-cap: "Varianza del lnRR bajo rho = 0 y rho = 0,5. La diferencia marca cuánto depende cualquier modelo del supuesto que ningún estudio reporta."
+musc <- effects[intervention == "muscarinic" & delta_unreliable == FALSE]
+long <- data.table::melt(
+  musc[, .(label = paste(sub(" et al.", "", author), band), var_lnrr_rho0, var_lnrr_rho05)],
+  id.vars = "label", variable.name = "supuesto", value.name = "varianza"
+)
+ggplot(long, aes(x = varianza, y = label, colour = supuesto)) +
+  geom_point(size = 2.5) +
+  labs(x = "Varianza del lnRR", colour = NULL) +
+  theme_review()
+```

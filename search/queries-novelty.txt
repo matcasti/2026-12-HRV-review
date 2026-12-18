@@ -1,0 +1,53 @@
+# Consultas de la verificación adversarial de novedad
+# Ejecutadas el 2026-12-07. Una por línea, verbatim.
+closed-loop identification heart rate variability sympathetic transfer function
+parameter identifiability baroreflex model cardiovascular
+"structural identifiability" cardiovascular model autonomic heart rate
+state-space model heart rate variability latent sympathetic parasympathetic estimation
+point process model heartbeat sympathetic index identifiability Barbieri Brown
+Zaza Lombardi "Autonomic indexes based on the analysis of heart rate variability" "view from the sinus node"
+"moment-based" estimation identifiability stochastic differential equation second moment parameters
+Karemaker "heart rate variability" "is not a measure" cardiac autonomic nervous system activity point counterpoint
+Sacha "interaction between heart rate and heart rate variability" mathematical dependence SDNN RMSSD SD1 SD2 nonlinear indices
+Monfredi "biophysical characterization" "heart rate variability and heart rate" exponential relationship
+"view from the sinus node" Zaza Lombardi 2001 Cardiovascular Research 50 434 pdf
+"heart rate variability" critique "non-identifiable" OR "unidentifiable" sympathetic parameter generative model
+Zaza Lombardi sinus node transducer "heart rate variability" autonomic indexes nonlinear transduction critique
+"Autonomic indexes based on the analysis of heart rate variability" Zaza abstract sinus node responsiveness
+"10.1016/S0008-6363(01)00240-1" OR "S0008-6363(01)00240-1" Zaza
+"sample entropy" OR "detrended fluctuation analysis" heart rate variability autonomic interpretation invalid critique nonlinear indices physiological meaning
+"observability" autonomic control heart rate latent state inference filtered observations information loss sinoatrial
+"practical identifiability" "profile likelihood" physiological model Raue Timmer Villaverde
+arxiv "heart rate variability" identifiability sympathetic vagal latent inputs non-uniqueness variance statistic
+Faes Porta Nollo conditional information decomposition sympathetic vagal heart period ambiguity cannot separate
+"inverse problem" heart rate variability autonomic "ill-posed" sympathetic vagal recover
+"many-to-one" OR degeneracy OR equifinality mapping autonomic inputs heart period variance same HRV different mechanisms
+Berntson 1997 "Heart rate variability: origins, methods, and interpretive caveats" pdf autonomic space ambiguity variability
+"autonomic space" model applied heart rate variability indices ambiguity sympathetic parasympathetic nonlinear interaction Berntson
+bioRxiv medRxiv preprint "heart rate variability" "identifiability" sympathetic latent state model misspecification
+Mukkamala Cohen "cardiovascular system identification" sympathetic branch distinguish spontaneous fluctuations limits
+"nonidentifiability" OR "non-identifiability" heart rate model autonomic parameters estimation
+simulation model sinoatrial node different combinations sympathetic vagal produce identical HRV indistinguishable variance
+Porta "sympathovagal balance" limits spectral markers model-based critique heart period variability non-specific
+Xiao Mullen Mukkamala "system identification" "multi-signal approach" probing neural cardiovascular regulation
+"Ornstein-Uhlenbeck" stationary variance "not identifiable" ratio drift diffusion single statistic
+"heart rate variability" "second-order statistics" OR "sufficient statistic" cannot distinguish sympathetic gain noise amplitude
+"heart rate variability" "model misspecification" sympathetic inference critique statistical argument resting
+"identifiability analysis" heart rate variability model sympathetic parasympathetic parameters structural identifiability RR intervals
+"Zaza" "Lombardi" 2001 sinus node "heart rate variability" quote "cannot be assumed" autonomic index transduction nonlinear operating point
+"Kalman filter" autonomic nervous system RR intervals estimate sympathetic vagal state observer
+"Poincare plot" SD1 SD2 autonomic validity critique redundant SDNN RMSSD equivalent mathematically
+Candia-Rivera cardiac sympathetic index Poincare criticism cannot separate sympathetic validity assumptions
+Banks Cintron-Arias "parameter selectability" OR "identifiability" physiological model review HT Banks
+"DeBoer model" OR "integral pulse frequency modulation" identifiability parameters heart rate variability estimation inverse
+2025 2026 "heart rate variability" generative model critique "cannot identify" sympathetic drive variance statistics review
+"Heart-rate variation: what are we measuring?" Karemaker
+Hayano Yuda "pitfalls of assessment of autonomic function by heart rate variability" conclusions limitations indices
+arxiv.org "heart rate variability" "structural identifiability" OR "practical identifiability" autonomic model 2024 2025 2026
+Javorka Krohova causality model cardiovascular variability sympathetic quantification limits identifiability baroreflex closed loop
+"heart rate variability" "variance" cannot separate "sympathetic gain" from "noise intensity" model argument autonomic
+"SDNN" OR "RMSSD" "identifiability" model parameter sympathetic estimate non-identifiable statistics
+Eckberg "Sympathovagal balance: a critical appraisal" 1997 nonlinear interaction argument quantitative
+Goldstein "Low-frequency power of heart rate variability is not a measure of cardiac sympathetic tone" baroreflex modulation
+"Berntson" 1997 caveats HRV "does not provide" index autonomic nonlinear transfer heart rate level quoted
+"HRV" resting sympathetic "not identifiable" OR "underdetermined" OR "observationally equivalent" model RR interval 2026

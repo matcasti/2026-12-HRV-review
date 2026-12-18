@@ -1,0 +1,26 @@
+# Agenda: qué permitiría identificar la contribución simpática {#sec-agenda}
+
+La misma asimetría cinética que destruye la identificabilidad en el reposo estacionario la **crea** en el transitorio. Si las dos ramas difieren por una década en su constante de tiempo, entonces una perturbación con inicio y fin conocidos las separa por su curso temporal, sin necesidad de separarlas por banda espectral. La crítica no termina en un veredicto negativo: termina en una estrategia de identificación.
+
+## Tres rutas, con su restricción externa
+
+| Ruta | Restricción externa | Qué identifica | Vacío principal |
+| --- | --- | --- | --- |
+| Bloqueo farmacológico con determinación de frecuencia intrínseca | Anula una rama y fija $f_0$ bajo bloqueo doble | Descomposición del nivel en sus tres términos | Ningún estudio con desenlace espectral en adultos mayores; casi sin mujeres |
+| Protocolo no estacionario reposo–ejercicio–recuperación | Perturbación de inicio y fin conocidos, ramas separables por constante de tiempo | Trayectoria de la entrada simpática sin bloqueo | No existen estudios de bloqueo que traten la transición como proceso no estacionario |
+| Modelado conjunto del nivel con tono vagal y frecuencia intrínseca | Priores informados por la literatura de bloqueo | Estimación con incertidumbre declarada | Los priores disponibles provienen de varones jóvenes supinos |
+
+Las tres comparten un requisito que la práctica corriente omite: **informar la media del intervalo RR junto a cualquier índice de variabilidad**, porque es el único estadístico de uso rutinario que no es ciego al parámetro de interés.
+
+## Mediciones que faltan
+
+Cuatro vacíos documentados en esta revisión son, cada uno, un estudio publicable.
+
+1. Ningún estudio midió simultáneamente periodo preeyectivo, HRV y una medida directa de actividad simpática en humanos.
+2. Ningún estudio de bloqueo autonómico con desenlace espectral se realizó en cohortes de edad avanzada, y casi no hay mujeres.
+3. Nadie caracterizó de qué está hecho el residuo que sobrevive al bloqueo completo, ni estimó el piso de ruido instrumental.
+4. La no aditividad entre ramas —el antagonismo acentuado— nunca se cuantificó en términos de potencia espectral.
+
+## Reporte
+
+Tres cambios de práctica se siguen directamente del argumento y no requieren datos nuevos. Informar la media del RR con cada índice. Declarar la banda en la que opera cualquier afirmación simpática y el supuesto de separación usado en ella. Y no corregir los índices por frecuencia cardíaca media cuando el objetivo declarado es estimar contribución simpática, porque esa corrección elimina el único canal informativo.

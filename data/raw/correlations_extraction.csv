@@ -1,0 +1,29 @@
+row_id,study,year,n,population,reference_measure,reference_class,hrv_index,r,p,r_reported,posture_condition,meets_rest_criterion,cluster_id,source_location,doi
+NOT99-HEALTHY,Notarius et al.,1999,34,healthy,MSNA burst frequency,sympathetic_direct,PL and PH,NA,NA,FALSE,supine rest,TRUE,notarius,abstract,10.1042/cs0960557
+NOT99-HF-PT,Notarius et al.,1999,35,heart failure,MSNA burst frequency,sympathetic_direct,total power,-0.55,0.001,TRUE,supine rest,TRUE,notarius,abstract,10.1042/cs0960557
+NOT99-HF-PF,Notarius et al.,1999,35,heart failure,MSNA burst frequency,sympathetic_direct,fractal power,-0.60,0.0003,TRUE,supine rest,TRUE,notarius,abstract,10.1042/cs0960557
+NOT99-HF-PH,Notarius et al.,1999,35,heart failure,MSNA burst frequency,sympathetic_direct,PH,-0.41,0.02,TRUE,supine rest,TRUE,notarius,abstract,10.1042/cs0960557
+NOT99-HF-PL,Notarius et al.,1999,35,heart failure,MSNA burst frequency,sympathetic_direct,1/log10 PL,0.44,0.01,TRUE,supine rest,TRUE,notarius,abstract,10.1042/cs0960557
+SAY17-MSNA-FREQ,Sayegh et al.,2017,10,restrictive cardiomyopathy,MSNA burst frequency,sympathetic_direct,LF/HF,0.532,0.03,TRUE,supine rest 15 min,TRUE,sayegh,Table 3,10.1002/ehf2.12142
+SAY17-MSNA-INC,Sayegh et al.,2017,10,restrictive cardiomyopathy,MSNA burst incidence,sympathetic_direct,LF/HF,0.522,0.04,TRUE,supine rest,TRUE,sayegh,Table 3,10.1002/ehf2.12142
+ASG17-HMR-EARLY,Asghar et al.,2017,14,healthy,MIBG HMR early,sympathetic_direct,LFa/RFa,0.711,0.014,TRUE,posture not declared,UNCLEAR,asghar,Results,10.1097/MNM.0000000000000608
+ASG17-HMR-LATE,Asghar et al.,2017,14,healthy,MIBG HMR late,sympathetic_direct,LFa/RFa,0.784,0.004,TRUE,posture not declared,UNCLEAR,asghar,Results,10.1097/MNM.0000000000000608
+VAL20-LF,Valenza et al.,2020,12,hypertensive,MSNA,sympathetic_direct,LF,-0.09,NA,TRUE,supine rest pooled with nitroprusside,FALSE,valenza,Results,NA
+VAL20-SAI,Valenza et al.,2020,12,hypertensive,MSNA,sympathetic_direct,SAI,0.475,0.02,TRUE,supine rest pooled with nitroprusside,FALSE,valenza,Results,NA
+MAR16-LFNU,Marchi et al.,2016,12,healthy,calibrated MSNA LF,sympathetic_direct,LFnu,0.417,0.014,TRUE,pooled 0-60 deg head-up tilt,FALSE,porta_milan,Results,10.1152/ajpregu.00541.2015
+MOA07-DNE,Moak et al.,2007,12,autonomic failure and controls,cardiac NE spillover change,sympathetic_direct,delta LF,-0.09,NA,TRUE,yohimbine change score,FALSE,nih_goldstein,Results,NA
+MOA07-BRS-LF,Moak et al.,2007,98,seven diagnostic groups,baroreflex slope Valsalva phase II,baroreflex,log LF,0.72,0.0001,TRUE,supine,TRUE,nih_goldstein,Results,NA
+MOA07-BRS-HF,Moak et al.,2007,98,seven diagnostic groups,baroreflex slope Valsalva phase II,baroreflex,log HF,0.60,0.0001,TRUE,supine,TRUE,nih_goldstein,Results,NA
+RAH11-BRS-LF,Rahman et al.,2011,33,chronic autonomic failure,baroreflex slope Valsalva phase II,baroreflex,log LF,0.61,0.0005,TRUE,seated rest,TRUE,nih_goldstein,Results,10.1007/s10286-010-0098-y
+RAH11-BRS-LFA,Rahman et al.,2011,33,chronic autonomic failure,baroreflex slope Valsalva phase II,baroreflex,log LFa,0.47,0.009,TRUE,seated rest,TRUE,nih_goldstein,Results,10.1007/s10286-010-0098-y
+RAH11-BRS-LF-VAL,Rahman et al.,2011,33,chronic autonomic failure,baroreflex slope Valsalva phase II,baroreflex,log LF,0.69,0.0001,TRUE,during Valsalva,FALSE,nih_goldstein,Results,10.1007/s10286-010-0098-y
+RAH11-BRS-LFA-VAL,Rahman et al.,2011,33,chronic autonomic failure,baroreflex slope Valsalva phase II,baroreflex,log LFa,0.60,0.0006,TRUE,during Valsalva,FALSE,nih_goldstein,Results,10.1007/s10286-010-0098-y
+RAH11-PET,Rahman et al.,2011,33,chronic autonomic failure,PET 18F-dopamine,sympathetic_direct,LF and LFa,NA,NA,FALSE,seated rest,TRUE,nih_goldstein,Results,10.1007/s10286-010-0098-y
+SAY17-BRS-UP,Sayegh et al.,2017,10,restrictive cardiomyopathy,baroreflex up sequences,baroreflex,LF/HF,-0.503,0.03,TRUE,supine rest,TRUE,sayegh,Table 3,10.1002/ehf2.12142
+SAY17-BRS-DOWN,Sayegh et al.,2017,10,restrictive cardiomyopathy,baroreflex down sequences,baroreflex,LF/HF,-0.487,0.04,TRUE,supine rest,TRUE,sayegh,Table 3,10.1002/ehf2.12142
+ASG17-HMR-EARLY-RFA,Asghar et al.,2017,14,healthy,MIBG HMR early,sympathetic_direct,RFa (vagal),-0.603,0.05,TRUE,posture not declared,UNCLEAR,asghar,Results,10.1097/MNM.0000000000000608
+ASG17-HMR-LATE-RFA,Asghar et al.,2017,14,healthy,MIBG HMR late,sympathetic_direct,RFa (vagal),-0.644,0.033,TRUE,posture not declared,UNCLEAR,asghar,Results,10.1097/MNM.0000000000000608
+PAG97-MSNA,Pagani et al.,1997,8,healthy,MSNA spectral,sympathetic_direct,LFnu,NA,0.000001,FALSE,during nitroprusside and phenylephrine,FALSE,pagani,abstract,10.1161/01.CIR.95.6.1441
+DEB10-MSNA,DeBeck et al.,2010,12,healthy,MSNA,sympathetic_direct,LFnu,NA,NA,FALSE,rest and stressors; ANOVA only,TRUE,debeck,Results,10.1152/ajpregu.00246.2009
+BAR21-SAI,Bari et al.,2021,12,healthy,MSNA,sympathetic_direct,SAI,NA,NA,FALSE,incremental head-up tilt,FALSE,porta_milan,abstract,10.1109/EMBC46164.2021.9630873
+KIN94-SPILL,Kingwell et al.,1994,NA,mixed clinical and ageing,cardiac NE spillover and MSNA,sympathetic_direct,total and 0.1 Hz power,NA,NA,FALSE,rest,TRUE,kingwell,not retrieved,10.1161/01.cir.90.1.234

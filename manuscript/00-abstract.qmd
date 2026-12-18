@@ -1,0 +1,13 @@
+# Resumen {#sec-resumen .unnumbered}
+
+**Antecedentes.** Tres décadas de crítica han establecido que los índices espectrales de la variabilidad de la frecuencia cardíaca medidos en reposo no indexan actividad simpática cardíaca. La crítica se formuló banda por banda e índice por índice, y el supuesto reaparece en cada índice nuevo. En 2026 una guía metodológica declaró el cociente LF:HF no válido mientras dos revisiones del año anterior lo seguían usando, una como desenlace primario de meta-análisis.
+
+**Objetivo.** Reformular la crítica como un problema de especificación: en reposo la influencia simpática reside en el primer momento de la serie RR, su nivel, y los índices de variabilidad son invariantes a la locación y por tanto ciegos a él.
+
+**Métodos.** Búsqueda estructurada con criterios preespecificados en cuatro corrientes de evidencia, más una verificación diseñada para refutar la novedad del argumento. No es una revisión sistemática: cribado por un solo evaluador, varias bases inaccesibles, y regla de no leer cifras de figuras. Las síntesis cuantitativas son exploratorias.
+
+**Resultados.** El bloqueo muscarínico suprime entre 97,1 % y 99,9 % de la potencia de las bandas LF y HF del RR en reposo, y hasta un mínimo de 94,7 % si se incluye VLF, mientras el metoprolol la *aumenta* hasta un 77 %. Solo tres estudios independientes aportan medias, dispersión y n extraíbles, de modo que no se publica estimador combinado. En sujetos sanos no hay asociación entre los índices y la actividad simpática medida directamente; las asociaciones publicadas se concentran en cocientes espectrales, en cohortes clínicas pequeñas, y con referencias que indexan inervación más que descarga. La transferencia simpática hacia el intervalo RR tiene su corte entre 0,01 y 0,02 Hz frente a una esquina vagal de 0,12 a 0,15 Hz. La práctica criticada no decae: 2025 fue su máximo histórico en términos absolutos.
+
+**Conclusión.** La no identificabilidad del parámetro simpático desde estadísticos invariantes a la locación explica por qué el fracaso reaparece en cada índice nuevo, y predice que la identificación requiere perturbación, no refinamiento del análisis del reposo.
+
+**Palabras clave:** variabilidad de la frecuencia cardíaca; sistema nervioso autónomo; identificabilidad; nodo sinoauricular; validez de constructo.

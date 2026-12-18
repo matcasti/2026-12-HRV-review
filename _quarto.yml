@@ -1,0 +1,72 @@
+project:
+  type: book
+  output-dir: _output
+  execute-dir: project
+
+book:
+  title: "El simpático no vive en la varianza"
+  subtitle: "Error de especificación en la variabilidad de la frecuencia cardíaca de reposo"
+  date: last-modified
+  date-format: "D [de] MMMM [de] YYYY"
+  lang: es
+  author:
+    - name: Matías Castillo-Aguilar
+      orcid: 0000-0000-0000-0000
+      affiliations:
+        - name: Universidad de Magallanes
+          city: Punta Arenas
+          country: Chile
+      email: cambiar@ejemplo.cl
+      attributes:
+        corresponding: true
+  chapters:
+    - index.qmd
+    - manuscript/00-abstract.qmd
+    - manuscript/01-introduction.qmd
+    - manuscript/02-methods.qmd
+    - manuscript/03-blockade.qmd
+    - manuscript/04-concurrent-validity.qmd
+    - manuscript/05-kinetics.qmd
+    - manuscript/06-prevalence.qmd
+    - manuscript/07-formal-argument.qmd
+    - manuscript/08-generalisation.qmd
+    - manuscript/09-variance-level.qmd
+    - manuscript/10-discussion.qmd
+    - manuscript/11-agenda.qmd
+    - manuscript/12-limitations.qmd
+    - manuscript/99-appendix.qmd
+    - references.qmd
+  appendices:
+    - analysis/01-blockade-synthesis.qmd
+    - analysis/02-correlation-synthesis.qmd
+
+bibliography: bib/references.bib
+csl: https://www.zotero.org/styles/vancouver
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    code-fold: true
+    code-tools: true
+    df-print: kable
+  pdf:
+    documentclass: scrreprt
+    papersize: a4
+    number-sections: true
+    keep-tex: true
+    echo: false
+
+execute:
+  freeze: auto
+  warning: false
+  message: false
+
+knitr:
+  opts_chunk:
+    dev: "ragg_png"
+    fig-width: 8
+    fig-height: 6
+    dpi: 320

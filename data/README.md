@@ -1,0 +1,51 @@
+# Diccionario de datos
+
+`data/raw/` es la capa de solo lectura. Ningún script escribe en ella. Cada cifra es trazable a una tabla o sección de un artículo mediante la columna `source_location` y el `doi`.
+
+## blockade_extraction.csv
+
+Una fila por comparación pre/post dentro de un estudio.
+
+| Columna | Qué contiene |
+| --- | --- |
+| `study_id` | Clave única: estudio, banda e intervención |
+| `author`, `year`, `n`, `species`, `posture` | Identificación y diseño |
+| `stratum` | `pharmacological`, `surgical_denervation` o `denervated_then_blocked`. Solo el primero entra en la síntesis principal |
+| `intervention` | `muscarinic`, `beta`, `double`, `ganglionic`, `bilateral_vagotomy`, `ganglionated_plexi_ablation` |
+| `drug_dose` | Fármaco y dosis tal como los reporta el artículo |
+| `outcome`, `band`, `units` | Desenlace, banda espectral y unidades. `undeclared` donde el artículo no las da |
+| `mean_pre`, `mean_post` | Medias publicadas |
+| `disp_pre`, `disp_post`, `disp_type` | Dispersión y su tipo: `SD`, `SEM` o `undeclared`. El código homogeneiza a DE con `sd = sem * sqrt(n)` |
+| `source_location` | Tabla o sección exacta del artículo |
+| `flag` | Advertencias: dispersión cero, unidades no declaradas, bloqueo incompleto, grupo control no pareado |
+
+## correlations_extraction.csv
+
+Una fila por correlación reportada. Las filas sin coeficiente se conservan con `r_reported = FALSE` y nunca se imputan.
+
+| Columna | Qué contiene |
+| --- | --- |
+| `reference_class` | `sympathetic_direct` o `baroreflex`. Define los dos grupos de la comparación |
+| `reference_measure` | La medida concreta: MSNA, spillover, PET, MIBG, pendiente barorrefleja |
+| `meets_rest_criterion` | `TRUE`, `FALSE` o `UNCLEAR`. Las filas `FALSE` se excluyen de la síntesis y se reportan aparte |
+| `cluster_id` | Agrupa filas no independientes: misma muestra, mismo laboratorio o cohortes solapadas |
+
+## sa_node_kinetics.csv
+
+| Columna | Qué contiene |
+| --- | --- |
+| `verified_in` | Fuente donde se leyó la cifra |
+| `primary_source_attributed` | Fuente a la que esa fuente la atribuye |
+| `verification_status` | `primary` o `secondary`. Las cifras de corte del filtro son `secondary`: el artículo original no fue accesible |
+
+## prevalence_counts.csv y prevalence_examples.csv
+
+Conteos brutos de resultados de búsqueda con la consulta literal y la fecha, y los artículos verificados con DOI comprobado en la página del artículo. Los conteos **no** son registros cribados.
+
+## risk_of_bias.csv
+
+Cinco dominios preespecificados, elegidos porque pueden invertir la conclusión: control respiratorio, control postural, aleatorización del orden del bloqueo, verificación de la completitud y reporte selectivo de bandas.
+
+## unretrieved_studies.csv
+
+Estudios que cumplen criterios pero cuyos datos no se pudieron obtener, con la razón del bloqueo y la prioridad. Es la lista de trabajo para quien tenga acceso institucional.

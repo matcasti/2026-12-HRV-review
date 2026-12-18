@@ -1,0 +1,67 @@
+# Síntesis cuantitativa: validez concurrente {#sec-sintesis-correlaciones}
+
+```{r}
+#| label: setup
+source(here::here("R", "00-setup.R"))
+source(here::here("R", "utils.R"))
+source(here::here("R", "01-load-data.R"))
+source(here::here("R", "02-effect-sizes.R"))
+
+corr     <- load_correlations()
+corr_eff <- compute_correlation_effects(corr)
+```
+
+## Transformación de Fisher
+
+```{r}
+#| label: tbl-fisher
+#| tbl-cap: "Coeficientes reportados con su transformación z y varianza exacta."
+knitr::kable(
+  corr_eff[, .(study, hrv_index, reference_class, n,
+               r, z = round(z, 3), var_z = round(var_z, 4),
+               meets_rest_criterion, cluster_id)]
+)
+```
+
+## Recuento de unidades independientes
+
+El número de filas no es el número de estudios, y el número de estudios no es el número de muestras independientes: varios comparten laboratorio y cohorte.
+
+```{r}
+#| label: tbl-clusters
+#| tbl-cap: "Filas, estudios y clusters por clase de medida de referencia, con el criterio de reposo aplicado."
+corr_eff[meets_rest_criterion == TRUE,
+         .(filas = .N,
+           estudios = data.table::uniqueN(study),
+           clusters = data.table::uniqueN(cluster_id)),
+         by = reference_class]
+```
+
+## Por qué no hay estimador combinado
+
+Tres razones, en orden de gravedad.
+
+1. **k insuficiente.** Ningún grupo alcanza cinco clusters independientes.
+2. **Las referencias no son intercambiables.** MSNA mide tasa de descarga en un lecho muscular; MIBG y PET miden densidad de inervación; el spillover mide liberación de transmisor. Agruparlas supone que son el mismo constructo, que es lo que el trabajo cuestiona.
+3. **Los índices tampoco lo son.** Los nulos más limpios son con LF sola; las correlaciones significativas son mayoritariamente con cocientes. Promediarlos destruye la distinción informativa.
+
+```{r}
+#| label: tbl-by-index
+#| tbl-cap: "Mediana y rango de r por clase de referencia y tipo de índice, en lugar de un efecto agrupado."
+corr_eff[meets_rest_criterion == TRUE,
+         .(n_filas = .N,
+           mediana_r = round(median(r), 3),
+           min_r = round(min(r), 3),
+           max_r = round(max(r), 3)),
+         by = .(reference_class, es_cociente = hrv_index %like% "/")]
+```
+
+## Filas sin coeficiente
+
+Se conservan en la tabla fuente y se reportan narrativamente. Nunca se imputan.
+
+```{r}
+#| label: tbl-no-r
+#| tbl-cap: "Disociaciones documentadas sin coeficiente calculable."
+knitr::kable(corr[r_reported == FALSE, .(study, year, population, reference_measure, hrv_index, posture_condition)])
+```

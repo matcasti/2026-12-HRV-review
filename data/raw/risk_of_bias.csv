@@ -1,0 +1,8 @@
+study,year,respiratory_control,postural_control,randomised_blockade_order,blockade_completeness_verified,selective_band_reporting,notes
+Fontolliet et al.,2018,no,yes,yes,partial,no,beta blockade verified at about 80 percent of heart rate response
+Zhang et al.,2002,no,yes,not applicable,yes,no,functional verification by absent Valsalva heart rate response
+Niewinski et al.,2025,not reported,yes,no,no,partial,total power and VLF not reported
+Reyes del Paso et al.,2013,not reported,yes,unclear,no,no,units and band limits undeclared
+Pagani et al.,1986,not reported,yes,no,not reported,yes,LF and HF only in normalised units
+Kviesulaitis et al.,2017,mechanical ventilation,not reported,not reported,qualitative histology only,no,dispersion type undeclared
+Alcayaga et al.,2018,not reported,yes,partial,no,yes,control group HF only in figure

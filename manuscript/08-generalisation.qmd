@@ -1,0 +1,24 @@
+# Generalización: la clase entera, no la banda {#sec-generalizacion}
+
+La propiedad que vuelve ciego a un índice no es que sea espectral: es que sea **invariante a la locación** de la serie. Formulado así, el argumento se extiende más allá del segundo momento y cubre también los índices no lineales, que la crítica previa dejó intactos.
+
+Un estadístico $T$ es invariante a la locación si $T(X + c) = T(X)$ para toda constante $c$. Si la contribución simpática en reposo actúa sobre $\mu$, y $\mu$ es —dentro de la ventana de registro— aproximadamente constante por efecto del filtro del efector, entonces desplazar la entrada simpática desplaza la serie y deja $T$ inalterado.
+
+| Índice | Cómo elimina la locación | ¿Invariante a $\mu$? |
+| --- | --- | --- |
+| SDNN, varianza, potencia total | Desviaciones respecto de la media | Sí |
+| RMSSD, pNN50 | Diferencias sucesivas | Sí |
+| Potencia LF, HF, VLF | Espectro del proceso centrado y detendenciado | Sí |
+| LF/HF, LFnu, HFnu | Cocientes de cantidades ya invariantes | Sí, doblemente |
+| SD1, SD2, SD2/SD1 | Dispersión de la nube de Poincaré | Sí |
+| Entropía muestral y aproximada | Patrones en la serie centrada, tolerancia escalada por la DE | Sí en la práctica habitual |
+| DFA, $\alpha_1$ | Escalamiento de fluctuaciones de la serie integrada centrada | Sí |
+| Frecuencia cardíaca media, RR medio | Es $\mu$ | **No** |
+
+La última fila es el punto. El único estadístico de uso corriente que no es invariante a la locación es precisamente el que la literatura de HRV descarta por definición, trata como covariable a controlar, o corrige para "descontaminar" los índices de variabilidad.
+
+Esto explica dos cosas que la crítica banda-específica no podía explicar. Primero, por qué el fracaso **reaparece** en cada índice nuevo: SD2/SD1 no hereda el defecto por analogía con LF/HF, sino porque comparte con él la invariancia a $\mu$. Segundo, por qué treinta años de refinamiento metodológico no mejoraron la validez concurrente: todos los candidatos propuestos pertenecían a la misma clase.
+
+Dos precisiones, para no sobreafirmar. La redundancia algebraica dentro de esta clase ya está demostrada —$SD1^2 + SD2^2 = 2\,SDNN^2$, y $RMSSD \approx \sqrt{2}\,SD1$ [@vanroon2025; @ciccone2017]—, de modo que agrupar los índices no es el aporte; atribuir su déficit común a una propiedad del modelo generativo, y no a la redundancia entre fórmulas, sí lo es. Y la invariancia a la locación es exacta en SDNN, RMSSD y los índices espectrales, y solo aproximada en la entropía muestral y en los índices de Poincaré cuando se calculan sin centrar.
+
+Más importante: la invariancia a $\mu$ en sentido algebraico no implica independencia estadística de $\mu$, porque la varianza del RR depende del nivel de frecuencia por razones biofísicas ajenas al tono autonómico. Esa dependencia es el objeto del capítulo siguiente, y lejos de debilitar el argumento lo completa.

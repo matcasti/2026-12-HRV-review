@@ -1,0 +1,19 @@
+# Limitaciones {#sec-limitaciones}
+
+**No es una revisión sistemática.** El cribado y la extracción los hizo un solo evaluador, sin duplicación independiente, y los criterios se fijaron antes de buscar pero no se registraron públicamente.
+
+**Cobertura incompleta de bases.** Las API de Europe PMC, NCBI y Semantic Scholar, y varios dominios editoriales mayores, quedaron inaccesibles. Los conteos de prevalencia provienen de una sola base sin triangulación.
+
+**Sesgo de tabulación en la síntesis cuantitativa.** La regla de no estimar valores desde figuras es correcta para la integridad del dato, pero introduce un sesgo: los modelos descansan sobre los estudios que *tabularon* sus valores, no sobre los mejores estudios.
+
+**Una cifra central sin verificar.** El valor de la frecuencia de corte simpática, del que depende críticamente el argumento mecánico, se tomó de una fuente secundaria. Si la cifra real fuera un orden de magnitud mayor, la conclusión sobre las bandas LF cambiaría.
+
+**La proposición está enunciada, no demostrada.**
+
+**La afirmación de novedad está acotada por el alcance de la búsqueda.** La verificación adversarial no pudo buscar por texto completo en las bases bloqueadas ni hacer búsqueda de citas hacia adelante, que es justamente donde aparecería una formalización previa. Tres textos completos que podrían cambiar el veredicto no se obtuvieron: Zaza y Lombardi (2001) en *Cardiovascular Research* y en *Europace*, y Berntson et al. (1997) en *Psychophysiology*.
+
+**La prevalencia es un piso, y los ejemplos no son una muestra aleatoria.** Las búsquedas se restringieron a inglés y español.
+
+**El blanco de la crítica es específico por campo.** En psicofisiología y neurociencia cardíaca básica la corrección ya ocurrió.
+
+**Declaración de interés intelectual.** La conclusión de esta revisión apunta hacia la clase de modelos que el autor desarrolla. Ese alineamiento entre la crítica y el programa propio es un riesgo de sesgo de confirmación y se declara explícitamente. El criterio aplicado para contenerlo fue reportar los antecedentes que compiten con ese programa, con sus resultados favorables incluidos.

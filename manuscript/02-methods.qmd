@@ -1,0 +1,46 @@
+# Métodos {#sec-metodos}
+
+Este es un trabajo de revisión crítica con búsqueda estructurada y preespecificada, dos síntesis cuantitativas y una auditoría de prevalencia de tipo meta-investigación. **No es una revisión sistemática PRISMA**: el cribado fue realizado por un solo evaluador, no hubo doble extracción independiente, y varias bases quedaron inaccesibles. Las síntesis cuantitativas deben leerse como exploratorias.
+
+## Diseño y preespecificación
+
+La pregunta se descompuso en cuatro corrientes de evidencia con criterios fijados *antes* de buscar. Cada corriente tiene su propia pregunta focal, sus criterios y su desenlace, y se buscó por separado para evitar que una consulta combinada devolviera resultados superficiales en todas. El protocolo completo está en `search/protocol.md`.
+
+| Corriente | Pregunta focal | Inclusión | Exclusión | Desenlace |
+| --- | --- | --- | --- | --- |
+| 1. Bloqueo y denervación | ¿Qué fracción de la varianza del RR en reposo sobrevive al bloqueo? | RR latido a latido en reposo estacionario; bloqueo o denervación; desenlace con media, dispersión y n | Sin medición pre/post; solo frecuencia media; revisiones sin datos primarios | Media y DE pre y post, por banda e intervención |
+| 2. Validez concurrente | ¿Correlacionan los índices en reposo con medidas directas, y cómo se compara con la ganancia barorrefleja? | Humanos; HRV en reposo; referencia simultánea (MSNA, spillover, PET, MIBG, PEP) o ganancia barorrefleja | Medidas no simultáneas; Holter sin segmento estacionario | Coeficiente, n y medida de referencia |
+| 3. Cinética del efector | ¿Cuál es la respuesta en frecuencia del nodo SA a cada entrada? | Funciones de transferencia por estimulación nerviosa; modelos biofísicos; mecanismo molecular | Estudios sin caracterización dinámica | Frecuencia de corte, retardo, constantes |
+| 4. Auditoría de prevalencia | ¿Sigue vigente en 2020–2026 la interpretación simpática en reposo? | Empíricos 2020–2026 con HRV en reposo e interpretación simpática explícita | Registros de 24 h sin segmento estacionario | Índice, interpretación, campo, revista |
+
+A estas cuatro se añadió una **verificación adversarial de novedad**: una búsqueda diseñada explícitamente para refutar la afirmación de que el argumento de identificabilidad no ha sido formulado antes, con la lista de consultas en `search/queries-novelty.txt`.
+
+## Bases consultadas y bases inaccesibles
+
+Todas las búsquedas se ejecutaron el **7 de diciembre de 2026**. Se accedió a PubMed y PMC por interfaz web, Europe PMC por interfaz web, Frontiers, Nature, BMC, *Scientific Reports*, CORE, arXiv, bioRxiv, Semantic Scholar por interfaz web y repositorios institucionales.
+
+Quedaron inaccesibles por restricción de red: las API de Europe PMC, NCBI E-utilities y Semantic Scholar, y los dominios `journals.physiology.org`, `ahajournals.org`, `sciencedirect.com`, parte de Wiley y Oxford University Press. Dos consecuencias que no se pueden disimular: **no hubo triangulación entre bases** para los conteos de prevalencia, y varios estudios primarios centrales no pudieron leerse en texto completo. Están en `data/raw/unretrieved_studies.csv` con su DOI y prioridad.
+
+## Extracción
+
+Regla dura aplicada sin excepción: **ninguna cifra fue leída de una figura, estimada ni deducida**. Un estudio cuyos valores existen solo en figuras se registró en la tabla de no recuperables con la ubicación del dato. Donde un artículo reportaba medias sin enunciar un porcentaje de cambio, el porcentaje se calcula en el código y se marca como cálculo propio. Esta distinción importa: la cifra de supresión cercana al 99 % que circula en la literatura secundaria no aparece enunciada como tal en ninguno de los artículos primarios que la sustentan.
+
+## Síntesis cuantitativa
+
+Para la corriente 1 el tamaño de efecto es la **razón logarítmica de medias**, $\ln\mathrm{RR} = \ln(\bar{x}_{post} / \bar{x}_{pre})$, apropiada para cambios proporcionales en una escala de razón.
+
+Todos los estudios son de medidas repetidas y **ninguno reporta la correlación pre-post**, de modo que la fórmula de varianza para grupos independientes es incorrecta aquí: ignora el término de covarianza. La varianza se calcula con la forma pareada
+
+$$\operatorname{Var}(\ln\mathrm{RR}) = \frac{s^2_{pre}}{n\,\bar{x}^2_{pre}} + \frac{s^2_{post}}{n\,\bar{x}^2_{post}} - \frac{2\rho\, s_{pre} s_{post}}{n\, \bar{x}_{pre} \bar{x}_{post}}$$
+
+y se reporta para $\rho = 0$ —que reduce al caso independiente y es la cota conservadora— y $\rho = 0{,}5$, en lugar de esconder el supuesto en un valor por omisión. Se aplica además la corrección de sesgo de segundo orden, porque el estimador de primer orden se sesga cuando el coeficiente de variación de una media no es pequeño, que es exactamente el régimen de la potencia espectral post-bloqueo.
+
+Para la corriente 2 las correlaciones se transforman a **z de Fisher**, $z = \operatorname{arctanh}(r)$, con varianza exacta $1/(n-3)$.
+
+En ambos casos se reportan los efectos individuales sin estimador combinado. El argumento está en @sec-bloqueo y @sec-validez; el código, en `R/02-effect-sizes.R`.
+
+Una aclaración sobre sesgo de publicación: en esta pregunta probablemente opera al revés de lo habitual. Un resultado nulo entre HRV y MSNA es publicable y de hecho se publicó; lo que pudo quedar sin publicar son las correlaciones nulas obtenidas como análisis secundario. No se aplican pruebas de asimetría del embudo con menos de diez estudios por subgrupo.
+
+## Riesgo de sesgo
+
+Para los estudios de bloqueo se evaluaron cinco dominios preespecificados, elegidos porque pueden invertir la conclusión y no porque sean los habituales de una herramienta genérica: control del patrón respiratorio, control postural, aleatorización del orden del bloqueo, verificación de la completitud del bloqueo, y reporte selectivo de bandas. El orden del bloqueo importa porque es el único diseño capaz de detectar antagonismo acentuado; su ausencia casi universal es, por sí misma, un hallazgo. La tabla está en `data/raw/risk_of_bias.csv`.

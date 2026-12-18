@@ -1,0 +1,19 @@
+Package: hrvSympatheticReview
+Title: Material reproducible de la revision critica sobre HRV y actividad simpatica
+Version: 0.1.0
+Authors@R: person("Matias", "Castillo-Aguilar", role = c("aut", "cre"))
+Description: Tablas de extraccion, codigo de sintesis cuantitativa y manuscrito
+    Quarto de una revision critica sobre la interpretacion simpatica de la
+    variabilidad de la frecuencia cardiaca medida en reposo.
+Depends: R (>= 4.3.0)
+Imports:
+    data.table (>= 1.15.0),
+    ggplot2 (>= 3.5.0),
+    ragg,
+    here,
+    knitr
+Suggests:
+    metafor,
+    quarto
+Encoding: UTF-8
+License: CC BY 4.0

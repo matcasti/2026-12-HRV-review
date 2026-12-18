@@ -1,0 +1,45 @@
+# Discusión: qué es nuevo y qué no {#sec-discusion}
+
+## Lo que el consenso ya concedió
+
+La distinción entre nivel y variabilidad no es nuestra. Berntson et al. [@berntson1997] introdujeron la categoría tónico/fásico como advertencia interpretativa. Goldstein et al. [@goldstein2011] la formularon con la analogía del horno y el termostato. Malik et al. [@malik2019] separaron explícitamente estimar el tráfico nervioso de estimar la respuesta a provocaciones. Y la propia escuela que defendió el balance simpático-vagal siempre sostuvo que la HRV mide modulación y no tono.
+
+Más relevante: la guía de publicación más reciente del campo ya lo dejó planteado en forma condicional. Quigley et al. [@quigley2024] afirman que la HRV surge exclusivamente de la modulación fásica de la actividad tónica, y que si la HRV refleja o no los niveles tónicos depende de si esos niveles determinan la variación fásica —una condición que enuncian y **no evalúan**—. Su §4.3.2 declara, además, que al menos en reposo LF no es un índice apropiado de actividad simpática.
+
+Este trabajo no se opone a ese consenso: responde la pregunta que dejó abierta. El reclamo de novedad defendible es la **formulación** como problema de especificación e identificabilidad, la **atribución** del déficit de la clase de índices a una propiedad del modelo generativo, y la **unión** de la asimetría cinética con la dependencia varianza-nivel. No lo es la distinción conceptual entre tono y modulación, ni la lista de índices cuestionados.
+
+## Precedentes que acotan el reclamo
+
+Se encargó una búsqueda con el objetivo explícito de **refutar** la novedad de este argumento, con la lista de consultas en `search/queries-novelty.txt`. Encontró cinco precedentes que obligan a estrechar el reclamo.
+
+**El más incómodo es casi invisible en los índices.** Bieberle, Hensel y Schaldach [@bieberle2001] construyeron un modelo celular del nodo sinoauricular de dieciocho ecuaciones diferenciales con entrada autonómica conocida y preguntaron si la dinámica del control autonómico se reconstruye desde las longitudes de ciclo. Concluyeron que en general no, que las constantes dinámicas del control no se conservan al pasar por el nodo, y que por eso los métodos de reconstrucción como la dimensión fractal o la entropía deben fallar. Es la misma arquitectura de argumento, publicada hace veinticinco años en una revista de una empresa de marcapasos. Se diferencia en tres puntos: modela únicamente entrada vagal y no tiene parámetro simpático; su métrica es la dimensión de correlación, no verosimilitud ni momentos; y su conclusión es parcial, porque identifican regiones del espacio de parámetros donde la dinámica **sí** se mapea.
+
+**El mapeo uno-a-muchos ya tenía nombre.** Berntson, Cacioppo y Quigley [@berntson1993] formularon el espacio autonómico con ese vocabulario. Pero su argumento recae sobre el **nivel** y no menciona HRV ni momentos de segundo orden.
+
+**Y ya había sido aplicado a un estadístico espectral.** Billman [@billman2013lfhf] muestra con un modelo de juguete que valores iguales de LF/HF se obtienen desde combinaciones autonómicas distintas, aunque con pesos no ajustados a datos y restringido a ese cociente.
+
+**La redundancia de la clase de índices de dispersión ya está demostrada** [@vanroon2025; @ciccone2017], de modo que agruparlos no es el aporte.
+
+**La crítica a DFA como medida autonómica está publicada desde 2011** [@lombardi2011], y por uno de los defensores históricos del análisis espectral.
+
+## Autoprioridad
+
+El resultado de no separabilidad de las ramas a partir de datos RR bajo dinámica lineal simple ya aparece enunciado en un preprint propio de noviembre de 2026 [@state2026]. Afirmar en esta revisión que nadie lo ha formulado sería falso incluso contando solo al autor. La revisión debe citarlo y presentarse como la formalización y la fundamentación empírica de un resultado ya anunciado.
+
+## Dos oponentes técnicos que hay que refutar, no esquivar
+
+**Castiglioni, Zaza, Merati y Faini** [@castiglioni2025] ocupan el mismo terreno teórico y llegan a la conclusión contraria. Usan un modelo generativo de marcapasos sinusal, retrocalculan desde la longitud de ciclo la velocidad de despolarización diastólica, y muestran que esa transformación elimina la dependencia de los índices respecto de la frecuencia media. Su conclusión es que el aumento de potencia LF de esa variable transformada, al pasar de supino a sentado, **sí** puede interpretarse como un aumento genuino de entrada simpática. Si la proposición de este trabajo es correcta, ese resultado requiere supuestos estructurales adicionales que el artículo no verifica; identificarlos y ponerlos a prueba es una obligación de la revisión.
+
+**Candia-Rivera, de Vico Fallani y Chavez** [@candiarivera2025] construyen índices simpático y parasimpático resueltos en el tiempo **a partir de descriptores del plot de Poincaré**. Si la no identificabilidad se sostiene, ese trabajo no puede funcionar como se presenta. Es el mejor caso de prueba disponible.
+
+## Los métodos que afirman lograrlo
+
+**SAI y PAI** [@valenza2018] modelan los tiempos entre latidos como un proceso puntual con espera inverso-gaussiana y construyen dos índices como combinaciones lineales de coeficientes de Laguerre, con pesos obtenidos por regresión sobre datos de bloqueo autonómico en siete sujetos. Dos observaciones. Su estrategia de calibración es en principio la correcta: usar el bloqueo como restricción externa es lo que nuestra proposición exige. Y el método modela la **media** del RR, no su varianza, lo que coloca su señal simpática precisamente donde este trabajo sostiene que reside. No es un contraejemplo sino una confirmación del encuadre.
+
+Lo que sí queda en cuestión es su alcance: los núcleos provienen de siete sujetos y se aplican como fijos; las escalas son arbitrarias; la validación es contra maniobras —es decir contra perturbaciones no estacionarias, justamente el régimen donde nuestro argumento predice que la información sí está disponible—; y sus valores de reposo nunca se contrastaron contra una medida simpática independiente. Un segundo grupo reportó que el mismo índice no correlaciona con ningún marcador de MSNA.
+
+**El modelo de espacio de estados de Yuda** [@yuda2026] es el antecedente más cercano a una estimación latente de dos ramas. Sus propios autores reconocen que el sistema de ecuaciones conceptual no se ajustó a datos, que las etiquetas de régimen son posteriores al análisis, y que la verificación de que $SDNN^2$ aproxima la varianza estacionaria del proceso de Ornstein-Uhlenbeck es tautológica por construcción. Esa admisión es el argumento de este trabajo escrito por un tercero sin advertirlo: verificar que un estadístico invariante a la locación reproduce el parámetro de difusión confirma el canal de varianza y no dice **nada** sobre el nivel.
+
+## La predicción que vuelve falsable el argumento
+
+Kawada, Saku y Miyamoto [@kawada2021] muestran que, en lazo cerrado y a partir de variabilidad espontánea sola, el estimador de la ganancia barorrefleja no refleja la propiedad que se busca, y que hace falta una perturbación exógena para identificarla. Es el mismo resultado estructural en un sistema vecino y mejor estudiado. De ahí se sigue la predicción contrastable: el parámetro simpático no es recuperable de un registro estacionario de reposo y sí lo es de la respuesta transitoria a una perturbación con inicio y fin conocidos.

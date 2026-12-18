@@ -1,0 +1,65 @@
+#!/usr/bin/env Rscript
+# check-data.R -- integridad de las tablas de extraccion.
+# Falla con estado distinto de cero si algo no cuadra, para usar en CI.
+
+suppressPackageStartupMessages(library(data.table))
+
+# Sube desde el directorio actual hasta encontrar la raiz del proyecto.
+find_root <- function(start = getwd()) {
+  root <- normalizePath(start, mustWork = TRUE)
+  while (!file.exists(file.path(root, "_quarto.yml")) && dirname(root) != root) {
+    root <- dirname(root)
+  }
+  if (!file.exists(file.path(root, "_quarto.yml"))) {
+    stop("No se encontro _quarto.yml: ejecuta este script dentro del proyecto.")
+  }
+  root
+}
+root <- find_root()
+
+problemas <- character()
+
+check <- function(condicion, mensaje) {
+  if (!isTRUE(condicion)) problemas <<- c(problemas, mensaje)
+}
+
+blockade <- fread(file.path(root, "data", "raw", "blockade_extraction.csv"))
+corr     <- fread(file.path(root, "data", "raw", "correlations_extraction.csv"))
+unret    <- fread(file.path(root, "data", "raw", "unretrieved_studies.csv"))
+
+# Toda fila de extraccion declara de donde salio la cifra.
+check(all(nzchar(blockade$source_location)), "blockade: hay filas sin source_location")
+check(all(nzchar(corr$source_location)),     "correlations: hay filas sin source_location")
+
+# Ninguna media es negativa o cero: son potencias y desviaciones.
+check(all(blockade$mean_pre > 0 & blockade$mean_post >= 0), "blockade: medias no positivas")
+
+# El tipo de dispersion esta en el vocabulario esperado.
+check(all(blockade$disp_type %in% c("SD", "SEM", "undeclared")), "blockade: disp_type fuera de vocabulario")
+
+# Las correlaciones estan en rango.
+check(all(is.na(corr$r) | abs(corr$r) <= 1), "correlations: hay r fuera de [-1, 1]")
+
+# Una fila sin r debe estar marcada como tal, y viceversa.
+check(all(corr[is.na(r), r_reported == FALSE]), "correlations: fila sin r marcada como reportada")
+
+# Fisher z exige n > 3.
+check(all(corr[r_reported == TRUE & !is.na(n), n > 3]), "correlations: n <= 3 en una fila con r")
+
+# Ningun estudio esta a la vez extraido y declarado no recuperable.
+# La comparacion usa autor y anio: hay dos Pagani distintos (1986 y 1997) y
+# comparar solo por apellido daria un falso positivo.
+clave <- function(autor, anio) paste(tolower(trimws(autor)), anio)
+solapados <- intersect(clave(blockade$author, blockade$year), clave(unret$study, unret$year))
+check(length(solapados) == 0,
+      paste("estudio en extraccion y en no recuperables:", paste(solapados, collapse = ", ")))
+
+if (length(problemas)) {
+  cat("FALLAS:\n"); cat(paste0("  - ", problemas, collapse = "\n"), "\n")
+  quit(status = 1)
+}
+cat("Integridad de datos: todo en orden.\n")
+cat(sprintf("  blockade: %d filas, %d estudios\n", nrow(blockade), uniqueN(blockade$author)))
+cat(sprintf("  correlations: %d filas, %d estudios, %d clusters\n",
+            nrow(corr), uniqueN(corr$study), uniqueN(corr$cluster_id)))
+cat(sprintf("  no recuperables: %d\n", nrow(unret)))
