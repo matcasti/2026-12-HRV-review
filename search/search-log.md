@@ -152,3 +152,14 @@ imprime 2010 como año en línea; el volumen 589(2) corresponde a 2011 y así se
 cita. Lo mismo con Maki, que PMC fecha en 2023 con el número 39(1). doi.org,
 api.crossref.org y el servicio REST de Europe PMC están fuera de alcance desde
 aquí, de modo que ninguno de los dos años se pudo confirmar contra Crossref.
+
+## 18 de diciembre — intento de repetir la jugada en el brazo de correlaciones
+
+La ruta que funcionó para el bloqueo fue buscar revisiones y minar su tabla de
+incluidos, así que se probó lo mismo con las correlaciones entre índices de HRV y
+medidas directas de actividad simpática. No dio nada. La revisión sistemática más
+reciente que apareció, Ooi et al., *Biomed Eng Online* 23:23 (2024), PMC10880234,
+revisa diecinueve estudios de función autonómica no invasiva en hipertensión,
+pero relaciona los índices con rigidez arterial y grosor íntima-media, no con
+microneurografía ni con derrame de noradrenalina. Sus tres estudios de HRV no
+sirven. Queda anotado para no repetir la búsqueda con las mismas palabras.
