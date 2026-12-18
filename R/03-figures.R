@@ -6,7 +6,8 @@ BLOCKADE_GROUP_LABELS <- c(
   ganglionic            = "Bloqueo ganglionar (trimetafan)",
   double                = "Bloqueo doble",
   beta                  = "Bloqueo beta-adrenergico",
-  central_sympatholytic = "Simpaticolisis central (clonidina)"
+  central_sympatholytic = "Simpaticolisis central (clonidina)",
+  placebo               = "Placebo"
 )
 
 #' Dot plot of post/pre ratios on a log axis, grouped by intervention.

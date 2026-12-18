@@ -182,3 +182,38 @@ cuestión de desenlace.
 
 Los dos que sí reportan potencia absoluta siguen tras editorial: Bolea et al.
 2014 en IEEE Xplore y Schiffers et al. 2010 en Springer.
+
+## Los dos PDF que Matías consiguió: uno extraído, uno cerrado
+
+**Fecha:** 18 de diciembre de 2026.
+**Por qué:** dos de los once candidatos de la revisión de Maki estaban tras una
+barrera de pago y no se podían recuperar desde aquí. Matías los bajó y los pasó.
+
+**Schiffers et al. 2010** (*World J Urol* 28(5):651-656). Extraído: 15 filas,
+tres brazos paralelos de diez mujeres jóvenes sanas (placebo, tolterodina ER
+4 mg, tolterodina ER 8 mg), ECG de diez minutos en supino antes y cuatro horas
+después de la dosis. La tabla 1 viene en medianas con rango intercuartil, así
+que las filas llevan `center = median` y `disp_type = IQR`, con el ancho
+Q3 − Q1 en la columna de dispersión; no entran en el recuento de k ni en los
+rangos publicados. Con 8 mg la HF cae 72,7 % y la LF sube 42,9 %, y el cociente
+LF/HF que reporta el propio artículo pasa de 0,9 a 2,9 (p = 0,007). El brazo
+placebo baja por su cuenta entre 14,9 % y 36,4 % en las mismas cuatro horas:
+el caveat queda declarado en el capítulo 3. Marcas: antimuscarínico oral
+periférico, no atropina intravenosa; grupos paralelos, no cruzado; muestra
+íntegramente femenina.
+
+**Bolea et al. 2014** (IEEE EMBC 2014:3252-5). Leído completo, **no extraíble**.
+Su única tabla compara dos condiciones construidas —supino con propranolol
+contra de pie con atropina— en medianas con cuartiles y unidades adimensionales;
+los valores de control frente a bloqueo están solo en la figura 3, y la regla de
+no leer cifras de gráficos lo deja fuera de los datos. Su fila en
+`unretrieved_studies.csv` queda cerrada con `blocked_by = "figures only; the
+paper was read"`. El texto sí se usa en el capítulo 3: el bloqueo parasimpático
+redujo significativamente la potencia LF y la HF mientras el simpático solo
+cambió una de las entropías, y los autores leen la LF normalizada como marcador
+simpático porque resultó más baja tras propranolol que tras atropina —una
+comparación entre dos fármacos, no contra el control, sobre un cociente cuyo
+denominador la atropina destruye.
+
+**Queda para él:** nada de estos dos. Los nueve candidatos restantes de la lista
+de Maki siguen sin recuperar.
