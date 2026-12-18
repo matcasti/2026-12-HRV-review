@@ -13,11 +13,12 @@ Una fila por comparación pre/post dentro de un estudio.
 | `stratum` | `pharmacological`, `surgical_denervation` o `denervated_then_blocked`. Solo el primero entra en la síntesis principal |
 | `intervention` | `muscarinic`, `beta`, `double`, `ganglionic`, `bilateral_vagotomy`, `ganglionated_plexi_ablation` |
 | `drug_dose` | Fármaco y dosis tal como los reporta el artículo |
-| `outcome`, `band`, `units` | Desenlace, banda espectral y unidades. `undeclared` donde el artículo no las da |
+| `outcome`, `band`, `units` | Desenlace, banda espectral y unidades. `undeclared` donde el artículo no las da. `ln_ms2` marca potencia publicada como logaritmo natural de la varianza |
+| `scale` | Escala en la que están `mean_*` y `disp_*`: `identity` (la cifra es la potencia) o `log` (la cifra ya es su logaritmo). Decide cómo se calcula el tamaño de efecto; ver `R/02-effect-sizes.R` |
 | `mean_pre`, `mean_post` | Medias publicadas |
 | `disp_pre`, `disp_post`, `disp_type` | Dispersión y su tipo: `SD`, `SEM` o `undeclared`. El código homogeneiza a DE con `sd = sem * sqrt(n)` |
 | `source_location` | Tabla o sección exacta del artículo |
-| `flag` | Advertencias: dispersión cero, unidades no declaradas, bloqueo incompleto, grupo control no pareado |
+| `flag` | Advertencias separadas por `;`: dispersión cero, unidades no declaradas, bloqueo incompleto, grupo control no pareado, cifra leída solo de la capa de texto del PDF |
 
 ## correlations_extraction.csv
 

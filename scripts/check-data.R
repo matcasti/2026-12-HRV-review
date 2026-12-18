@@ -37,6 +37,16 @@ check(all(blockade$mean_pre > 0 & blockade$mean_post >= 0), "blockade: medias no
 # El tipo de dispersion esta en el vocabulario esperado.
 check(all(blockade$disp_type %in% c("SD", "SEM", "undeclared")), "blockade: disp_type fuera de vocabulario")
 
+# La escala de las medias esta en el vocabulario esperado. Una fila sin escala
+# declarada se trata como identity aguas abajo, asi que aqui se exige explicita.
+check("scale" %in% names(blockade), "blockade: falta la columna scale")
+check(all(blockade$scale %in% c("identity", "log")), "blockade: scale fuera de vocabulario")
+
+# Una media en escala log puede ser negativa, pero en escala identity la
+# potencia y la varianza son siempre positivas.
+check(all(blockade[scale == "identity", c(mean_pre, mean_post)] > 0),
+      "blockade: media no positiva en escala identity")
+
 # Las correlaciones estan en rango.
 check(all(is.na(corr$r) | abs(corr$r) <= 1), "correlations: hay r fuera de [-1, 1]")
 
@@ -59,7 +69,8 @@ check(length(solapados) == 0,
 qmd <- list.files(root, pattern = "\\.qmd$", recursive = TRUE, full.names = TRUE)
 qmd <- qmd[!grepl("/_output/", qmd)]
 texto <- unlist(lapply(qmd, readLines, encoding = "UTF-8", warn = FALSE))
-citas <- unlist(regmatches(texto, gregexpr("(?<![[:alnum:]._-])@[[:alpha:]][[:alnum:]_:-]*", texto, perl = TRUE)))
+# El guion previo de la forma [-@clave] (cita con autor suprimido) si cuenta.
+citas <- unlist(regmatches(texto, gregexpr("(?<![[:alnum:]._])@[[:alpha:]][[:alnum:]_:-]*", texto, perl = TRUE)))
 citas <- unique(sub("^@", "", citas))
 citas <- citas[!grepl("^(sec|fig|tbl|eq|lst|thm|lem|cor|prp|cnj|def|exm|exr|sol|rem)-", citas)]
 bib <- readLines(file.path(root, "bib", "references.bib"), encoding = "UTF-8", warn = FALSE)

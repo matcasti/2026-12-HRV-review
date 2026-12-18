@@ -10,6 +10,33 @@
 #' Exact by definition; no approximation enters here.
 ln_rr <- function(mean_pre, mean_post) log(mean_post / mean_pre)
 
+#' Log response ratio for a study reported on either scale.
+#'
+#' A study that publishes the mean of log-transformed values (Cacioppo et al.
+#' 1994 reports ln variance) already gives lnRR as a difference of means:
+#' mean(log x_post) - mean(log x_pre) IS the mean paired log ratio, exactly.
+#' Back-transforming the means to raw variance first would be both unnecessary
+#' and wrong, because exp() of a mean of logs is a geometric mean.
+#' scale is "identity" or "log"; anything else is an error rather than a
+#' silently wrong number.
+ln_rr_scaled <- function(mean_pre, mean_post, scale) {
+  if (!all(scale %in% c("identity", "log"))) {
+    stop("scale must be \"identity\" or \"log\": got ",
+         paste(unique(setdiff(scale, c("identity", "log"))), collapse = ", "))
+  }
+  data.table::fifelse(scale == "log",
+                      mean_post - mean_pre,
+                      ln_rr(mean_pre, mean_post))
+}
+
+#' Variance of lnRR for a PAIRED design reported on the log scale.
+#' Here lnRR is a difference of two means of logs, so its variance is exact:
+#' (sd_pre^2 + sd_post^2 - 2 * rho * sd_pre * sd_post) / n. No delta method,
+#' and no dependence on how close a mean sits to zero.
+var_ln_rr_log_scale <- function(sd_pre, sd_post, n, rho = 0) {
+  (sd_pre^2 + sd_post^2 - 2 * rho * sd_pre * sd_post) / n
+}
+
 #' Second-order bias correction for lnRR (Lajeunesse 2015).
 #' The first-order estimator is biased when the coefficient of variation of a
 #' mean is not small, which is exactly the regime of post-blockade spectral
@@ -25,10 +52,15 @@ ln_rr_corrected <- function(mean_pre, sd_pre, mean_post, sd_post, n) {
 #'              (n * mean_pre * mean_post))
 #' rho = 0 reduces to the independent-groups formula and is the conservative
 #' upper bound used when the pre-post correlation is unreported.
-var_ln_rr_paired <- function(mean_pre, sd_pre, mean_post, sd_post, n, rho = 0) {
-  cv2_of_mean(mean_pre, sd_pre, n) +
-    cv2_of_mean(mean_post, sd_post, n) -
-    2 * rho * sd_pre * sd_post / (n * mean_pre * mean_post)
+var_ln_rr_paired <- function(mean_pre, sd_pre, mean_post, sd_post, n, rho = 0,
+                             scale = "identity") {
+  data.table::fifelse(
+    scale == "log",
+    var_ln_rr_log_scale(sd_pre, sd_post, n, rho),
+    cv2_of_mean(mean_pre, sd_pre, n) +
+      cv2_of_mean(mean_post, sd_post, n) -
+      2 * rho * sd_pre * sd_post / (n * mean_pre * mean_post)
+  )
 }
 
 #' Flag rows where the delta method should not be trusted.
@@ -44,14 +76,21 @@ flag_delta_unreliable <- function(mean_post, sd_post, n, threshold = 0.3) {
 #' and the reliability flag. Nothing is dropped: flags are columns, not filters.
 compute_blockade_effects <- function(dt, rho_values = c(0, 0.5)) {
   out <- data.table::copy(dt)
-  out[, ratio := mean_post / mean_pre]
-  out[, lnrr := ln_rr(mean_pre, mean_post)]
-  out[, lnrr_corrected := ln_rr_corrected(mean_pre, sd_pre, mean_post, sd_post, n)]
+  if (is.null(out$scale)) out[, scale := "identity"]
+  out[, lnrr := ln_rr_scaled(mean_pre, mean_post, scale)]
+  out[, ratio := exp(lnrr)]
+  # The second-order correction is a property of the delta method on the raw
+  # scale; on the log scale lnRR is already exact, so it is left equal to lnrr.
+  out[, lnrr_corrected := data.table::fifelse(
+    scale == "log", lnrr,
+    ln_rr_corrected(mean_pre, sd_pre, mean_post, sd_post, n))]
   for (rho in rho_values) {
     col <- paste0("var_lnrr_rho", sub("\\.", "", as.character(rho)))
-    out[, (col) := var_ln_rr_paired(mean_pre, sd_pre, mean_post, sd_post, n, rho)]
+    out[, (col) := var_ln_rr_paired(mean_pre, sd_pre, mean_post, sd_post, n, rho, scale)]
   }
-  out[, delta_unreliable := flag_delta_unreliable(mean_post, sd_post, n)]
+  # The delta method is not used on the log scale, so it cannot be unreliable there.
+  out[, delta_unreliable := scale != "log" &
+        flag_delta_unreliable(mean_post, sd_post, n)]
   out[, pct_change := 100 * (ratio - 1)]
   out[, fold_label := format_fold(ratio)]
   out[]

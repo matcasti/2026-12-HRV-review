@@ -13,16 +13,22 @@ effects  <- compute_blockade_effects(blockade)
 
 # Rangos citados en el texto, calculados desde los datos para que no queden
 # desfasados si se corrige una cifra o se anade un estudio.
-musc_lfhf <- effects[intervention == "muscarinic" & band %in% c("LF", "HF"), -100 * (ratio - 1)]
-musc_all  <- effects[intervention == "muscarinic" & outcome == "spectral_power", -100 * (ratio - 1)]
+# Solo el estrato farmacologico entra en la sintesis principal (ver data/README.md):
+# las filas de bloqueo tras denervacion se describen aparte.
+musc <- effects[intervention == "muscarinic" & stratum == "pharmacological"]
+musc_lfhf <- musc[band %in% c("LF", "HF"), -100 * (ratio - 1)]
+musc_all  <- musc[outcome == "spectral_power", -100 * (ratio - 1)]
+musc_k    <- uniqueN(musc[, paste(author, year)])
 fmt1 <- function(x) formatC(x, format = "f", digits = 1, decimal.mark = ",")
 ```
 
 El bloqueo muscarínico suprime entre el `r fmt1(min(musc_lfhf))` % y el `r fmt1(max(musc_lfhf))` % de la potencia de las bandas LF y HF del RR en reposo —y entre el `r fmt1(min(musc_all))` % y el `r fmt1(max(musc_all))` % si se incluye VLF—, mientras el bloqueo beta-adrenérgico **la aumenta**. Esa asimetría, y no la magnitud de la supresión vagal, es el hallazgo que decide la cuestión: si LF indexara actividad simpática, bloquear la rama simpática debería reducirla.
 
-## Tres estudios, no diez
+## Cuatro estudios, no diez
 
-Solo tres estudios independientes reportan bloqueo muscarínico en reposo con media, dispersión y n extraíbles de texto o tabla. El resto de la literatura canónica publica sus valores únicamente en figuras, o no los publica. Aplicamos la regla de no leer cifras de gráficos, de modo que el conjunto de datos disponible es pequeño y sesgado hacia los estudios que tabularon.
+Solo `r musc_k` estudios independientes reportan bloqueo muscarínico en reposo con media, dispersión y n extraíbles de texto o tabla. El resto de la literatura canónica publica sus valores únicamente en figuras, o no los publica. Aplicamos la regla de no leer cifras de gráficos, de modo que el conjunto de datos disponible es pequeño y sesgado hacia los estudios que tabularon.
+
+El cuarto es Cacioppo et al. [-@cacioppo1994], que tabula la potencia como logaritmo natural de la varianza en lugar de en ms². En esa escala el tamaño de efecto es la diferencia de medias, no su razón, de modo que el código lo trata aparte según la columna `scale` del archivo de extracción. Sus cifras se leyeron de la capa de texto del PDF y quedan marcadas como pendientes de cotejo con el ejemplar impreso.
 
 ```{r}
 #| label: tbl-blockade-raw
@@ -49,7 +55,7 @@ knitr::kable(
 )
 ```
 
-Con $k = 3$ estudios muscarínicos independientes, un modelo de efectos aleatorios no es defendible. La varianza entre estudios no es estimable con fiabilidad por debajo de cinco estudios: el estimador colapsa hacia cero y produce intervalos falsamente estrechos, de modo que cualquier $I^2$ que publicáramos sería ruido. Hay además tres obstáculos técnicos específicos de este dominio.
+Con $k =$ `r musc_k` estudios muscarínicos independientes, un modelo de efectos aleatorios no es defendible. La varianza entre estudios no es estimable con fiabilidad por debajo de cinco estudios: el estimador colapsa hacia cero y produce intervalos falsamente estrechos, de modo que cualquier $I^2$ que publicáramos sería ruido. Hay además tres obstáculos técnicos específicos de este dominio.
 
 Las medias posteriores al bloqueo se acercan a cero —HF de 1441,0 a 0,9—, y la varianza de la razón logarítmica se dispara cuando eso ocurre, invalidando la aproximación habitual. Una celda tiene dispersión cero reportada (LF post de Zhang, $1 \pm 0$) y no admite varianza alguna. Y los desenlaces no son reconciliables entre estudios: densidad espectral en ms²/Hz, potencia integrada en ms², unidades no declaradas y porcentajes normalizados, con límites de banda que difieren.
 
@@ -62,7 +68,7 @@ knitr::kable(
 )
 ```
 
-Presentamos por tanto razones por estudio, sin estimador agrupado. Un número combinado con $k = 3$ sería el punto por donde un revisor derribaría el trabajo sin tocar su argumento de fondo, y además no haría falta: el efecto no es marginal, es de dos órdenes de magnitud.
+Presentamos por tanto razones por estudio, sin estimador agrupado. Un número combinado con $k =$ `r musc_k` sería el punto por donde un revisor derribaría el trabajo sin tocar su argumento de fondo, y además no haría falta: el efecto no es marginal, es de dos órdenes de magnitud.
 
 ## Tres correcciones a la literatura secundaria
 
@@ -76,7 +82,7 @@ La cifra de supresión cercana al 99 % circula en revisiones sin que sus fuentes
 
 ## Qué dice la evidencia que sí se puede leer
 
-La dirección del efecto muscarínico es consistente en los tres estudios independientes, con reducciones de `r fmt1(min(musc_all))` % a `r fmt1(max(musc_all))` % según banda y estudio. El valor más bajo del rango corresponde a la banda VLF de un solo estudio; restringido a LF y HF —las bandas sobre las que recae la afirmación simpática— el piso sube a `r fmt1(min(musc_lfhf))` %. El bloqueo ganglionar produce el mismo patrón en las tres bandas y lleva la desviación estándar del RR de 49 a 5 ms, lo que equivale a suprimir cerca del 99 % de la varianza.
+La dirección del efecto muscarínico es consistente en los `r musc_k` estudios independientes, con reducciones de `r fmt1(min(musc_all))` % a `r fmt1(max(musc_all))` % según banda y estudio. El valor más bajo del rango corresponde a la banda VLF de un solo estudio; restringido a LF y HF —las bandas sobre las que recae la afirmación simpática— el piso sube a `r fmt1(min(musc_lfhf))` %. El bloqueo ganglionar produce el mismo patrón en las tres bandas y lleva la desviación estándar del RR de 49 a 5 ms, lo que equivale a suprimir cerca del 99 % de la varianza.
 
 El contraste con el betabloqueo es lo decisivo. En Fontolliet el metoprolol **aumenta** la potencia total un 24 %, la LF un 58 % y la HF un 77 %. En Reyes del Paso la reduce apenas: 21 % en LF y 13 % en HF, con desviaciones estándar que superan las medias. Un índice cuya potencia crece al bloquear la rama simpática no puede ser una medida de actividad simpática, y esa conclusión no requiere ningún modelo estadístico.
 

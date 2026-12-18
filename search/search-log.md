@@ -25,3 +25,28 @@ Ver `data/raw/unretrieved_studies.csv`, ordenado por prioridad. Los cuatro prime
 *Psychophysiology* 31:586-598, PDF en abierto en el sitio del laboratorio. Diez sujetos, sentados, atropina 2 mg, metoprolol 14 mg y bloqueo doble. El desenlace es el logaritmo natural de la varianza de la banda respiratoria, no potencia espectral, de modo que la razón post/pre sale como `exp(HF_post - HF_pre)` y no entra en la columna `outcome` actual sin declarar esa transformación. La dispersión es EEM.
 
 Las cifras se leyeron de una extracción automática de texto del PDF que advirtió columnas desalineadas en una de las dos tablas. Por la regla de trazabilidad no entran a `blockade_extraction.csv` hasta leerlas en el PDF. Si se confirman, serían el cuarto estudio muscarínico independiente, con el umbral de síntesis fijado en cinco.
+
+### Resultado de la verificación de Cacioppo 1994
+
+Las celdas de HF se leyeron dos veces, en consultas separadas, y coincidieron en
+ambas: Tabla 1 (basal posinfusión) da 6,68 (0,30) salino, 1,08 (0,27) atropina,
+7,08 (0,40) metoprolol y 1,61 (0,24) doble; Tabla 2 (medias por postura y
+bloqueo), columna de sentado, da 6,58 (0,35), 1,11 (0,23), 7,08 (0,34) y 1,73
+(0,20). Se extrajo la columna de sentado de la Tabla 2 porque es un registro
+estacionario de tres minutos en sedestación, que es lo que pide el criterio de
+reposo; la postura del basal posinfusión no se declara.
+
+El estudio entra como cuarto estudio muscarínico independiente del estrato
+farmacológico, con tres salvedades anotadas en el archivo de extracción. La
+primera: las cifras provienen de la capa de texto del PDF, no del ejemplar
+impreso, y quedan marcadas `text_layer_only_pending_print_check`. La segunda:
+la asignación sentado/de pie en la Tabla 2 se infiere del orden de las filas,
+porque las filas no llevan rótulo explícito. La tercera: el control es el día de
+salino, no una medición previa al fármaco en el mismo día, lo que ya figura en
+`flag`.
+
+Con el estudio incorporado, el rango de supresión muscarínica en LF y HF no
+cambia (97,1 % a 99,9 %): la supresión por atropina es del 99,6 %, dentro del
+rango existente. El metoprolol aumenta la potencia de HF un 64,9 %, también
+dentro del rango. El umbral preespecificado de cinco estudios sigue sin
+alcanzarse, de modo que no se publica estimador combinado.
