@@ -2,7 +2,9 @@
 
 Revisión crítica sobre la interpretación simpática de la variabilidad de la frecuencia cardíaca medida en reposo, con todo el material para reproducirla.
 
-**Tesis.** En reposo la influencia simpática sobre el intervalo RR reside en el primer momento de la serie —su nivel— y no en el segundo —su dispersión—. Como todo índice de HRV es invariante a la locación, el error no es de interpretación de bandas sino de especificación del modelo.
+**Tesis.** En reposo la influencia simpática sobre el intervalo RR reside en el primer momento de la serie, su nivel, y no en el segundo, su dispersión. Como todo índice de HRV es invariante a la locación, el error no es de interpretación de bandas sino de especificación del modelo.
+
+El artículo se escribe en inglés y vive completo en `paper.qmd`.
 
 ## Requisitos
 
@@ -25,26 +27,26 @@ Todo se corre desde la raíz del repositorio.
 make all
 ```
 
-Verifica los datos, busca datos personales en los archivos versionados, y renderiza el libro HTML y el manuscrito Word en `_output/html/` y `_output/word/`. `make help` lista todos los objetivos:
+Verifica los datos, busca datos personales en los archivos versionados, y renderiza el artículo en HTML y en Word en `_output/html/` y `_output/word/`. `make help` lista todos los objetivos:
 
 | Para hacer esto | Corre | Salida |
 |---|---|---|
 | Revisar las tablas de extracción, las citas y los datos personales | `make check` | |
-| Libro HTML (texto, tablas, figuras y código) | `make html` | `_output/html/index.html` |
+| Artículo en HTML (texto, tablas, figuras y código) | `make html` | `_output/html/paper.html` |
 | Manuscrito Word para la revista | `make docx` | `_output/word/` |
 | PDF vía LaTeX | `make pdf` | `_output/pdf/` |
 | Vista en vivo mientras se edita | `make preview` | |
 | Borrar todo lo regenerable | `make clean` | |
 
-Sin `make`: `Rscript scripts/check-data.R`, `Rscript scripts/check-pii.R` y `quarto render --to html --output-dir _output/html`. Las figuras y `data/derived/` se calculan dentro de los capítulos al renderizar; `freeze: auto` reutiliza los chunks que no cambiaron.
+Sin `make`: `Rscript scripts/check-data.R`, `Rscript scripts/check-pii.R` y `quarto render --to html --output-dir _output/html`. Las figuras y `data/derived/` se calculan dentro del artículo al renderizar; `freeze: auto` reutiliza los chunks que no cambiaron.
 
 ## Estructura
 
 ```
-├── README.md  LICENSE  Makefile  DESCRIPTION  _quarto.yml  index.qmd  references.qmd
+├── README.md  LICENSE  Makefile  DESCRIPTION  _quarto.yml
 │
-├── manuscript/              Una sección del artículo por archivo, en orden de lectura
-├── analysis/                Las dos síntesis cuantitativas, con el código visible
+├── paper.qmd                El artículo completo, en inglés, en un solo archivo
+├── analysis/                Las dos síntesis cuantitativas, material suplementario
 ├── R/                       Módulos: setup, carga, tamaños de efecto, figuras
 ├── data/raw/                Tablas de extracción. Solo lectura
 ├── data/derived/            Salidas calculadas. Regenerables, no se versionan
@@ -55,7 +57,7 @@ Sin `make`: `Rscript scripts/check-data.R`, `Rscript scripts/check-pii.R` y `qua
 └── scripts/                 Verificación de datos y citas, y de datos personales
 ```
 
-El flujo va en un solo sentido: `data/raw/` → `R/` → capítulos `.qmd` → `_output/`. Lo que se edita está en `data/raw/`, `R/`, `manuscript/`, `analysis/` y `bib/`; `_output/`, `figures/` y `data/derived/` se regeneran.
+El flujo va en un solo sentido: `data/raw/` → `R/` → `paper.qmd` → `_output/`. Lo que se edita está en `data/raw/`, `R/`, `paper.qmd`, `analysis/` y `bib/`; `_output/`, `figures/` y `data/derived/` se regeneran.
 
 ## Reglas que sostienen la reproducibilidad
 
@@ -71,7 +73,7 @@ Trabajo por ramas, una por sección o por tarea:
 
 ```bash
 git checkout -b seccion/discusion
-# editar manuscript/10-discussion.qmd
+# editar la sección correspondiente de paper.qmd
 make preview
 git commit -am "Discusión: confrontar Castiglioni 2025"
 ```

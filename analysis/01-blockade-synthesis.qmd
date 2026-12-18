@@ -1,6 +1,6 @@
-# Síntesis cuantitativa: bloqueo autonómico {#sec-sintesis-bloqueo}
+# Quantitative synthesis of autonomic blockade {#sec-blockade-synthesis}
 
-Este apéndice muestra el cálculo completo de los tamaños de efecto de @sec-bloqueo y el razonamiento que lleva a **no** publicar un estimador combinado. El código está a la vista a propósito: la decisión de no agregar es un resultado, no una omisión.
+This appendix shows the full computation of the effect sizes used in the main text and the reasoning that leads to **not** publishing a pooled estimate. The code is deliberately on view, because the decision not to aggregate is a result rather than an omission.
 
 ```{r}
 #| label: setup
@@ -13,11 +13,11 @@ blockade <- load_blockade()
 effects  <- compute_blockade_effects(blockade, rho_values = c(0, 0.5))
 ```
 
-## Tamaños de efecto
+## Effect sizes
 
 ```{r}
 #| label: tbl-effects
-#| tbl-cap: "Razón, lnRR, lnRR con corrección de segundo orden, y varianza pareada bajo dos supuestos de correlación pre-post."
+#| tbl-cap: "Ratio, lnRR, lnRR with the second order correction, and paired variance under two assumptions about the pre to post correlation."
 knitr::kable(
   effects[stratum == "pharmacological",
           .(author, band, intervention,
@@ -30,61 +30,61 @@ knitr::kable(
 )
 ```
 
-La corrección de segundo orden y la varianza divergen de forma visible en las filas donde la media posterior se aproxima a cero. Eso no es un defecto del cálculo: es la señal de que el estimador no es apropiado en ese régimen.
+The second order correction and the variance diverge visibly in the rows where the post blockade mean approaches zero. That is not a defect of the computation but the signal that the estimator is inappropriate in that regime.
 
-En las filas de Cacioppo et al. [-@cacioppo1994] las columnas `lnrr` y `lnrr_corr` coinciden, y `delta_unreliable` es `FALSE` por construcción. El artículo publica la potencia como logaritmo natural de la varianza, de modo que el lnRR es una diferencia de medias y no una razón: es exacto, su varianza también lo es, y no hay método delta que corregir.
+In the rows from Cacioppo et al. [-@cacioppo1994] the lnRR and its corrected version coincide, and the delta method is not flagged as unreliable, by construction. The article publishes power as the natural logarithm of the variance, so the lnRR is a difference of means rather than a ratio. It is exact, so is its variance, and there is no delta method to correct.
 
-## Por qué k decide
+## Why k decides the matter
 
 ```{r}
 #| label: tbl-k
-#| tbl-cap: "Filas frente a estudios independientes, por intervención y especie."
+#| tbl-cap: "Rows against independent studies, by intervention and species."
 knitr::kable(count_independent_studies(
   effects[stratum == "pharmacological" & center == "mean"],
   by = c("intervention", "species")))
 ```
 
-El umbral preespecificado fue de cinco estudios independientes por subgrupo. Ningún subgrupo lo alcanza.
+The prespecified threshold was five independent studies per subgroup. No subgroup reaches it.
 
-El recuento se hace por intervención **y por especie**. Al incorporar Beckers et al. [-@beckers2006], que tabula medias con desviación estándar en la rata, el subgrupo muscarínico sumaría cinco estudios si se contaran juntas las especies. Contarlos juntos sería un error de otro orden que el del umbral: promediar un experimento en rata con cuatro en humano no estima el efecto de bloquear el vago en ninguna de las dos especies, y en la banda LF las dos poblaciones ni siquiera se mueven en la misma dirección bajo betabloqueo. El manuscrito filtra por `species == "human"` en los rangos que cita y describe el estrato animal aparte.
+The count is made by intervention **and by species**. With Beckers et al. [-@beckers2006] included, which tabulates means with standard deviations in the rat, the muscarinic subgroup would add up to five studies were the species counted together. Counting them together would be an error of a different order from the threshold itself, because averaging one rodent experiment with four human ones estimates the effect of blocking the vagus in neither species, and in the LF band the two populations do not even move in the same direction under beta blockade. The main text therefore restricts the ranges it quotes to the human rows and describes the animal stratum separately.
 
-El recuento se hace solo sobre las filas con media publicada. Castiglioni et al. [-@castiglioni2011] aporta un quinto estudio de bloqueo muscarínico en reposo, pero publica medianas con el error estándar de la mediana: su razón queda en la @tbl-effects como descripción, con `center` en `median` y `delta_unreliable` en verdadero, y no cuenta para el umbral, porque una mediana no entrega varianza al modelo. Contarlo haría que el subgrupo muscarínico pareciera alcanzar el umbral sin que ninguna estimación agrupada fuera posible.
+The count is made only over the rows with a published mean. Castiglioni et al. [-@castiglioni2011] supplies a fifth study of resting muscarinic blockade, but it publishes medians with the standard error of the median. Its ratio remains in @tbl-effects as description, with its centre recorded as a median and the delta method flagged as unreliable, and it does not count toward the threshold, because a median yields no variance to the model. Counting it would make the muscarinic subgroup appear to reach the threshold while no pooled estimate was possible.
 
 ```{r}
 #| label: k-check
 k <- count_independent_studies(effects[stratum == "pharmacological" & center == "mean"],
                                by = c("intervention", "species"))
-k[, suficiente_para_efectos_aleatorios := n_studies >= 5]
+k[, enough_for_random_effects := n_studies >= 5]
 k[]
 ```
 
-## Qué pasaría si se forzara el modelo
+## What would happen if the model were forced
 
-Se deja deliberadamente sin ejecutar. Con `metafor` instalado, un `rma(yi = lnrr, vi = var_lnrr_rho0)` sobre el subgrupo muscarínico devuelve un número, pero su intervalo depende casi por completo del estimador de heterogeneidad elegido, y la fila con dispersión cero debe excluirse a mano. Ese número no sería evidencia.
+This is deliberately left unrun. With metafor installed, fitting a random effects model to the muscarinic subgroup returns a number, but its interval depends almost entirely on the heterogeneity estimator chosen, and the row with zero dispersion has to be excluded by hand. That number would not be evidence.
 
 ```{r}
 #| label: forced-model
 #| eval: false
-# Ejemplo de lo que NO se reporta en el manuscrito.
+# An example of what is NOT reported in the main text.
 library(metafor)
 musc <- effects[intervention == "muscarinic" & stratum == "pharmacological" &
                   delta_unreliable == FALSE & species == "human"]
 rma(yi = musc$lnrr, vi = musc$var_lnrr_rho0, method = "REML", test = "knha")
 ```
 
-## Sensibilidad a la correlación pre-post
+## Sensitivity to the pre to post correlation
 
 ```{r}
 #| label: fig-rho-sensitivity
-#| fig-cap: "Varianza del lnRR bajo rho = 0 y rho = 0,5. La diferencia marca cuánto depende cualquier modelo del supuesto que ningún estudio reporta."
+#| fig-cap: "Variance of the lnRR under rho = 0 and rho = 0.5. The difference shows how much any model depends on an assumption that no study reports."
 musc <- effects[intervention == "muscarinic" & stratum == "pharmacological" &
                   delta_unreliable == FALSE & species == "human"]
 long <- data.table::melt(
   musc[, .(label = paste(sub(" et al.", "", author), band), var_lnrr_rho0, var_lnrr_rho05)],
-  id.vars = "label", variable.name = "supuesto", value.name = "varianza"
+  id.vars = "label", variable.name = "assumption", value.name = "variance"
 )
-ggplot(long, aes(x = varianza, y = label, colour = supuesto)) +
+ggplot(long, aes(x = variance, y = label, colour = assumption)) +
   geom_point(size = 2.5) +
-  labs(x = "Varianza del lnRR", colour = NULL) +
+  labs(x = "Variance of the lnRR", colour = NULL) +
   theme_review()
 ```

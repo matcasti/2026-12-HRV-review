@@ -2,12 +2,12 @@
 # caller's job, so the same builder works in a Quarto chunk and in a script.
 
 BLOCKADE_GROUP_LABELS <- c(
-  muscarinic            = "Bloqueo muscarinico (atropina)",
-  ganglionic            = "Bloqueo ganglionar (trimetafan)",
-  double                = "Bloqueo doble",
-  beta                  = "Bloqueo beta-adrenergico",
-  alpha                 = "Bloqueo alfa-adrenergico (fentolamina)",
-  central_sympatholytic = "Simpaticolisis central (clonidina)",
+  muscarinic            = "Muscarinic blockade (atropine)",
+  ganglionic            = "Ganglionic blockade (trimethaphan)",
+  double                = "Double blockade",
+  beta                  = "Beta adrenergic blockade",
+  alpha                 = "Alpha adrenergic blockade (phentolamine)",
+  central_sympatholytic = "Central sympatholysis (clonidine)",
   placebo               = "Placebo"
 )
 
@@ -15,7 +15,7 @@ BLOCKADE_GROUP_LABELS <- c(
 #' Deliberately has no pooled estimate and no confidence intervals: with four
 #' independent muscarinic studies reporting means and post-blockade means near
 #' zero, neither is defensible. Rows whose centre is a median are shown as a
-#' description only. See analysis/01-blockade-synthesis.qmd for the argument.
+#' description only. The blockade synthesis appendix sets out the argument.
 plot_blockade_ratios <- function(effects) {
   dt <- effects[stratum == "pharmacological" & outcome == "spectral_power"]
   dt[, group_label := factor(
@@ -23,7 +23,7 @@ plot_blockade_ratios <- function(effects) {
     levels = BLOCKADE_GROUP_LABELS
   )]
   dt[, row_label := paste0(sub(" et al.", "", author), " · ", band,
-                           data.table::fifelse(center == "median", " (mediana)", ""),
+                           data.table::fifelse(center == "median", " (median)", ""),
                            data.table::fifelse(species == "human", "",
                                                paste0(" (", species, ")")))]
   dt <- dt[order(group_label, -ratio)]
@@ -36,28 +36,28 @@ plot_blockade_ratios <- function(effects) {
     scale_x_log10(
       limits = c(3e-4, 6),
       breaks = c(1e-3, 1e-2, 1e-1, 1),
-      labels = c("/1000", "/100", "/10", "sin cambio")
+      labels = c("/1000", "/100", "/10", "no change")
     ) +
     scale_colour_manual(values = c(`TRUE` = "#2563eb", `FALSE` = "grey60"), guide = "none") +
     facet_grid(group_label ~ ., scales = "free_y", space = "free_y", switch = "y") +
     labs(
-      title = "El bloqueo muscarinico divide la potencia por cien o mas; en humanos el betabloqueo la aumenta",
-      subtitle = "Razon entre la potencia espectral del RR despues y antes del bloqueo, escala logaritmica",
-      caption = "Sin intervalos de confianza: en casi todas las filas la media tras el bloqueo se acerca a cero y su varianza no es fiable. Las filas marcadas (mediana) son razones de medianas y no entran en ninguna estimacion agrupada. Las filas marcadas con una especie no son humanas y se describen aparte: en la rata el betabloqueo baja la potencia LF.",
+      title = "Muscarinic blockade divides power by a hundred or more, while in humans beta blockade raises it",
+      subtitle = "Ratio between RR spectral power after and before blockade, logarithmic scale",
+      caption = "No confidence intervals are shown, because in almost every row the post blockade mean approaches zero and its variance is unreliable. Rows marked (median) are ratios of medians and enter no pooled estimate. Rows marked with a species are not human and are described separately, since in the rat beta blockade lowers LF power.",
       x = NULL
     ) +
     theme_review()
 }
 
 #' Dot plot of reported correlations, split by what the HRV index was compared
-#' against. Also without a pooled estimate, for the reasons in
-#' analysis/02-correlation-synthesis.qmd.
+#' against. Also without a pooled estimate, for the reasons given in the
+#' concurrent validity synthesis appendix.
 plot_correlations <- function(effects) {
   dt <- data.table::copy(effects)
   dt[, ref_label := data.table::fifelse(
     reference_class == "baroreflex",
-    "Ganancia barorrefleja",
-    "Medida simpatica directa"
+    "Baroreflex gain",
+    "Direct sympathetic measure"
   )]
   dt[, row_label := paste0(sub(" et al.", "", study), " · ", hrv_index)]
   dt <- dt[order(ref_label, r)]
@@ -70,14 +70,14 @@ plot_correlations <- function(effects) {
     scale_size_continuous(range = c(1.5, 4.5), name = "n") +
     facet_grid(ref_label ~ ., scales = "free_y", space = "free_y", switch = "y") +
     labs(
-      title = "Correlaciones reportadas, sin estimador combinado",
-      subtitle = "Las filas de un mismo estudio no son independientes; ver la columna cluster_id",
-      x = "Coeficiente de correlacion"
+      title = "Reported correlations, with no pooled estimate",
+      subtitle = "Rows from one study are not independent, as the cluster column shows",
+      x = "Correlation coefficient"
     ) +
     theme_review()
 }
 
-#' Save a figure at a size that matches the manuscript column.
+#' Save a figure at a size that matches the article column.
 save_figure <- function(plot, filename, width = 8, height = 6, dpi = 320) {
   path <- project_path(PATHS$figures, filename)
   ggplot2::ggsave(path, plot, width = width, height = height, dpi = dpi)

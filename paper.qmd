@@ -1,0 +1,635 @@
+---
+title: "Sympathetic influence does not live in the variance"
+subtitle: "A specification error in resting heart rate variability"
+author:
+  - name: Matías Castillo-Aguilar
+    orcid: 0000-0001-7291-247X
+    affiliations:
+      - name: Escuela de Medicina, Universidad de Magallanes
+        address: Avenida Bulnes 01855
+        city: Punta Arenas
+        country: Chile
+    email: matias.castillo@umag.cl
+    attributes:
+      corresponding: true
+date: last-modified
+date-format: "D MMMM YYYY"
+keywords:
+  - heart rate variability
+  - autonomic nervous system
+  - identifiability
+  - sinoatrial node
+  - construct validity
+abstract: |
+  **Background.** Three decades of criticism have established that spectral indices of heart rate variability measured at rest do not index cardiac sympathetic activity. The criticism was formulated band by band and index by index, and the assumption reappears with every new index. In 2026 a methodological guideline declared the LF/HF ratio invalid while two reviews from the previous year were still using it, one of them as the primary outcome of a meta-analysis.
+
+  **Objective.** To reframe the criticism as a specification problem. At rest the sympathetic influence resides in the first moment of the RR series, its level, and variability indices are location invariant and therefore blind to it.
+
+  **Methods.** A structured search with prespecified criteria across four streams of evidence, together with a verification designed to refute the novelty of the argument. This is not a systematic review. Screening was done by a single reviewer, several databases were unreachable, and no figure was ever read for a number. The quantitative syntheses are exploratory.
+
+  **Results.** Muscarinic blockade suppresses between 97.1 % and 99.9 % of resting LF and HF power of the RR series, and down to a minimum of 94.7 % once VLF is included, while metoprolol *raises* it by as much as 77 %. In one study that publishes medians, propranolol doubles total RR power. The single rodent experiment in the pharmacological stratum does not reproduce that asymmetry, because there propranolol lowers LF power, and that species limit is declared rather than resolved. Only four independent human studies provide extractable means, dispersion and sample sizes, so no pooled estimate is published. In healthy participants there is no association between the indices and directly measured sympathetic activity. The published associations concentrate in spectral ratios, in small clinical cohorts, and with reference measures that index innervation rather than neural discharge. Sympathetic transfer to the RR interval has its corner frequency between 0.01 and 0.02 Hz against a vagal corner of 0.12 to 0.15 Hz. The practice under criticism is not declining, and 2025 was the highest year in absolute terms within the counted series.
+
+  **Conclusion.** The non-identifiability of the sympathetic parameter from location invariant statistics explains why the failure reappears with every new index, and predicts that identification requires perturbation rather than a refinement of resting analysis.
+nocite: |
+  @berger1989, @fontolliet2018, @hayano2019, @heathers2014, @kawadasugimachi2015,
+  @laborde2017, @niewinski2025, @notarius1999, @rahman2011, @reyesdelpaso2013,
+  @sayegh2017, @shaffer2014, @zhang2002
+---
+
+```{r}
+#| label: setup
+#| include: false
+source(here::here("R", "00-setup.R"))
+source(here::here("R", "utils.R"))
+source(here::here("R", "01-load-data.R"))
+source(here::here("R", "02-effect-sizes.R"))
+source(here::here("R", "03-figures.R"))
+
+blockade <- load_blockade()
+effects  <- compute_blockade_effects(blockade)
+corr     <- load_correlations()
+corr_eff <- compute_correlation_effects(corr)
+kinetics <- load_kinetics()
+counts   <- load_prevalence_counts()
+examples <- load_prevalence_examples()
+rob      <- load_risk_of_bias()
+unretrieved <- load_unretrieved()
+
+# Ranges quoted in the text are computed from the data so that they cannot fall
+# out of step when a figure is corrected or a study is added. Only the
+# pharmacological stratum enters the main synthesis, only the rows with a
+# published mean, because a ratio of medians is neither the same estimand nor
+# one that admits a variance, and only the human rows, because averaging one
+# rodent experiment with four human ones estimates nothing.
+musc <- effects[intervention == "muscarinic" & stratum == "pharmacological" &
+                  center == "mean" & species == "human"]
+musc_lfhf <- musc[band %in% c("LF", "HF"), -100 * (ratio - 1)]
+musc_all  <- musc[outcome == "spectral_power", -100 * (ratio - 1)]
+musc_k    <- uniqueN(musc[, paste(author, year)])
+fmt1 <- function(x) formatC(x, format = "f", digits = 1, decimal.mark = ".")
+fmt0 <- function(x) formatC(round(x), format = "d", big.mark = ",")
+div_by <- function(id) fmt0(1 / effects[study_id == id, ratio])
+pc <- function(id) fmt1(abs(effects[study_id == id, pct_change]))
+
+bet <- effects[intervention == "beta" & stratum == "pharmacological" &
+               outcome == "spectral_power" & species == "human"]
+bet_val <- function(autor, banda) fmt1(abs(bet[author %like% autor & band == banda, pct_change]))
+
+rob_rand <- sub(" et al\\.$", "", rob[randomised_blockade_order == "yes", study])
+rob_rand_txt <- paste(rob_rand, collapse = " and ")
+n_human <- uniqueN(blockade[species == "human", paste(author, year)])
+
+simp     <- counts[query %like% "sympathetic activity" & query %like% "heart rate variability"]
+simp_max <- simp[which.max(annual_count)]
+simp_win <- unique(simp$filter)
+svb      <- counts[query %like% "sympathovagal balance"]
+```
+
+# A datable contradiction {#sec-introduction}
+
+In 2026 the methodological guideline of the *American Journal of Physiology, Heart and Circulatory Physiology* declared that the LF/HF ratio is not valid as a measure of sympathovagal balance and that heart rate variability (HRV) is not a specific marker of cardiac sympathetic outflow [@carter2026]. One year earlier, two reviews in *Frontiers in Cardiovascular Medicine* used that same ratio as an index of autonomic balance. One tabulates it with high values read as sympathetic dominance [@liu2025], and the other pools it quantitatively as the primary outcome of a meta-analysis of exercise interventions [@zhang2025].
+
+That contradiction is not a bibliographic lag. The assumption is migrating into new indices at the very moment it is being discredited in the old ones. SD2/SD1 is now proposed as a geometric analogue of the LF/HF ratio for tracking sympathovagal balance [@milovanovic2026], which sidesteps three decades of band specific criticism without answering any of it.
+
+This work argues that the existing criticism evaded its own conclusion. Thirty years of literature showed that resting spectral indices do not covary with directly measured sympathetic activity, and attributed the problem to band assignment. The thesis defended here is different and more general. **At rest, the sympathetic influence on the RR interval resides in the first moment of the series, its level, and not in the second, its dispersion.** Since every HRV index is a functional of the second moment, the error is not one of interpretation but one of specification, because a location parameter is being estimated with a dispersion statistic. If that is correct, no refinement of bands, no normalisation and no geometric index can repair it, because the defect lies not in the estimator but in the moment to which it is applied.
+
+Four independent bodies of evidence are required to sustain the claim, and none of them is sufficient on its own. The first is the autonomic blockade and denervation literature, which bounds how much resting RR variance is of vagal origin (@sec-blockade). The second is the set of studies that measured HRV simultaneously with muscle sympathetic nerve activity, cardiac noradrenaline spillover or innervation imaging, which bounds in which populations and with which indices any association appears at all (@sec-validity). The third is the kinetics of the sinoatrial node, which explains *why* that absence is to be expected and defines the band in which a sympathetic signal survives (@sec-kinetics). The fourth is an audit of the recent literature, which establishes whether the practice under criticism is still current or whether attacking it would amount to building a straw man (@sec-prevalence).
+
+The review integrates them in that order and closes with a formalisation of the argument (@sec-formal), its generalisation to dispersion indices as a class (@sec-generalisation), and a position with respect to the methods that currently claim to recover sympathetic outflow from beat to beat dynamics (@sec-discussion).
+
+# Methods {#sec-methods}
+
+This is a critical review with a structured and prespecified search, two quantitative syntheses and a meta research audit of prevalence. **It is not a PRISMA systematic review.** Screening was carried out by a single reviewer, there was no independent double extraction, and several databases remained unreachable. The quantitative syntheses should be read as exploratory.
+
+## Design and prespecification
+
+The question was decomposed into four streams of evidence with criteria fixed *before* searching. Each stream has its own focal question, its own criteria and its own outcome, and each was searched separately so that one combined query would not return shallow results in all four at once. The protocol accompanies this work as supplementary material.
+
+| Stream | Focal question | Inclusion | Exclusion | Outcome |
+| --- | --- | --- | --- | --- |
+| 1. Blockade and denervation | What fraction of resting RR variance survives blockade? | Beat to beat RR at steady resting state; blockade or denervation; outcome with mean, dispersion and n | No pre and post measurement; mean rate only; reviews without primary data | Mean and SD before and after, by band and intervention |
+| 2. Concurrent validity | Do resting indices correlate with direct measures, and how does that compare with baroreflex gain? | Humans; resting HRV; simultaneous reference (MSNA, spillover, PET, MIBG, PEP) or baroreflex gain | Non simultaneous measures; Holter without a steady segment | Coefficient, n and reference measure |
+| 3. Effector kinetics | What is the frequency response of the sinoatrial node to each input? | Transfer functions from nerve stimulation; biophysical models; molecular mechanism | Studies without dynamic characterisation | Corner frequency, delay, time constants |
+| 4. Prevalence audit | Is the resting sympathetic interpretation still current in 2020 to 2026? | Empirical work from 2020 to 2026 with resting HRV and an explicit sympathetic interpretation | Twenty four hour recordings without a steady segment | Index, interpretation, field, journal |
+
+A fifth search was added to the four streams, an **adversarial novelty check**, designed explicitly to refute the claim that the identifiability argument has not been formulated before. Its literal queries accompany this work as supplementary material.
+
+## Databases searched and databases out of reach
+
+All searches were run on **7 December 2026**. PubMed and PMC were accessed through their web interfaces, as were Europe PMC, Frontiers, Nature, BMC, *Scientific Reports*, CORE, arXiv, bioRxiv, Semantic Scholar and institutional repositories.
+
+Network restrictions left out of reach the Europe PMC, NCBI E-utilities and Semantic Scholar programmatic interfaces, and the domains of the American Physiological Society, the American Heart Association journals, ScienceDirect, part of Wiley and Oxford University Press. Two consequences cannot be papered over. There was **no triangulation across databases** for the prevalence counts, and several central primary studies could not be read in full text. Each of those studies is recorded with its digital object identifier and its priority, and the list is given as supplementary material.
+
+## Extraction
+
+One hard rule was applied without exception, which is that **no figure was ever read for a number, estimated from, or deduced from**. A study whose values exist only in figures was recorded in the table of unretrieved studies together with the location of the datum. Where an article reported means without stating a percentage change, the percentage is computed in code and marked as our own calculation. That distinction matters, because the suppression figure close to 99 % that circulates in the secondary literature is not stated as such in any of the primary articles that support it.
+
+## Quantitative synthesis
+
+For stream 1 the effect size is the **log response ratio**, $\ln\mathrm{RR} = \ln(\bar{x}_{post} / \bar{x}_{pre})$, which suits proportional change on a ratio scale.
+
+Every study uses repeated measures and **none reports the pre to post correlation**, so the independent groups variance formula is wrong here, because it ignores the covariance term. The variance is computed in its paired form,
+
+$$\operatorname{Var}(\ln\mathrm{RR}) = \frac{s^2_{pre}}{n\,\bar{x}^2_{pre}} + \frac{s^2_{post}}{n\,\bar{x}^2_{post}} - \frac{2\rho\, s_{pre} s_{post}}{n\, \bar{x}_{pre} \bar{x}_{post}}$$
+
+and is reported for $\rho = 0$, which reduces to the independent case and is the conservative bound, and for $\rho = 0.5$, rather than hiding the assumption inside a default value. The second order bias correction is applied as well, because the first order estimator becomes biased when the coefficient of variation of a mean is not small, which is exactly the regime of post blockade spectral power.
+
+For stream 2 the correlations are transformed to **Fisher z**, $z = \operatorname{arctanh}(r)$, with exact variance $1/(n-3)$.
+
+In both cases the individual effects are reported with no pooled estimate. The argument is given in @sec-blockade and @sec-validity.
+
+One clarification about publication bias is in order, because in this question it probably works the other way around. A null result between HRV and MSNA is publishable and was in fact published. What may have gone unpublished are the null correlations obtained as secondary analyses. Funnel asymmetry tests are not applied with fewer than ten studies per subgroup.
+
+## Risk of bias
+
+Five prespecified domains were assessed for the blockade studies, chosen because they can reverse the conclusion and not because a generic tool happens to list them. They are control of the breathing pattern, postural control, randomisation of blockade order, verification of blockade completeness, and selective band reporting. Blockade order matters because it is the only design capable of detecting accentuated antagonism, and its almost universal absence is itself a finding.
+
+# What autonomic blockade shows {#sec-blockade}
+
+Muscarinic blockade suppresses between `r fmt1(min(musc_lfhf))` % and `r fmt1(max(musc_lfhf))` % of the power in the LF and HF bands of the resting RR series, and between `r fmt1(min(musc_all))` % and `r fmt1(max(musc_all))` % once VLF is included, while beta adrenergic blockade **increases** it. That asymmetry, rather than the sheer magnitude of the vagal suppression, is what settles the question, because if LF indexed sympathetic activity then blocking the sympathetic branch ought to reduce it.
+
+## Four studies, not ten
+
+Only `r musc_k` independent studies report resting muscarinic blockade with a mean, a dispersion and an n that can be extracted from text or from a table. The rest of the canonical literature publishes its values in figures alone, or does not publish them. The rule against reading numbers off a graph was applied without exception, so the available dataset is small and biased toward the studies that tabulated.
+
+The fourth is Cacioppo et al. [-@cacioppo1994], which tabulates power as the natural logarithm of the variance rather than in ms². On that scale the effect size is a difference of means and not a ratio, so the code handles it separately according to the scale recorded for each row. Its figures were read from the text layer of the PDF and are flagged as awaiting comparison against the printed copy.
+
+A fifth study, Castiglioni et al. [-@castiglioni2011], tabulates VLF, LF, HF and the standard deviation of the RR interval in the supine position under atropine, propranolol and clonidine, but reports **medians** with the standard error of the median. A ratio of medians can be computed and is kept in the data as description, yet its variance cannot, because the delta method needs a standard deviation around a mean. The study therefore enters neither the count of `r musc_k` nor any pooled estimate, and its rows are flagged as unreliable for the delta method. Its interest lies in direction rather than magnitude, since atropine suppresses `r fmt1(abs(effects[study_id == "CAS11-LF-ATR", pct_change]))` % of LF and `r fmt1(abs(effects[study_id == "CAS11-HF-ATR", pct_change]))` % of HF, and propranolol raises both.
+
+The same table carries the datum most uncomfortable for the proposition advanced here. Clonidine, a centrally acting sympatholytic, reduces LF by `r fmt1(abs(effects[study_id == "CAS11-LF-CLO", pct_change]))` % and raises HF by `r fmt1(abs(effects[study_id == "CAS11-HF-CLO", pct_change]))` %. If lowering central sympathetic outflow lowers LF power, then something sympathetic does live in that band. Three considerations qualify the reading without annulling it. Clonidine does not block the effector but reduces discharge upstream, so it also changes arterial pressure and the baroreflex. The standard error of the median of baseline LF, 825, almost equals the median itself, 935, so the fall sits within the noise. And the study does not declare it significant, while it does mark every atropine fall as significant. It stands on record as the single result least favourable to the proposition, and the section on limitations returns to it.
+
+A sixth study arrives by an unexpected route. Schiffers, Sauermann, Schurch and Mehnert [-@schiffers2010] were not studying the autonomic nervous system but the cardiac safety of tolterodine, an oral antimuscarinic prescribed for overactive bladder, and they measured supine HRV before and four hours after the dose in thirty healthy young women, ten per arm, against placebo. At 8 mg, HF falls by `r fmt1(abs(effects[study_id == "SCH10-HF-TOL8", pct_change]))` % and LF **rises** by `r fmt1(abs(effects[study_id == "SCH10-LF-TOL8", pct_change]))` %, so that the LF/HF ratio the article reports moves from 0.9 to 2.9 with p = 0.007. No molecule touched an adrenergic receptor. It is the cleanest demonstration in this review that the ratio moves through its denominator, since withdrawing the vagus is enough to almost triple the index called *sympathovagal balance* with no change in sympathetic traffic at all.
+
+Two reservations accompany that study and both are recorded in the data. Its own placebo arm falls by between `r fmt1(min(abs(effects[author %like% "Schiffers" & intervention == "placebo", pct_change])))` % and `r fmt1(max(abs(effects[author %like% "Schiffers" & intervention == "placebo", pct_change])))` % over the four hours, so part of the fall is not the drug. And tolterodine is a peripheral oral antimuscarinic rather than intravenous atropine, so the blockade is partial and the study does not enter the muscarinic count either, which remains at `r musc_k`. It reports medians with an interquartile range, as the previous one does.
+
+The seventh candidate could be read but not extracted. Bolea, Pueyo, Laguna and Bailón [-@bolea2014] measured LF and HF power, correlation dimension and two entropies in thirteen men under single and double blockade with atropine and propranolol, but their only table compares two constructed conditions, supine with propranolol against standing with atropine, and the control against blockade values remain in a figure. The rule against reading numbers off a graph leaves it out of the data. Its text, however, says two useful things. Parasympathetic blockade significantly reduced both LF and HF power while sympathetic blockade changed only one of the entropies, which is the asymmetry again. And the authors read normalised LF as a sympathetic marker because it came out lower after propranolol than after atropine. That comparison is between two drugs rather than against control, and normalised LF is a ratio whose denominator atropine destroys, so the result is exactly what the argument of this section predicts and not an exception to it.
+
+One result forces a qualification, and it comes from the rat. Silva et al. [-@silva2009] measured pulse interval power in awake Wistar rats, eight per group, under methylatropine and under propranolol, estimated by two different methods. The absolute LF and HF values **did not change** under either blockade, with p = 0.363 and p = 0.150, although methylatropine did shorten the pulse interval significantly. With eight animals per group, absence of significance is not absence of effect, yet it stands on record as the only result in the blockade corpus in which absolute power failed to fall under muscarinic blockade.
+
+What did move in that same experiment says more. Normalised HF **increased** under propranolol with p < 0.001 and fell under methylatropine, and the LF/HF ratio rose after methylatropine according to the Fourier transform while remaining unchanged according to the autoregressive model. In the same animals and the same recording, then, absolute power does not move, its normalised versions do, and two legitimate ways of estimating the spectrum give opposite answers about one series. The authors put the overall disagreement between the two methods at 43 %. Their tables are published as an image, so the study does not enter the data, but the pattern is the one seen in Schiffers, since what changes is not the power but the ratio.
+
+The eighth study carries the suppression furthest. Cysarz, Van Leeuwen, Edelhäuser, Montano, Somers and Porta [-@cysarz2015] reanalysed the Pagani and Montano atropine protocol in ten healthy young subjects and tabulate medians with quartiles of the natural logarithm of power. At the high dose of 15 µg/kg, LF power is divided by `r div_by("CYS15-LF-ATRHIGH")` and HF by `r div_by("CYS15-HF-ATRHIGH")`, while the standard deviation of the RR interval falls from 61 to 7 ms. These are the most extreme ratios in the whole corpus and they confirm the pattern of the earlier studies on a different scale and from a different laboratory.
+
+The same article carries a finer result than total suppression. The low dose of 2 µg/kg is the classical vagomimetic dose, the one that raises vagal outflow instead of blocking it, and under it the RR interval lengthens as expected. In that condition LF power **falls** by `r pc("CYS15-LF-ATRLOW")` % relative to rest, significantly, while HF does not move, at `r pc("CYS15-HF-ATRLOW")` % and without significance, and neither does the standard deviation. If the LF band indexed sympathetic activity, raising vagal tone would have no reason to reduce it. If it reflects the vagal pathway operating on the sinoatrial node, the result is the expected one. The authors do not interpret the datum in these terms and no more weight is asked of it here than that of a signal consistent with the rest of the section.
+
+The ninth study sets the floor. Elstad, Walløe, Chon and Toska [-@elstad2011] measured LF power of the RR interval in ten healthy supine subjects before and after propranolol and then atropine. At rest the median is 21 units of 10^-4^ s^2^, with a confidence interval of 9 to 42, and after double blockade it is 0, with an interval of 0 to 0. This is not a large fall but the disappearance of the quantity at the precision at which the article publishes it, so there is no ratio to compute and the study stays out of the extracted data. The value is doubly informative because the aim of the work was not the RR spectrum but the relationship between oscillations in pressure, cardiac output and peripheral resistance, and the authors conclude that heart rate fluctuations do not efficiently buffer arterial pressure fluctuations in supine rest.
+
+## The rat does not reproduce the asymmetry
+
+Beckers, Verheyden, Ramaekers, Swynghedauw and Aubert [-@beckers2006] gave three different blockades to male Wistar rats and tabulate means with standard deviations of absolute power in ms^2^, a level of detail almost no human study reaches. Cholinergic blockade with atropine behaves as it does in humans, with LF power divided by `r div_by("BEC06-LF-ATR")`, HF by `r div_by("BEC06-HF-ATR")` and total power by `r div_by("BEC06-TOT-ATR")`. Beta adrenergic blockade with propranolol, by contrast, **reduces** LF power by `r pc("BEC06-LF-PROP")` % significantly, exactly the reverse of what happens in the human studies, although HF rises by `r pc("BEC06-HF-PROP")` % without reaching significance. Alpha blockade with phentolamine collapses every band, but it also lowers arterial pressure and shortens the RR interval from 160 to 127 ms, so the effect cannot be separated from the reflex tachycardia.
+
+That result is the most serious objection the animal corpus raises against the argument, and it is worth taking seriously before bounding it. The bound is one of species rather than of method. The resting rat beats at around 360 beats per minute, breathes at between 1.5 and 2.5 Hz and carries a high basal sympathetic tone, so the window from 0.04 to 0.15 Hz that in humans sits below respiration does not contain the same thing in the rat, since neither the band nor the starting point of tone is homologous. The blockade was also given immediately after halothane anaesthesia ended and the authors themselves do not exclude a residual effect. The conclusion the datum supports is that the asymmetry between muscarinic and beta blockade described in humans cannot be extrapolated to the rat, not that the human asymmetry is an artefact. The sections on limitations and on generalisation take the objection up.
+
+## Two oral antimuscarinics and what they teach about design
+
+The last two studies recovered do not measure autonomic blockade but urological treatment, and their value lies less in magnitude than in design. Akbari, Zare and Alipour [-@akbari2014] gave oral oxybutynin at three doses and placebo to eight healthy young men, in random order and double blind, and measured supine HRV every half hour for two hours. The standard deviation of the RR interval **rises** by `r pc("AKB14-SDNN-OXY10")` % at the 10 mg dose. Read without a control arm, the result would say that an antimuscarinic increases variability. The placebo arm of the same study rises by `r pc("AKB14-SDNN-PLACEBO")` %, and the other two doses move in the same direction with no dose response ordering, so what the study measures is the drift of two hours of supine rest rather than the drug. It is the methodological argument of this section in miniature, since without a concurrent control a temporal drift reads as an autonomic effect.
+
+Fazeli and colleagues [-@fazeli2019] followed ten children with overactive bladder through a median of 11.8 weeks of oral oxybutynin and publish medians with an interquartile range. HF power falls by `r pc("FAZ19-HF-OXY")` % with p = 0.047 while total power does not change, at `r pc("FAZ19-TOT-OXY")` % with p = 0.333. The direction agrees with that of atropine, the magnitude resembles it in no way, and the study has no control arm, a paediatric sample and chronic dosing, so the three reasons that keep it out of the main synthesis are declared in the data. It enters here because it completes the dose gradation, since between intravenous atropine that divides power by a hundred and chronic oral oxybutynin that lowers it by a fifth there is a continuum, and the size of the effect follows the degree of receptor blockade rather than the label on the drug.
+
+```{r}
+#| label: tbl-blockade-raw
+#| tbl-cap: "Extraction from the pharmacological blockade studies at steady resting state. Dispersion is reported exactly as each article publishes it."
+cols <- c("author", "year", "n", "posture", "intervention", "band",
+          "units", "mean_pre", "mean_post", "disp_type", "source_location")
+knitr::kable(effects[stratum == "pharmacological", ..cols])
+```
+
+```{r}
+#| label: fig-blockade-ratios
+#| fig-cap: "Ratio between RR spectral power after and before blockade, on a logarithmic scale. Each point is one pre to post comparison within a study."
+#| fig-height: 9.5
+plot_blockade_ratios(effects)
+```
+
+## Why no pooled estimate is published
+
+```{r}
+#| label: tbl-blockade-k
+#| tbl-cap: "Number of independent studies per intervention and species. It is this number, and not the number of rows, that decides whether a random effects model is defensible."
+knitr::kable(
+  count_independent_studies(effects[stratum == "pharmacological"],
+                            by = c("intervention", "species"))
+)
+```
+
+With $k =$ `r musc_k` independent muscarinic studies, a random effects model is not defensible. Between study variance cannot be reliably estimated below five studies, because the estimator collapses toward zero and produces falsely narrow intervals, so any $I^2$ published here would be noise. Three technical obstacles specific to this domain compound the problem.
+
+Post blockade means approach zero, with HF going from 1441.0 to 0.9, and the variance of the log ratio explodes when that happens, invalidating the usual approximation. One cell has a reported dispersion of zero, the post blockade LF of Zhang at $1 \pm 0$, and admits no variance at all. And the outcomes are not reconcilable across studies, since they mix spectral density in ms²/Hz, integrated power in ms², undeclared units and normalised percentages, with band limits that differ.
+
+```{r}
+#| label: tbl-blockade-flags
+#| tbl-cap: "Comparisons where the delta method is unreliable, either through zero dispersion or through a post blockade mean too close to zero."
+knitr::kable(
+  effects[delta_unreliable == TRUE & stratum == "pharmacological",
+          .(author, band, intervention, mean_post, disp_post, flag)]
+)
+```
+
+Ratios are therefore presented study by study, with no pooled estimate. A combined number with $k =$ `r musc_k` would be the point at which a reviewer could bring the work down without touching its underlying argument, and it would serve no purpose, because the effect is not marginal but two orders of magnitude.
+
+## Three corrections to the secondary literature
+
+The suppression figure close to 99 % circulates in reviews whose sources do not state it. Tracing it back uncovered three errors that propagate.
+
+The figure from Eckberg and Kuusela (2005) is not RR power. Their Table 2 is titled as one of baroreflex sensitivities, and the column usually cited as VLF power carries units of gain, (ms/mmHg)²/Hz, rather than units of interval variance. The page is internally inconsistent and cannot be resolved without the original PDF. That study is excluded from the dataset.
+
+There are two Billman articles from 2013 in the same journal, and the literature merges them. The LF/HF figure that moves from 1.1 to 8.4 under parasympathectomy plus beta blockade belongs to *Frontiers in Physiology*, volume 4, article 26 [@billman2013lfhf], which takes it second hand from Randall et al. (1991) with neither dispersion nor n. The other, *Frontiers in Physiology*, volume 4, article 222 [@billman2013hr], reports neither LF nor LF/HF anywhere.
+
+The 1998 study on very low frequency oscillations is usually cited with its authors in the wrong order. It is Myers, Taylor, Carr and Eckberg, *Circulation*, volume 98, page 547, and its beta blocker was atenolol rather than propranolol.
+
+## What the readable evidence says
+
+The direction of the muscarinic effect is consistent across the `r musc_k` independent studies, with reductions from `r fmt1(min(musc_all))` % to `r fmt1(max(musc_all))` % depending on band and study. The lowest value in the range belongs to the VLF band of a single study, and restricted to LF and HF, the bands on which the sympathetic claim rests, the floor rises to `r fmt1(min(musc_lfhf))` %. Ganglionic blockade produces the same pattern across all three bands and takes the standard deviation of the RR interval from 49 to 5 ms, which amounts to suppressing close to 99 % of the variance.
+
+The contrast with beta blockade is what decides the matter. In Fontolliet, metoprolol **increases** total power by `r bet_val("Fontolliet", "total")` %, LF by `r bet_val("Fontolliet", "LF")` % and HF by `r bet_val("Fontolliet", "HF")` %. In Castiglioni, propranolol raises LF by `r bet_val("Castiglioni", "LF")` % and HF by `r bet_val("Castiglioni", "HF")` %, and in Cacioppo, metoprolol raises HF by `r bet_val("Cacioppo", "HF")` %. In Reyes del Paso it barely reduces them, by `r bet_val("Reyes", "LF")` % in LF and `r bet_val("Reyes", "HF")` % in HF, with standard deviations that exceed the means. Three independent studies find that power **grows** when the sympathetic branch is blocked and one finds that it falls very slightly. An index that behaves in this way cannot be a measure of sympathetic activity, and that conclusion requires no statistical model.
+
+The sharpest case of all comes from Eckberg's own laboratory. Clemson, Hoag, Cooke, Eckberg and Stefanovska [-@clemson2022] publish total RR interval power for seven volunteers under saline, atropine, propranolol and double blockade, as medians with percentiles. Atropine sinks it from 2,153 to 14 ms², a fall of `r fmt1(abs(effects[study_id == "CLE22-total-ATR", pct_change]))` %. Propranolol **raises** it to 4,647 ms², a rise of `r fmt1(effects[study_id == "CLE22-total-PROP", pct_change])` %. And double blockade leaves it at 11 ms², so that adding propranolol to atropine changes nothing further. A second saline control, on another day, gives 2,241 ms², which is `r fmt1(effects[study_id == "CLE22-total-SAL2", pct_change])` % relative to the first, so the measurement is stable and the increase under propranolol is not drift.
+
+Two limits of that study deserve statement, so as not to overclaim it. With seven subjects and median based statistics, the article marks as significant only the difference between atropine and propranolol and that of double blockade against saline, rather than the fall or the rise on their own. And it publishes total power without a band decomposition, so it says nothing about LF against HF. Neither limit touches the order of magnitude, since withdrawing the vagus erases resting RR variability and withdrawing the sympathetic branch doubles it. That the author of the classical critiques of the sympathetic reading of LF signs this datum is not a minor coincidence.
+
+## Risk of bias
+
+```{r}
+#| label: tbl-rob
+#| tbl-cap: "Risk of bias across five prespecified domains."
+knitr::kable(load_risk_of_bias())
+```
+
+No included study combines the three controls that matter. Paced respiratory control is absent, measured without pacing, or unreported in the `r n_human` human studies, which bears especially on HF. Randomisation of blockade order, the only design capable of detecting accentuated antagonism, exists only in `r rob_rand_txt`. And objective verification of blockade completeness is the worst covered domain, since only Zhang provides a serious functional check through the Valsalva manoeuvre, while Fontolliet documents an **incomplete** beta blockade of around 80 % of the heart rate response. That datum weakens any strong reading of the metoprolol results, and it is better declared here than left for a reviewer to find.
+
+# Concurrent validity against direct measures {#sec-validity}
+
+In healthy resting subjects there is no association between the spectral indices and directly measured sympathetic activity. The associations that have been published appear in clinical cohorts, use spectral ratios rather than LF alone, and rely on reference measures that index innervation rather than neural discharge. That formulation is narrower than the one usually found in the critical literature, and it is the one the data support.
+
+No prior meta analysis of this question exists, nor any systematic review of the correlational validity of HRV against direct sympathetic measures. What exists is narrative review. The niche is empty.
+
+```{r}
+#| label: tbl-correlations
+#| tbl-cap: "Reported correlations between HRV indices and reference measures. The cluster column marks rows that are not independent of each other."
+knitr::kable(
+  corr_eff[, .(study, year, n, population, reference_class, hrv_index, r, p,
+               meets_rest_criterion, cluster_id)]
+)
+```
+
+```{r}
+#| label: fig-correlations
+#| fig-cap: "Reported coefficients, separated by the class of reference measure. No pooled estimate."
+#| fig-height: 6
+plot_correlations(corr_eff)
+```
+
+## The binary contrast does not hold, and what remains is better
+
+Three facts force the simple version of the hypothesis to be abandoned.
+
+First, there are significant sympathetic correlations of non negligible magnitude, running from −0.41 to −0.60 in heart failure, around 0.52 in restrictive cardiomyopathy, and from 0.71 to 0.78 with MIBG imaging.
+
+Second, the only study that measures both references in the same supine sample does not distinguish between them. In Sayegh et al. [-@sayegh2017] the LF/HF ratio correlates with MSNA at around 0.53 and with baroreflex gain at around −0.50, at practically identical magnitude. It is the ideal design for the question and it does not support the contrast between groups. An equal correlation with two different constructs is evidence of non specificity rather than of validity.
+
+Third, the baroreflex association, which is the strongest of all, rests almost entirely on a single research group. Moak et al. [-@moak2007] and Rahman et al. [-@rahman2011] come from the same laboratory, with the same protocol and the same diagnostic categories recruited at the same centre in overlapping years, and the cohort of 33 is almost certainly a subset of the cohort of 98. A third publication from the group presents the same data once again.
+
+What does survive, and it is more precise, is seen best inside a single study. Notarius et al. [-@notarius1999] measure 34 healthy subjects and 35 patients with heart failure by the same method. In the healthy subjects there is no relationship whatever between MSNA and low or high frequency power, while in the patients correlations of moderate magnitude and negative sign appear. That pattern is better explained by confounding with disease severity, which raises sympathetic discharge and collapses variability through independent routes, than by any measurement relationship. And the null result is specific and robust for LF alone, at −0.09 against MSNA in hypertensive subjects, −0.09 against the change in spillover, and no relationship at all in healthy subjects.
+
+The defensible formulation is therefore that resting LF power of the RR series shows no consistent correlation with directly measured sympathetic activity, and that the positive associations published concentrate in spectral ratios, in small clinical samples without correction for multiplicity, and with references that index innervation rather than neural discharge.
+
+One experiment settles the question better than any correlation, because it manipulates a variable and watches both measures at once. DeBeck, Petersen, Jones and Stickland [-@debeck2010] measured peroneal nerve MSNA and HRV simultaneously in healthy subjects, at rest and under three acute stressors, each condition with spontaneous breathing and with breathing paced at twenty cycles per minute, constant tidal volume and isocapnia. Pacing the breath did not alter MSNA and yet it lowered normalised LF significantly. In the same person, on the same day and with the same electrode in the nerve, changing how they breathe moves the index and does not move the variable the index claims to measure. The stressors complete the picture, since MSNA rose with all of them while normalised LF fell under spontaneous breathing and did not move under paced breathing. The authors themselves conclude that caution is warranted in using normalised LF as a marker of sympathetic activity.
+
+That result explains why the correlation between the two measures is unstable without having to posit a measurement failure in either of them. Both measure their own quantity well, and what they do not share is the immediate cause. Respiration enters the RR spectrum through a mechanical and vagal route that does not pass through muscle sympathetic discharge, so any study that does not control the breath is letting the principal source of one of the two terms of the correlation vary freely.
+
+## Why no pooled estimate is published here either
+
+With the resting criterion applied strictly, two or three independent studies remain in the sympathetic group and three in the baroreflex group. Below five studies the interval of a pooled estimate depends almost entirely on the method chosen to estimate heterogeneity.
+
+There is also a deeper reason, and it is the one that motivates this review. The reference measures are not interchangeable. Peroneal microneurography measures discharge rate in a muscle bed, MIBG imaging and PET measure innervation density, and spillover measures transmitter release. Pooling them into a common coefficient assumes they are the same construct, which is exactly what this work questions.
+
+## Two corrections to figures in circulation
+
+The coefficient of 0.74 attributed to Rahman et al. [-@rahman2011] does not exist. That study reports 0.61 and 0.47 at rest, and 0.69 and 0.60 during Valsalva. The value of 0.74 comes from Goldstein et al. [-@goldstein2011] and corresponds to log LF against log HF, an internal correlation between two HRV indices, not a correlation with the baroreflex.
+
+The 2009 article in *Cleveland Clinic Journal of Medicine* is not an independent study. It is an authorised reprint of the 2007 article in *Heart Rhythm*, with the same coefficient and the same sample of 98.
+
+## The pre-ejection period gap, confirmed
+
+An attempt was made to refute the claim that no human study measures pre-ejection period, HRV and a direct neural measure at the same time, and it failed. The query pairing pre-ejection period with microneurography in PubMed returns zero results. The query pairing pre-ejection period with heart rate variability and sympathetic returns seventy, reviewed one by one, and none includes MSNA or spillover.
+
+## What could change these conclusions
+
+Three articles remained behind inaccessible domains. Of the three, one is no longer a risk and two still are.
+
+Baumert et al. [-@baumert2009] was located in abstract and supports the conclusion rather than threatening it. In 27 subjects, eight healthy, twelve with depression and seven with panic disorder, there are no between group differences in either HRV or cardiac noradrenaline spillover, and the standard indices do not correlate with spillover. Only two symbolic dynamics measures show an association, and at the edge of significance, with $r = -0.37$ at $p = 0.05$ and $r = 0.34$ at $p = 0.06$. The authors themselves conclude that most HRV indices reflect vagal and not sympathetic activity. The full text remains behind a paywall, so the recording posture is unknown, as is whether the correlations were computed across all 27 subjects or within groups.
+
+The two still pending are Tygesen et al. (2001), the more serious of the two because its title asserts that HRV does correlate with cardiac noradrenaline spillover and no abstract is available, and Kienzle et al. (1992), for which there is no abstract either. No conclusion in this section should be published without those two having been read.
+
+# Sinoatrial node kinetics and band dependent observability {#sec-kinetics}
+
+The absence of a sympathetic signal in resting RR variance is to be expected from the kinetics of the effector, and this is the piece that turns a repeated empirical finding into an explanation. The two branches differ not in the magnitude of their effect but in bandwidth, and roughly one decade of frequency separates their transfer functions.
+
+## The asymmetry is structural rather than quantitative
+
+Cholinergic transduction is direct. Acetylcholine acts on the M2 receptor, the Gi protein releases its Gβγ subunit, and that subunit opens the GIRK channels with no cytosolic component required, a membrane delimited mechanism, with a response in under two seconds in sinoatrial node cells [@macdonald2020].
+
+Beta adrenergic transduction is a cascade that runs from the β1 receptor through the Gs protein, adenylyl cyclase, cyclic AMP and PKA, with effects distributed across HCN channels, L type calcium channels, the delayed potassium rectifier, the ryanodine receptors and phospholamban phosphorylation. The same review reports no numerical time constants for this branch, which is itself revealing, since the molecular literature characterised the fast pathway precisely and left the slow one unquantified.
+
+## The figures, with their traceability declared
+
+```{r}
+#| label: tbl-kinetics
+#| tbl-cap: "Parameters of the frequency response of the sinoatrial node, with the source in which each figure was verified and its verification status."
+knitr::kable(kinetics)
+```
+
+Two traceability warnings are needed. The first is that the figure of 0.15 Hz which circulates as the sympathetic corner is in fact the vagal corner, while the sympathetic one is an order of magnitude lower. The second is that the only numerical values of corner frequency, damping and delay published by the transfer function review belong to the peripheral arc in the rat and not to heart rate control, so they should not be cited as the sympathetic corner of the sinoatrial node.
+
+The corner values in Hz come from a normative secondary source that attributes them to Berger. The abstract of the primary article was accessible and confirms two things, namely that the node responds as a low pass filter to both branches, and that for sympathetic fluctuations the corner is much lower than for vagal ones [@berger1989]. It also confirms the pure sympathetic delay of 1.7 s. The direction of the argument is therefore verified in the original source, and what remains unverified there are the two numerical intervals, because the full text sits behind a paywall. The argument does not depend on the exact figure but on the order of magnitude that separates the two, although the intervals are worth checking against the original before publication.
+
+## Observability is band dependent rather than absent
+
+The strong version of the argument is worth resisting, because it is the version that can be refuted. If sympathetic transfer to the RR interval is a low pass filter with a corner between 0.01 and 0.02 Hz and a pure delay of 1.7 to 3 s, then every sympathetic fluctuation above roughly 0.1 Hz is attenuated below the intrinsic noise of the sinus node, and no estimator, linear or otherwise, can recover it. This is loss of information in the channel and not a limitation of method. It covers the HF and LF bands, which is precisely where the literature looks for the signal.
+
+Below about 0.05 Hz, however, the sympathetic signal does survive the filter. What happens there is different, because it shares the band with thermoregulation, the renin angiotensin axis and non stationary drift, and vagal modulation itself operates up to about 0.05 Hz. Identifiability is lost through confounding between regulators rather than through attenuation.
+
+The honest conclusion is not that sympathetic information is unobservable in principle. It is that no window of the resting RR spectrum exists in which it is simultaneously transmitted and separable, since where it passes the filter it cannot be distinguished from other regulators, and where it could be distinguished it does not pass the filter. A model that claims to recover it is obliged to declare which band it operates in and what separation assumption it uses there.
+
+# How current the practice still is, 2020 to 2026 {#sec-prevalence}
+
+The criticised practice is not in decline, and in 2025 it reached its highest absolute figure. This section exists because without it the review would be vulnerable to the cheapest objection it can receive, that it attacks a position already abandoned, and because the critical consensus is thirty years old without having displaced the usage.
+
+## Counts
+
+All queries were run in the PubMed web interface on 7 December 2026. They are raw counts of search results rather than screened records, and therefore a floor and not a prevalence.
+
+```{r}
+#| label: tbl-prevalence-counts
+#| tbl-cap: "Literal queries and annual counts."
+knitr::kable(counts[, .(query, filter, year, annual_count)])
+```
+
+```{r}
+#| label: tbl-prevalence-fraction
+#| tbl-cap: "Fraction of the field that mentions the sympathetic inference in title or abstract."
+num <- counts[query %like% "sympathetic activity" & query %like% "heart rate variability",
+              .(year, numerator = annual_count)]
+den <- counts[query == '"heart rate variability"[tiab]', .(year, denominator = annual_count)]
+frac <- merge(num, den, by = "year")
+frac[, percentage := round(100 * numerator / denominator, 1)]
+knitr::kable(frac)
+```
+
+In absolute terms it is not falling, since the maximum of the counted series is the `r simp_max$annual_count` publications of `r simp_max$year`. That figure should be read together with its window, because this query was counted only for `r simp_win`, so it is the maximum of three years rather than of the whole historical series. The relative correction, of around one percentage point across those three years, amounts in practice to stagnation.
+
+The query that does cover all seven years gives a nuance worth declaring before a reviewer does. The term *sympathovagal balance* in title or abstract falls from `r svb[year == min(year), annual_count]` in `r svb[, min(year)]` to `r svb[year == max(year), annual_count]` in `r svb[, max(year)]`. The term retreats, then, while the sympathetic inference about HRV does not. The two observations are compatible, because what declines is the most discredited label rather than the assumption that sustains it.
+
+Three caveats prevent these figures from being read as a real prevalence, and all of them point the same way, toward underestimation. The sympathetic inference is usually declared in methods or discussion rather than in the abstract, where a title and abstract field does not reach. The queries do not capture variants such as sympathetic predominance or the commercial stress indices. And the denominator includes the whole HRV literature, including work that does not measure rest.
+
+## Verified examples
+
+```{r}
+#| label: tbl-prevalence-examples
+#| tbl-cap: "Verified articles whose digital object identifier was checked on the article page."
+knitr::kable(examples[, .(study, year, journal, field, index, recording_condition)])
+```
+
+## Reviews from 2025 that still recommend it
+
+The strongest evidence that the practice remains current comes not from primary studies but from syntheses. One 2025 review [@liu2025] is internally contradictory, since its text warns that LF reflects mixed modulation and that autonomic labels should not be assigned without concurrent physiological context, while its own table labels LF/HF as sympathovagal balance and presents SD2/SD1 as a geometric analogue with no qualification whatever. Another [@zhang2025] aggregates LF/HF quantitatively as a sympathovagal balance outcome in a meta analysis, with the sole qualification of calling it an indirect indicator in its limitations.
+
+## Which fields persist and which have corrected
+
+The practice is most persistent where HRV is used as an instrumental variable rather than as an object of study, which means non cardiological clinical specialties, sport science, endocrinology, and the wearables ecosystem, where proprietary indices encapsulate the assumption and render it unauditable. It survives even in journals specialising in autonomic function. The correction is further advanced in psychophysiology and in basic cardiac neuroscience.
+
+# The formal argument, specification and identifiability {#sec-formal}
+
+The accumulated critique is correct but stopped one step short of its own conclusion. To say that LF does not index sympathetic activity is a statement about a band. To say that sympathovagal balance is not a valid construct is a statement about a ratio. Neither explains why the problem reappears intact in every new index. The reformulation proposed here is that the defect lies neither in the band nor in the ratio but in the **moment of the distribution** to which the estimator is applied.
+
+## A minimal generative model
+
+Consider the RR interval as a diffusion process reverting to an equilibrium level set by the two autonomic branches and by the intrinsic rate of the sinoatrial node,
+
+$$dX_t = \theta\,\bigl[\mu(s_t, v_t, f_0) - X_t\bigr]\,dt + \sigma(v_t)\,dW_t$$
+
+where $X_t$ is the RR interval, $s_t$ and $v_t$ are the sympathetic and vagal inputs, $f_0$ the intrinsic rate of the node, $\mu$ the equilibrium level and $\sigma$ the diffusion. The specification captures three facts established in the preceding sections. Both branches contribute to the level $\mu$. The bandwidth of the vagal input allows it to modulate the diffusion $\sigma$ beat by beat. And the low pass filter of the effector confines the temporal variation of the sympathetic contribution to frequencies below roughly 0.02 Hz.
+
+## The proposition
+
+Let $T$ be any statistic computed from the empirical autocovariance structure of the series, whether SDNN, RMSSD, power in any band, total power, SD1, SD2 or their ratios. $T$ is a functional of $\sigma$ and $\theta$, and depends on $\mu$ only through its temporal variation.
+
+::: {.callout-note appearance="simple"}
+## Proposition
+
+If the sympathetic input acts only through $\mu$, and its temporal variation within a stationary resting recording is confined by the effector filter to frequencies whose power is indistinguishable from the noise floor of the process, then $\partial T / \partial s \to 0$ and **the sympathetic parameter is not identifiable from $T$**, for no $T$ of that class and no estimator applied to it.
+:::
+
+This does not assert that the RR series carries no sympathetic information. It asserts that the information resides in $\mu$, that is in the **first** moment, and that HRV indices are blind to $\mu$ by construction.
+
+## The uncomfortable corollary
+
+The level $\mu$ contains the sympathetic contribution, but it contains it summed with the vagal contribution and with the intrinsic rate. A resting recording delivers a single equation, the observed mean, with three unknowns. The sympathetic parameter therefore moves from being unidentifiable in the second moment to being underdetermined in the first.
+
+This is why pharmacological blockade studies were historically necessary rather than a methodological luxury, because blockade is precisely the external constraint that makes the level decomposable, and determining the intrinsic rate under double blockade is what fixes $f_0$. Without a constraint of that kind, pharmacological or a perturbation of known dynamics, the system does not resolve, however sophisticated the estimator.
+
+## Interpretation against specification
+
+An interpretation error is corrected by changing the label on the index. A specification error is not, because no refinement of bands, no normalisation by total power, no correction for mean rate and no geometric index can recover a parameter that is absent from the moment the statistic measures.
+
+Three predictions distinguish the two readings empirically, and all three can be tested against existing data.
+
+1. If the problem is one of interpretation, some transformation of the second moment ought to correlate with direct sympathetic measures at rest, and @sec-validity examines whether one appears.
+2. If it is one of specification, new indices must inherit the failure regardless of how they are built, which the migration toward SD2/SD1 allows to be tested.
+3. If it is one of specification, sympathetic information must appear when a constraint that decomposes the level is available, and not when the spectral analysis of rest is refined.
+
+## The scope of what is claimed here
+
+The proposition is stated rather than proved. A formal proof requires fixing the observation model, the asymptotic regime and an operational definition of the noise floor of the process, and the conclusion depends critically on the sympathetic corner frequency. The primary source confirms that the corner lies well below the vagal one, which is the separation the argument needs, but the numerical intervals remain read from a secondary source, as @sec-kinetics sets out.
+
+# Generalisation to the whole class, not the band {#sec-generalisation}
+
+The property that makes an index blind is not that it is spectral but that it is **location invariant** with respect to the series. Put that way, the argument extends beyond the second moment and covers the non linear indices as well, which the earlier critique left untouched.
+
+A statistic $T$ is location invariant if $T(X + c) = T(X)$ for every constant $c$. If the sympathetic contribution at rest acts on $\mu$, and $\mu$ is approximately constant within the recording window through the effect of the effector filter, then shifting the sympathetic input shifts the series and leaves $T$ unaltered.
+
+| Index | How it removes location | Invariant to $\mu$? |
+| --- | --- | --- |
+| SDNN, variance, total power | Deviations from the mean | Yes |
+| RMSSD, pNN50 | Successive differences | Yes |
+| LF, HF and VLF power | Spectrum of the centred and detrended process | Yes |
+| LF/HF, normalised LF and HF | Ratios of quantities already invariant | Yes, doubly so |
+| SD1, SD2, SD2/SD1 | Dispersion of the Poincaré cloud | Yes |
+| Sample and approximate entropy | Patterns in the centred series, tolerance scaled by the SD | Yes in ordinary practice |
+| DFA, $\alpha_1$ | Fluctuation scaling of the centred integrated series | Yes |
+| Mean heart rate, mean RR | It is $\mu$ | **No** |
+
+The last row is the point. The only statistic in common use that is not location invariant is precisely the one the HRV literature discards by definition, treats as a covariate to be controlled, or corrects for in order to decontaminate the variability indices.
+
+This explains two things the band specific critique could not. First, it explains why the failure reappears in every new index, since SD2/SD1 does not inherit the defect by analogy with LF/HF but because it shares with it invariance to $\mu$. Second, it explains why thirty years of methodological refinement did not improve concurrent validity, since every candidate proposed belonged to the same class.
+
+A recent experiment puts that prediction to the test without meaning to. Miyabara et al. [-@miyabara2017] measured classical and symbolic dynamics indices in awake unrestrained rats, six per group, under five blockades, namely methylatropine, metoprolol, both together, prazosin and hexamethonium. VLF power fell under all five, ganglionic blockade included. A variability index that falls whether the vagus is withdrawn, the sympathetic branch is withdrawn, or both are withdrawn is not indexing a branch but indexing that something changed. The authors instead highlight their non linear indices for discriminating better between treatments, but their table and their text contradict each other about the direction of one of them under double blockade, and the article publishes directions rather than figures, so it does not enter the data. Its value here is that the pattern reappears in another species and in a family of indices the earlier critique did not touch.
+
+The same species, however, marks the limit of extrapolation in the opposite direction. Beckers et al. [-@beckers2006] tabulate absolute power in rats under cholinergic, beta adrenergic and alpha adrenergic blockade, and while the cholinergic blockade reproduces the human pattern, propranolol **reduces** LF power significantly instead of raising it. The asymmetry that decides the question in humans does not appear in the rat. The simplest explanation is not that the human measurements are wrong but that the band is not homologous, since the resting rat beats at around 360 beats per minute and breathes at between 1.5 and 2.5 Hz, so the window from 0.04 to 0.15 Hz occupies a different place relative to respiration and to basal tone. The proposition advanced here, that at rest sympathetic influence lives in the first moment of the series and not in the second, is a claim about the structure of the model and ought to hold in any species, whereas the concrete direction of change of each band under each drug depends on where the band falls in that species and does not generalise. The argument should not be asked to carry more reach than it has.
+
+Two clarifications are needed so as not to overclaim. The algebraic redundancy within this class has already been demonstrated, with $SD1^2 + SD2^2 = 2\,SDNN^2$ and $RMSSD \approx \sqrt{2}\,SD1$ [@vanroon2025; @ciccone2017], so grouping the indices is not the contribution here. Attributing their shared deficit to a property of the generative model, rather than to redundancy between formulas, is. And location invariance is exact in SDNN, RMSSD and the spectral indices, and only approximate in sample entropy and in the Poincaré indices when they are computed without centring.
+
+More importantly, invariance to $\mu$ in the algebraic sense does not imply statistical independence of $\mu$, because the variance of the RR interval depends on the level of rate for biophysical reasons unrelated to autonomic tone. That dependence is the subject of the next section, and far from weakening the argument it completes it.
+
+# The variance to level dependence, with its vector reversed {#sec-variance-level}
+
+A literature already exists that demonstrated that the variance of the RR interval is a function of the level of heart rate. It arrived at the same fact argued here and drew the opposite conclusion from it, and that inversion is perhaps the most productive point in the whole review.
+
+## What was demonstrated
+
+Monfredi et al. [@monfredi2014] showed that SDNN decays almost exponentially as heart rate rises, across four levels of organisation, namely humans, intact animals, the isolated perfused heart and isolated sinoatrial node cells. The last level is decisive, because a cellular preparation has no innervation, so the relationship cannot be autonomic in origin. They derived it from the geometry of the pacemaker potential and proposed correcting the index by dividing it by an exponential factor of rate.
+
+Boyett, Wang and D'Souza [@boyett2019] took the argument to its strong conclusion, holding that HRV depends primarily on mean heart rate and cannot be read as autonomic activity, and that the bradycardia of the athlete reflects remodelling of HCN4 and of the $I_f$ current rather than vagal tone. Malik et al. [@malik2019] replied that HRV retains validity as a measure of autonomic *responsiveness*, while conceding that the question of tone remains open.
+
+## What was not concluded
+
+Both treat the rate dependence as a confounder to be corrected. But if the sympathetic contribution resides in the level, the operation carries another meaning.
+
+Correcting SDNN for heart rate amounts to partitioning the series into two channels, a level channel that is discarded as a confounder and a residual fluctuation channel that is retained as signal. The first is where the sympathetic input lives. The second is where vagal modulation lives. **The field kept the vagal channel, discarded the sympathetic channel, and then spent three decades looking for sympathetic information in the channel it had kept.**
+
+The two arguments, the one from effector kinetics and the one from the variance to level dependence, are independent of each other and converge on the same conclusion. That two lines of evidence with different methods and different traditions point to the same place is the strongest available support for the reformulation.
+
+## The limit of this reading
+
+The relationship reported by Monfredi is not deterministic, since residual variance remains after the correction, and it is exactly there that vagal modulation is real and measurable. The conclusion is not that HRV measures nothing, since it measures phasic vagal modulation and does so well, nor that correction for rate is wrong for that purpose. The conclusion is narrower and harder to evade, namely that **correction for heart rate is appropriate if the aim is to isolate vagal modulation, and destroys the only available information if the aim is to estimate the sympathetic contribution.** No work reviewed declares that disjunction when choosing an index.
+
+# Discussion {#sec-discussion}
+
+## What the consensus already conceded
+
+The distinction between level and variability is not ours. Berntson et al. [@berntson1997] introduced the tonic and phasic category as an interpretive warning. Goldstein et al. [@goldstein2011] formulated it through the analogy of the furnace and the thermostat. Malik et al. [@malik2019] explicitly separated estimating nerve traffic from estimating the response to provocations. And the very school that defended sympathovagal balance always held that HRV measures modulation rather than tone.
+
+More relevant still, the most recent publication guideline in the field already stated the matter in conditional form. Quigley et al. [@quigley2024] hold that HRV arises exclusively from phasic modulation of tonic activity, and that whether HRV reflects tonic levels depends on whether those levels determine the phasic variation, a condition they state and do not evaluate. Their section on frequency domain indices declares in addition that, at rest at least, LF is not an appropriate index of sympathetic activity.
+
+This work does not oppose that consensus but answers the question it left open. The defensible claim to novelty is the formulation of the matter as a problem of specification and identifiability, the attribution of the deficit of the whole class of indices to a property of the generative model, and the joining of the kinetic asymmetry to the variance to level dependence. It is not the conceptual distinction between tone and modulation, nor the list of indices called into question.
+
+## Precedents that bound the claim
+
+A search was commissioned with the explicit aim of refuting the novelty of this argument, and its literal queries accompany this work as supplementary material. It found six precedents that force the claim to be narrowed.
+
+The most uncomfortable of them is almost invisible in the indexes. Bieberle, Hensel and Schaldach [@bieberle2001] built a cellular model of the sinoatrial node from eighteen differential equations with a known autonomic input and asked whether the dynamics of autonomic control can be reconstructed from cycle lengths. They concluded that in general they cannot, that the dynamical constants of the control are not preserved on passing through the node, and that reconstruction methods such as fractal dimension or entropy must therefore fail. It is the same architecture of argument, published twenty five years ago in the journal of a pacemaker company. It differs on three points. It models vagal input alone and has no sympathetic parameter. Its metric is the correlation dimension rather than a likelihood or a moment. And its conclusion is partial, because the authors identify regions of parameter space in which the dynamics do map.
+
+The one to many mapping already had a name. Berntson, Cacioppo and Quigley [@berntson1993] formulated autonomic space in that vocabulary. But their argument bears on the level and mentions neither HRV nor second order moments.
+
+And it had already been applied to a spectral statistic. Billman [@billman2013lfhf] shows with a toy model that identical LF/HF values can be obtained from different autonomic combinations, although with weights not fitted to data and restricted to that ratio.
+
+The redundancy of the class of dispersion indices has already been demonstrated [@vanroon2025; @ciccone2017], so grouping them is not the contribution.
+
+The verdict itself was already written in a recent review. Maki, Goodyke, Rasmussen and Bronas [@maki2023] reviewed nineteen pharmacological manipulation studies published between 2002 and 2022 and concluded that HRV indices respond consistently to parasympathetic blockade and stimulation, that the sympathetic findings are inconsistent, that LF power should not be read as a direct measure of sympathetic modulation and that the LF/HF ratio should not be described as sympathovagal balance. That is the conclusion of this work, published earlier and on a broader empirical base. It differs in what it does with it, since that review is an inventory of responses to drugs and leaves the result as an interpretive warning, without asking why the sympathetic information is not there. This work holds that the reason is structural and lives in the first moment of the series, and that is the part left to defend. Its list of included studies also supplied eleven blockade candidates this review did not have, and none remains pending. Five were extracted, four were read in full and stayed out of the data because their figures sit in graphs, in tables published as images, or rounded to zero, and two report no spectral power at all. One of the five extracted, the only rodent experiment in the pharmacological stratum, contradicts the central asymmetry of this work and is discussed as such in @sec-limitations.
+
+The critique of DFA as an autonomic measure has been in print since 2011 [@lombardi2011], and it comes from one of the historical defenders of spectral analysis.
+
+## Self priority
+
+The non separability of the two branches from RR data under simple linear dynamics is already stated in a preprint of our own from November 2026 [@state2026]. To claim in this review that nobody has formulated it would be false even counting the author alone. The review must cite it and present itself as the formalisation and the empirical grounding of a result already announced.
+
+## Two technical opponents to be refuted rather than avoided
+
+Castiglioni, Zaza, Merati and Faini [@castiglioni2025] occupy the same theoretical ground and reach the opposite conclusion. They use a generative model of the sinus pacemaker, back calculate diastolic depolarisation velocity from cycle length, and show that the transformation removes the dependence of the indices on mean rate. Their conclusion is that the rise in LF power of that transformed variable, on moving from supine to seated, can indeed be interpreted as a genuine rise in sympathetic input. If the proposition advanced here is correct, that result requires additional structural assumptions which the article does not verify, and identifying them and putting them to the test is an obligation of this review.
+
+Candia-Rivera, de Vico Fallani and Chavez [@candiarivera2025] construct time resolved sympathetic and parasympathetic indices from descriptors of the Poincaré plot. If non identifiability holds, that work cannot function as presented. It is the best available test case.
+
+## The methods that claim to achieve it
+
+The sympathetic and parasympathetic activity indices of Valenza and colleagues [@valenza2018] model interbeat times as a point process with inverse Gaussian waiting and build two indices as linear combinations of Laguerre coefficients, with weights obtained by regression on autonomic blockade data from seven subjects. Two observations follow. Their calibration strategy is in principle the right one, since using blockade as an external constraint is what our proposition demands. And the method models the mean of the RR series rather than its variance, which places its sympathetic signal precisely where this work holds that it resides. It is not a counterexample but a confirmation of the framing.
+
+What does remain in question is its reach. The kernels come from seven subjects and are applied as fixed. The scales are arbitrary. The validation is against manoeuvres, which is to say against non stationary perturbations, exactly the regime in which our argument predicts the information is available. And their resting values were never contrasted against an independent sympathetic measure. A second group reported that the same index does not correlate with any marker of MSNA.
+
+The state space model of Yuda [@yuda2026] is the closest antecedent to a latent two branch estimate. Its own authors acknowledge that the conceptual system of equations was not fitted to data, that the regime labels are posterior to the analysis, and that the verification that $SDNN^2$ approximates the stationary variance of the Ornstein-Uhlenbeck process is tautological by construction. That admission is the argument of this work written by a third party without noticing it, because verifying that a location invariant statistic reproduces the diffusion parameter confirms the variance channel and says nothing whatever about the level.
+
+## The prediction that makes the argument falsifiable
+
+Kawada, Saku and Miyamoto [@kawada2021] show that in closed loop, and from spontaneous variability alone, the estimator of baroreflex gain does not reflect the property sought, and that an exogenous perturbation is needed to identify it. It is the same structural result in a neighbouring and better studied system. From it follows the testable prediction that the sympathetic parameter is not recoverable from a stationary resting recording and is recoverable from the transient response to a perturbation with a known onset and offset.
+
+# What would allow the sympathetic contribution to be identified {#sec-agenda}
+
+The same kinetic asymmetry that destroys identifiability at stationary rest creates it in the transient. If the two branches differ by a decade in their time constant, then a perturbation with a known onset and offset separates them by their time course, with no need to separate them by spectral band. The critique does not end in a negative verdict but in a strategy of identification.
+
+## Three routes, with their external constraint
+
+| Route | External constraint | What it identifies | Principal gap |
+| --- | --- | --- | --- |
+| Pharmacological blockade with determination of intrinsic rate | Abolishes one branch and fixes $f_0$ under double blockade | Decomposition of the level into its three terms | No study with a spectral outcome in older adults, and no sample comparing the two sexes |
+| Non stationary rest, exercise and recovery protocol | Perturbation of known onset and offset, branches separable by time constant | Trajectory of the sympathetic input without blockade | No blockade study treats the transition as a non stationary process |
+| Joint modelling of the level with vagal tone and intrinsic rate | Priors informed by the blockade literature | Estimation with declared uncertainty | Available priors come from young, supine or seated samples |
+
+All three share one requirement that current practice omits, which is to report the mean RR interval alongside any index of variability, because it is the only statistic in routine use that is not blind to the parameter of interest.
+
+## Measurements that are missing
+
+Four gaps documented in this review are each, on their own, a publishable study.
+
+1. No study has measured pre-ejection period, HRV and a direct measure of sympathetic activity simultaneously in humans.
+2. No autonomic blockade study with a spectral outcome has been carried out in older cohorts, and none has compared the two sexes within one sample. Two series consist entirely of young women, those of Cacioppo et al. [-@cacioppo1994] and Schiffers et al. [-@schiffers2010], and two entirely of men, those of Bolea et al. [-@bolea2014] and Akbari et al. [-@akbari2014], while the only rodent experiment from which data were extracted used male rats alone [@beckers2006]. For the remainder, sex composition was not extracted and remains to be verified study by study. That the two ends of the sex spectrum appear in different studies and never within the same one is precisely the problem, because there is no way to know whether the asymmetry between vagal and sympathetic blockade is the same in both.
+3. Nobody has characterised what the residue that survives complete blockade is made of, nor estimated the instrumental noise floor.
+4. Non additivity between branches, which is to say accentuated antagonism, has never been quantified in terms of spectral power.
+
+## Reporting
+
+Three changes in practice follow directly from the argument and require no new data. Report the mean RR interval with every index. Declare the band in which any sympathetic claim operates and the separation assumption used in it. And do not correct indices for mean heart rate when the declared aim is to estimate sympathetic contribution, because that correction removes the only informative channel.
+
+# Limitations {#sec-limitations}
+
+This is not a systematic review. Screening and extraction were carried out by a single reviewer, without independent duplication, and the criteria were fixed before searching but not publicly registered.
+
+Database coverage is incomplete. The programmatic interfaces of Europe PMC, NCBI and Semantic Scholar, together with several major publisher domains, were inaccessible. The prevalence counts come from a single database with no triangulation.
+
+The quantitative synthesis carries a tabulation bias. The rule against estimating values from figures is correct for the integrity of the data, but it introduces a bias, because the models rest on the studies that tabulated their values rather than on the best studies.
+
+One central figure is only partly verified. The primary source confirms in its abstract that the sympathetic corner lies well below the vagal one, but the two intervals in Hz were taken from a secondary source because the full text sits behind a paywall. Were the true value an order of magnitude higher, the conclusion about the LF band would change.
+
+The proposition is stated rather than proved.
+
+The claim to novelty is bounded by the reach of the search. The adversarial check could not search full text in the blocked databases nor perform forward citation searching, which is exactly where a prior formalisation would appear. Three full texts that could change the verdict were not obtained, namely Zaza and Lombardi (2001) in *Cardiovascular Research* and in *Europace*, and Berntson et al. (1997) in *Psychophysiology*.
+
+The prevalence figures are a floor, and the examples are not a random sample. Searches were restricted to English and Spanish.
+
+The target of the critique is field specific. In psychophysiology and basic cardiac neuroscience the correction has already happened.
+
+The single most unfavourable result remains unexplained. In Castiglioni et al. [-@castiglioni2011] clonidine, which reduces central sympathetic outflow, lowers resting LF power by close to half. If the band were blind to the sympathetic branch, it ought not to move when discharge falls. The three objections raised in @sec-blockade, that clonidine does not block the effector but also alters pressure and the baroreflex, that the standard error of the baseline median almost equals the median, and that the article itself does not mark that fall as significant, weaken the datum without explaining it. A complete explanation would have to say what happens to the first moment of the RR series under clonidine, and that datum is not tabulated in the article.
+
+One null result runs against the argument. In Silva et al. [-@silva2009] the absolute LF and HF power of the pulse interval did not change under methylatropine or under propranolol in awake rats, with eight animals per group. If muscarinic blockade does not suppress power, the empirical pillar of @sec-blockade loses a case. Two considerations bound it and neither annuls it, because with eight animals the study has little statistical power to detect the suppression, and methylatropine did shorten the pulse interval, so the drug reached the heart. What the study does show, that the normalised versions of those same bands changed when the absolute power did not, supports the argument about ratios, but it does not restore the case lost in the blockade argument.
+
+A second contrary result comes from the animal model. Beckers et al. [-@beckers2006] find in the rat that propranolol reduces LF power significantly, the reverse of what the human studies in this corpus do. It is the datum that most directly contradicts the asymmetry on which @sec-blockade rests. We bound it by species rather than by method, because the band from 0.04 to 0.15 Hz is not homologous between rat and human and because the blockade was given immediately after halothane anaesthesia, but the bound is a reasonable hypothesis and not a refutation. Were future recordings in awake rats, without recent anaesthesia and with the band redefined according to the animal's respiratory frequency, to confirm the fall, the reading of the LF band proposed here would have to be restricted explicitly to the human species.
+
+**Declaration of intellectual interest.** The conclusion of this review points toward the class of models the author develops. That alignment between the critique and the author's own programme is a risk of confirmation bias and is declared explicitly. The criterion applied to contain it was to report the antecedents that compete with that programme, including their favourable results.
+
+# Transparency appendix {#sec-appendix}
+
+All searches were run on 7 December 2026.
+
+## Unretrieved studies
+
+Each row is a missing cell of the dataset. A reader with institutional access can fill it and recompute the syntheses without redoing the search.
+
+```{r}
+#| label: tbl-unretrieved
+#| tbl-cap: "Unretrieved studies, their digital object identifier, what is missing and the priority."
+knitr::kable(unretrieved[order(factor(priority, levels = c("highest", "high", "medium", "low")))])
+```
+
+Three studies were definitively excluded after being retrieved. Bootsma et al. (2003) reports no post blockade HRV, so the datum does not exist. Ng et al. (2009) gave the drugs during exercise and its recordings are of recovery rather than of steady rest. And Jardine (2002) and Piccirillo (2009), routinely cited as human evidence, are in sheep and dogs respectively.
+
+## Search queries
+
+The queries of the prevalence audit are given with their counts in the supplementary material, as are the fifty one queries of the adversarial novelty check and the full protocol with its inclusion and exclusion criteria by stream.
+
+## Unreachable domains
+
+Blocked by the search environment were the programmatic interfaces of Europe PMC, NCBI E-utilities, Semantic Scholar and arXiv, together with the domains of the American Physiological Society, the American Heart Association journals, ScienceDirect, part of Wiley and Oxford University Press. Blocked by the site itself were the search interfaces of Semantic Scholar, CORE, Europe PMC and bioRxiv, and the individual article pages of PubMed.
+
+The most serious consequence is that forward citation searching from the precursor works was not possible.
+
+## Computing environment
+
+```{r}
+#| label: session-info
+sessionInfo()
+```
+
+# References {.unnumbered}
+
+Verification markers appear in the note field of each bibliography entry. **[TC]** marks a full text that was read, **[R]** an abstract only, and **[S]** a work characterised through a secondary source and not retrieved.
+
+::: {#refs}
+:::

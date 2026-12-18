@@ -1,46 +1,13 @@
 project:
-  type: book
+  type: default
   output-dir: _output
   execute-dir: project
-
-book:
-  title: "El simpático no vive en la varianza"
-  subtitle: "Error de especificación en la variabilidad de la frecuencia cardíaca de reposo"
-  date: last-modified
-  date-format: "D [de] MMMM [de] YYYY"
-  author:
-    - name: Matías Castillo-Aguilar
-      orcid: 0000-0001-7291-247X
-      affiliations:
-        - name: Escuela de Medicina, Universidad de Magallanes
-          address: Avenida Bulnes 01855
-          city: Punta Arenas
-          country: Chile
-      email: matias.castillo@umag.cl
-      attributes:
-        corresponding: true
-  chapters:
-    - index.qmd
-    - manuscript/00-abstract.qmd
-    - manuscript/01-introduction.qmd
-    - manuscript/02-methods.qmd
-    - manuscript/03-blockade.qmd
-    - manuscript/04-concurrent-validity.qmd
-    - manuscript/05-kinetics.qmd
-    - manuscript/06-prevalence.qmd
-    - manuscript/07-formal-argument.qmd
-    - manuscript/08-generalisation.qmd
-    - manuscript/09-variance-level.qmd
-    - manuscript/10-discussion.qmd
-    - manuscript/11-agenda.qmd
-    - manuscript/12-limitations.qmd
-    - manuscript/99-appendix.qmd
-    - references.qmd
-  appendices:
+  render:
+    - paper.qmd
     - analysis/01-blockade-synthesis.qmd
     - analysis/02-correlation-synthesis.qmd
 
-lang: es
+lang: en
 bibliography: bib/references.bib
 csl: https://www.zotero.org/styles/vancouver
 
@@ -57,7 +24,7 @@ format:
     reference-doc: templates/ref.docx
     echo: false
   pdf:
-    documentclass: scrreprt
+    documentclass: scrartcl
     papersize: a4
     number-sections: true
     keep-tex: true
