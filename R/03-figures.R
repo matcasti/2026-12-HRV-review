@@ -2,23 +2,26 @@
 # caller's job, so the same builder works in a Quarto chunk and in a script.
 
 BLOCKADE_GROUP_LABELS <- c(
-  muscarinic = "Bloqueo muscarinico (atropina)",
-  ganglionic = "Bloqueo ganglionar (trimetafan)",
-  double     = "Bloqueo doble",
-  beta       = "Bloqueo beta-adrenergico"
+  muscarinic            = "Bloqueo muscarinico (atropina)",
+  ganglionic            = "Bloqueo ganglionar (trimetafan)",
+  double                = "Bloqueo doble",
+  beta                  = "Bloqueo beta-adrenergico",
+  central_sympatholytic = "Simpaticolisis central (clonidina)"
 )
 
 #' Dot plot of post/pre ratios on a log axis, grouped by intervention.
-#' Deliberately has no pooled estimate and no confidence intervals: with k = 3
-#' independent muscarinic studies and post-blockade means near zero, neither is
-#' defensible. See analysis/01-blockade-synthesis.qmd for the argument.
+#' Deliberately has no pooled estimate and no confidence intervals: with four
+#' independent muscarinic studies reporting means and post-blockade means near
+#' zero, neither is defensible. Rows whose centre is a median are shown as a
+#' description only. See analysis/01-blockade-synthesis.qmd for the argument.
 plot_blockade_ratios <- function(effects) {
   dt <- effects[stratum == "pharmacological" & outcome == "spectral_power"]
   dt[, group_label := factor(
     BLOCKADE_GROUP_LABELS[intervention],
     levels = BLOCKADE_GROUP_LABELS
   )]
-  dt[, row_label := paste0(sub(" et al.", "", author), " · ", band)]
+  dt[, row_label := paste0(sub(" et al.", "", author), " · ", band,
+                           data.table::fifelse(center == "median", " (mediana)", ""))]
   dt <- dt[order(group_label, -ratio)]
   dt[, row_label := factor(row_label, levels = unique(row_label))]
 
@@ -36,7 +39,7 @@ plot_blockade_ratios <- function(effects) {
     labs(
       title = "El bloqueo muscarinico divide la potencia por cien o mas; el betabloqueo la aumenta",
       subtitle = "Razon entre la potencia espectral del RR despues y antes del bloqueo, escala logaritmica",
-      caption = "Sin intervalos de confianza: en casi todas las filas la media tras el bloqueo se acerca a cero y su varianza no es fiable.",
+      caption = "Sin intervalos de confianza: en casi todas las filas la media tras el bloqueo se acerca a cero y su varianza no es fiable. Las filas marcadas (mediana) son razones de medianas y no entran en ninguna estimacion agrupada.",
       x = NULL
     ) +
     theme_review()

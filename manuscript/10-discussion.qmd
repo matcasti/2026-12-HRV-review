@@ -10,7 +10,7 @@ Este trabajo no se opone a ese consenso: responde la pregunta que dejó abierta.
 
 ## Precedentes que acotan el reclamo
 
-Se encargó una búsqueda con el objetivo explícito de **refutar** la novedad de este argumento, con la lista de consultas en `search/queries-novelty.txt`. Encontró cinco precedentes que obligan a estrechar el reclamo.
+Se encargó una búsqueda con el objetivo explícito de **refutar** la novedad de este argumento, con la lista de consultas en `search/queries-novelty.txt`. Encontró seis precedentes que obligan a estrechar el reclamo.
 
 **El más incómodo es casi invisible en los índices.** Bieberle, Hensel y Schaldach [@bieberle2001] construyeron un modelo celular del nodo sinoauricular de dieciocho ecuaciones diferenciales con entrada autonómica conocida y preguntaron si la dinámica del control autonómico se reconstruye desde las longitudes de ciclo. Concluyeron que en general no, que las constantes dinámicas del control no se conservan al pasar por el nodo, y que por eso los métodos de reconstrucción como la dimensión fractal o la entropía deben fallar. Es la misma arquitectura de argumento, publicada hace veinticinco años en una revista de una empresa de marcapasos. Se diferencia en tres puntos: modela únicamente entrada vagal y no tiene parámetro simpático; su métrica es la dimensión de correlación, no verosimilitud ni momentos; y su conclusión es parcial, porque identifican regiones del espacio de parámetros donde la dinámica **sí** se mapea.
 
@@ -19,6 +19,8 @@ Se encargó una búsqueda con el objetivo explícito de **refutar** la novedad d
 **Y ya había sido aplicado a un estadístico espectral.** Billman [@billman2013lfhf] muestra con un modelo de juguete que valores iguales de LF/HF se obtienen desde combinaciones autonómicas distintas, aunque con pesos no ajustados a datos y restringido a ese cociente.
 
 **La redundancia de la clase de índices de dispersión ya está demostrada** [@vanroon2025; @ciccone2017], de modo que agruparlos no es el aporte.
+
+**El veredicto ya estaba escrito en una revisión reciente.** Maki, Goodyke, Rasmussen y Bronas [@maki2023] revisaron diecinueve estudios de manipulación farmacológica publicados entre 2002 y 2022 y concluyeron que los índices de HRV responden de forma consistente al bloqueo y al estímulo parasimpático, que los hallazgos simpáticos son inconsistentes, que la potencia LF no debe leerse como medida directa de modulación simpática y que el cociente LF/HF no debe describirse como balance simpaticovagal. Es la misma conclusión de este trabajo, publicada antes y con una base empírica más amplia. Se diferencia en lo que hace con ella: su revisión es un inventario de respuestas a fármacos y deja el resultado como una advertencia de interpretación, sin preguntar por qué la información simpática no está ahí. Este trabajo sostiene que la razón es estructural y vive en el primer momento de la serie, y esa es la parte que queda por defender. Además, su lista de estudios incluidos es la fuente de los once candidatos de bloqueo que quedan registrados como no recuperables.
 
 **La crítica a DFA como medida autonómica está publicada desde 2011** [@lombardi2011], y por uno de los defensores históricos del análisis espectral.
 

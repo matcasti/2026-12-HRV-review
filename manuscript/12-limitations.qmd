@@ -16,4 +16,6 @@
 
 **El blanco de la crítica es específico por campo.** En psicofisiología y neurociencia cardíaca básica la corrección ya ocurrió.
 
+**El resultado individual más desfavorable queda sin explicar.** En Castiglioni et al. [-@castiglioni2011] la clonidina, que reduce la salida simpática central, baja la potencia LF en reposo cerca de la mitad. Si la banda fuera ciega al simpático, no debería moverse al bajar la descarga. Las tres objeciones del @sec-bloqueo —que la clonidina no bloquea el efector sino que altera también presión y barorreflejo, que el error estándar de la mediana basal casi iguala a la mediana, y que el propio artículo no marca esa caída como significativa— debilitan el dato pero no lo explican. Una explicación completa tendría que decir qué le pasa al primer momento del RR bajo clonidina, y ese dato no está tabulado en el artículo.
+
 **Declaración de interés intelectual.** La conclusión de esta revisión apunta hacia la clase de modelos que el autor desarrolla. Ese alineamiento entre la crítica y el programa propio es un riesgo de sesgo de confirmación y se declara explícitamente. El criterio aplicado para contenerlo fue reportar los antecedentes que compiten con ese programa, con sus resultados favorables incluidos.

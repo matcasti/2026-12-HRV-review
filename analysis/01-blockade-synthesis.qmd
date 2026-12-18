@@ -26,7 +26,7 @@ knitr::kable(
             lnrr_corr   = round(lnrr_corrected, 3),
             var_rho0    = round(var_lnrr_rho0, 4),
             var_rho05   = round(var_lnrr_rho05, 4),
-            delta_unreliable)]
+            center, delta_unreliable)]
 )
 ```
 
@@ -39,14 +39,16 @@ En las filas de Cacioppo et al. [-@cacioppo1994] las columnas `lnrr` y `lnrr_cor
 ```{r}
 #| label: tbl-k
 #| tbl-cap: "Filas frente a estudios independientes, por intervención."
-knitr::kable(count_independent_studies(effects[stratum == "pharmacological"]))
+knitr::kable(count_independent_studies(effects[stratum == "pharmacological" & center == "mean"]))
 ```
 
 El umbral preespecificado fue de cinco estudios independientes por subgrupo. Ningún subgrupo lo alcanza.
 
+El recuento se hace solo sobre las filas con media publicada. Castiglioni et al. [-@castiglioni2011] aporta un quinto estudio de bloqueo muscarínico en reposo, pero publica medianas con el error estándar de la mediana: su razón queda en la @tbl-effects como descripción, con `center` en `median` y `delta_unreliable` en verdadero, y no cuenta para el umbral, porque una mediana no entrega varianza al modelo. Contarlo haría que el subgrupo muscarínico pareciera alcanzar el umbral sin que ninguna estimación agrupada fuera posible.
+
 ```{r}
 #| label: k-check
-k <- count_independent_studies(effects[stratum == "pharmacological"])
+k <- count_independent_studies(effects[stratum == "pharmacological" & center == "mean"])
 k[, suficiente_para_efectos_aleatorios := n_studies >= 5]
 k[]
 ```

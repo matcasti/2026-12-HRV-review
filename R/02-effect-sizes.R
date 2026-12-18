@@ -77,6 +77,7 @@ flag_delta_unreliable <- function(mean_post, sd_post, n, threshold = 0.3) {
 compute_blockade_effects <- function(dt, rho_values = c(0, 0.5)) {
   out <- data.table::copy(dt)
   if (is.null(out$scale)) out[, scale := "identity"]
+  if (is.null(out$center)) out[, center := "mean"]
   out[, lnrr := ln_rr_scaled(mean_pre, mean_post, scale)]
   out[, ratio := exp(lnrr)]
   # The second-order correction is a property of the delta method on the raw
@@ -88,9 +89,14 @@ compute_blockade_effects <- function(dt, rho_values = c(0, 0.5)) {
     col <- paste0("var_lnrr_rho", sub("\\.", "", as.character(rho)))
     out[, (col) := var_ln_rr_paired(mean_pre, sd_pre, mean_post, sd_post, n, rho, scale)]
   }
-  # The delta method is not used on the log scale, so it cannot be unreliable there.
-  out[, delta_unreliable := scale != "log" &
-        flag_delta_unreliable(mean_post, sd_post, n)]
+  # The delta method is not used on the log scale, so it cannot be unreliable
+  # there. Where the reported centre is a median, the whole delta-method
+  # apparatus is inapplicable: lnrr is then a ratio of medians, kept as a
+  # description, and every variance is already NA because the dispersion is a
+  # standard error of the median and does not harmonise to an SD.
+  out[, delta_unreliable := data.table::fifelse(
+    center != "mean", TRUE,
+    scale != "log" & flag_delta_unreliable(mean_post, sd_post, n))]
   out[, pct_change := 100 * (ratio - 1)]
   out[, fold_label := format_fold(ratio)]
   out[]

@@ -14,12 +14,26 @@ effects  <- compute_blockade_effects(blockade)
 # Rangos citados en el texto, calculados desde los datos para que no queden
 # desfasados si se corrige una cifra o se anade un estudio.
 # Solo el estrato farmacologico entra en la sintesis principal (ver data/README.md):
-# las filas de bloqueo tras denervacion se describen aparte.
-musc <- effects[intervention == "muscarinic" & stratum == "pharmacological"]
+# las filas de bloqueo tras denervacion se describen aparte. Y solo las filas con
+# media publicada, porque una razon de medianas no es el mismo estimando ni
+# admite varianza; las de mediana se describen en su propio parrafo.
+musc <- effects[intervention == "muscarinic" & stratum == "pharmacological" &
+                  center == "mean"]
 musc_lfhf <- musc[band %in% c("LF", "HF"), -100 * (ratio - 1)]
 musc_all  <- musc[outcome == "spectral_power", -100 * (ratio - 1)]
 musc_k    <- uniqueN(musc[, paste(author, year)])
 fmt1 <- function(x) formatC(x, format = "f", digits = 1, decimal.mark = ",")
+
+# Cifras del bloqueo beta por estudio y banda, para no escribirlas a mano.
+bet <- effects[intervention == "beta" & stratum == "pharmacological" &
+               outcome == "spectral_power"]
+bet_val <- function(autor, banda) fmt1(abs(bet[author %like% autor & band == banda, pct_change]))
+
+# Dominios de riesgo de sesgo que el texto cita, leidos de la tabla.
+rob <- load_risk_of_bias()
+rob_rand <- sub(" et al\\.$", "", rob[randomised_blockade_order == "yes", study])
+rob_rand_txt <- paste(rob_rand, collapse = " y ")
+n_human <- uniqueN(blockade[species == "human", paste(author, year)])
 ```
 
 El bloqueo muscarínico suprime entre el `r fmt1(min(musc_lfhf))` % y el `r fmt1(max(musc_lfhf))` % de la potencia de las bandas LF y HF del RR en reposo —y entre el `r fmt1(min(musc_all))` % y el `r fmt1(max(musc_all))` % si se incluye VLF—, mientras el bloqueo beta-adrenérgico **la aumenta**. Esa asimetría, y no la magnitud de la supresión vagal, es el hallazgo que decide la cuestión: si LF indexara actividad simpática, bloquear la rama simpática debería reducirla.
@@ -29,6 +43,10 @@ El bloqueo muscarínico suprime entre el `r fmt1(min(musc_lfhf))` % y el `r fmt1
 Solo `r musc_k` estudios independientes reportan bloqueo muscarínico en reposo con media, dispersión y n extraíbles de texto o tabla. El resto de la literatura canónica publica sus valores únicamente en figuras, o no los publica. Aplicamos la regla de no leer cifras de gráficos, de modo que el conjunto de datos disponible es pequeño y sesgado hacia los estudios que tabularon.
 
 El cuarto es Cacioppo et al. [-@cacioppo1994], que tabula la potencia como logaritmo natural de la varianza en lugar de en ms². En esa escala el tamaño de efecto es la diferencia de medias, no su razón, de modo que el código lo trata aparte según la columna `scale` del archivo de extracción. Sus cifras se leyeron de la capa de texto del PDF y quedan marcadas como pendientes de cotejo con el ejemplar impreso.
+
+Un quinto estudio, Castiglioni et al. [-@castiglioni2011], tabula VLF, LF, HF y la desviación estándar del RR en supino bajo atropina, propranolol y clonidina, pero reporta **medianas** con el error estándar de la mediana. La razón de medianas se puede calcular y queda en los datos como descripción, con la columna `center` en `median`; la varianza del tamaño de efecto no, porque el método delta necesita una desviación estándar alrededor de una media. Por eso el estudio no entra en el recuento de `r musc_k` ni en ninguna estimación agrupada, y sus filas quedan marcadas como `delta_unreliable`. Su interés está en la dirección, no en la magnitud: la atropina suprime el `r fmt1(abs(effects[study_id == "CAS11-LF-ATR", pct_change]))` % de la LF y el `r fmt1(abs(effects[study_id == "CAS11-HF-ATR", pct_change]))` % de la HF, y el propranolol las aumenta.
+
+La misma tabla trae el dato que más incomoda a la proposición de este trabajo. La clonidina, un simpaticolítico de acción central, reduce la LF un `r fmt1(abs(effects[study_id == "CAS11-LF-CLO", pct_change]))` % y aumenta la HF un `r fmt1(abs(effects[study_id == "CAS11-HF-CLO", pct_change]))` %. Si bajar la salida simpática central baja la potencia LF, algo de simpático hay en esa banda. Tres cosas matizan la lectura y ninguna la anula: la clonidina no bloquea el efector sino que reduce la descarga aguas arriba, de modo que también cambia la presión arterial y el barorreflejo; el error estándar de la mediana de la LF basal (825) casi iguala a la mediana misma (935), así que la caída está dentro del ruido; y el estudio no la declara significativa, mientras sí marca como significativas todas las caídas con atropina. Queda registrado como el resultado individual más desfavorable a la proposición, y el capítulo de limitaciones lo retoma.
 
 ```{r}
 #| label: tbl-blockade-raw
@@ -84,7 +102,7 @@ La cifra de supresión cercana al 99 % circula en revisiones sin que sus fuentes
 
 La dirección del efecto muscarínico es consistente en los `r musc_k` estudios independientes, con reducciones de `r fmt1(min(musc_all))` % a `r fmt1(max(musc_all))` % según banda y estudio. El valor más bajo del rango corresponde a la banda VLF de un solo estudio; restringido a LF y HF —las bandas sobre las que recae la afirmación simpática— el piso sube a `r fmt1(min(musc_lfhf))` %. El bloqueo ganglionar produce el mismo patrón en las tres bandas y lleva la desviación estándar del RR de 49 a 5 ms, lo que equivale a suprimir cerca del 99 % de la varianza.
 
-El contraste con el betabloqueo es lo decisivo. En Fontolliet el metoprolol **aumenta** la potencia total un 24 %, la LF un 58 % y la HF un 77 %. En Reyes del Paso la reduce apenas: 21 % en LF y 13 % en HF, con desviaciones estándar que superan las medias. Un índice cuya potencia crece al bloquear la rama simpática no puede ser una medida de actividad simpática, y esa conclusión no requiere ningún modelo estadístico.
+El contraste con el betabloqueo es lo decisivo. En Fontolliet el metoprolol **aumenta** la potencia total un `r bet_val("Fontolliet", "total")` %, la LF un `r bet_val("Fontolliet", "LF")` % y la HF un `r bet_val("Fontolliet", "HF")` %. En Castiglioni el propranolol aumenta la LF un `r bet_val("Castiglioni", "LF")` % y la HF un `r bet_val("Castiglioni", "HF")` %, y en Cacioppo el metoprolol aumenta la HF un `r bet_val("Cacioppo", "HF")` %. En Reyes del Paso la reduce apenas: `r bet_val("Reyes", "LF")` % en LF y `r bet_val("Reyes", "HF")` % en HF, con desviaciones estándar que superan las medias. Tres estudios independientes encuentran que la potencia **crece** al bloquear la rama simpática y uno que baja muy poco. Un índice que se comporta así no puede ser una medida de actividad simpática, y esa conclusión no requiere ningún modelo estadístico.
 
 ## Riesgo de sesgo
 
@@ -94,4 +112,4 @@ El contraste con el betabloqueo es lo decisivo. En Fontolliet el metoprolol **au
 knitr::kable(load_risk_of_bias())
 ```
 
-Ningún estudio incluido combina los tres controles que importan. El control respiratorio pautado está ausente o sin reportar en los seis estudios humanos, lo que afecta especialmente a HF. La aleatorización del orden del bloqueo —el único diseño capaz de detectar antagonismo acentuado— existe solo en Fontolliet. Y la verificación objetiva de la completitud del bloqueo es el dominio peor cubierto: solo Zhang aporta una verificación funcional seria mediante maniobra de Valsalva, mientras Fontolliet documenta un bloqueo beta **incompleto**, de alrededor del 80 % de la respuesta de frecuencia cardíaca. Ese dato debilita cualquier lectura fuerte de los resultados con metoprolol, y conviene declararlo antes que un revisor lo haga.
+Ningún estudio incluido combina los tres controles que importan. El control respiratorio pautado está ausente, medido sin pautar o sin reportar en los `r n_human` estudios humanos, lo que afecta especialmente a HF. La aleatorización del orden del bloqueo —el único diseño capaz de detectar antagonismo acentuado— existe solo en `r rob_rand_txt`. Y la verificación objetiva de la completitud del bloqueo es el dominio peor cubierto: solo Zhang aporta una verificación funcional seria mediante maniobra de Valsalva, mientras Fontolliet documenta un bloqueo beta **incompleto**, de alrededor del 80 % de la respuesta de frecuencia cardíaca. Ese dato debilita cualquier lectura fuerte de los resultados con metoprolol, y conviene declararlo antes que un revisor lo haga.

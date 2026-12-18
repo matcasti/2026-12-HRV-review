@@ -111,3 +111,44 @@ Kienzle et al. 1992 (*Am J Cardiol* 69(8):761-767, PMID 1546651) no tiene
 resumen disponible; se confirmó la cita exacta y nada más. Tygesen et al. 2001
 sigue igual: sin resumen y tras el muro de pago de Elsevier. Esos dos siguen
 siendo el riesgo de sesgo del capítulo.
+
+## 18 de diciembre — revisión de Maki et al. 2023 y quinto estudio de bloqueo
+
+Buscando estudios de bloqueo abiertos en PMC apareció la revisión integrativa de
+Maki, Goodyke, Rasmussen y Bronas (*J Cardiovasc Nurs*, PMC10684820): diecinueve
+estudios de manipulación farmacológica de 2002 a 2022, once en humanos y ocho en
+roedores, de 3371 resultados iniciales. Dos consecuencias.
+
+La primera es que su conclusión coincide con la de esta revisión y es anterior:
+la potencia LF no debe leerse como modulación simpática directa y el cociente
+LF/HF no es balance simpaticovagal. Queda citada en el @sec-discusion como sexto
+precedente que estrecha el reclamo.
+
+La segunda es que su tabla de estudios incluidos es una lista de candidatos que
+esta revisión no tenía. Ninguno de los once estudios humanos que nombra estaba en
+la tabla de extracción. Se verificó uno por uno contra el repositorio y quedaron
+registrados en `unretrieved_studies.csv` con lo que falta de cada uno y por qué
+no se pudo recuperar. Varios son antimuscarínicos orales periféricos
+(oxibutinina, tolterodina) o reportan solo unidades normalizadas, de modo que no
+sirven para la razón de potencias aunque se recuperen.
+
+De esa lista se pudo recuperar uno. Castiglioni, Parati, Di Rienzo, Carabalona,
+Cividjian y Quintin, *J Physiol* 589(2):355-369 (PMC3043538), está en acceso
+abierto y tabula VLF, LF, HF y la desviación estándar del RR en supino bajo
+atropina 40 µg/kg, propranolol 200 µg/kg y clonidina 6 µg/kg, en nueve médicos
+sanos varones. La tabla 1 está en **medianas con el error estándar de la
+mediana**, no en medias, así que se agregó la columna `center` a la extracción:
+la razón queda como descripción y el estudio no entra en el recuento de cuatro ni
+en ninguna estimación agrupada. La dirección sí es utilizable y refuerza el
+argumento del @sec-bloqueo: la atropina suprime el 99,3 % de la LF y el 99,8 % de
+la HF, mientras el propranolol **aumenta** la LF un 34,7 % y la HF un 147,5 %.
+
+El mismo artículo trae el dato más desfavorable a la proposición: la clonidina
+reduce la LF un 48,4 %. Queda extraído con `intervention = central_sympatholytic`
+y declarado en el @sec-bloqueo y en el @sec-limitaciones en lugar de omitirse.
+
+El año de la revista para Castiglioni se tomó de la línea de cita de PMC, que
+imprime 2010 como año en línea; el volumen 589(2) corresponde a 2011 y así se
+cita. Lo mismo con Maki, que PMC fecha en 2023 con el número 39(1). doi.org,
+api.crossref.org y el servicio REST de Europe PMC están fuera de alcance desde
+aquí, de modo que ninguno de los dos años se pudo confirmar contra Crossref.

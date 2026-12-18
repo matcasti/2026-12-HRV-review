@@ -11,12 +11,13 @@ Una fila por comparación pre/post dentro de un estudio.
 | `study_id` | Clave única: estudio, banda e intervención |
 | `author`, `year`, `n`, `species`, `posture` | Identificación y diseño |
 | `stratum` | `pharmacological`, `surgical_denervation` o `denervated_then_blocked`. Solo el primero entra en la síntesis principal |
-| `intervention` | `muscarinic`, `beta`, `double`, `ganglionic`, `bilateral_vagotomy`, `ganglionated_plexi_ablation` |
+| `intervention` | `muscarinic`, `beta`, `double`, `ganglionic`, `bilateral_vagotomy`, `ganglionated_plexi_ablation`, `central_sympatholytic` (clonidina: reduce la descarga simpática aguas arriba en lugar de bloquear el efector, así que no es un bloqueo comparable y se describe aparte) |
 | `drug_dose` | Fármaco y dosis tal como los reporta el artículo |
 | `outcome`, `band`, `units` | Desenlace, banda espectral y unidades. `undeclared` donde el artículo no las da. `ln_ms2` marca potencia publicada como logaritmo natural de la varianza |
 | `scale` | Escala en la que están `mean_*` y `disp_*`: `identity` (la cifra es la potencia) o `log` (la cifra ya es su logaritmo). Decide cómo se calcula el tamaño de efecto; ver `R/02-effect-sizes.R` |
-| `mean_pre`, `mean_post` | Medias publicadas |
-| `disp_pre`, `disp_post`, `disp_type` | Dispersión y su tipo: `SD`, `SEM` o `undeclared`. El código homogeneiza a DE con `sd = sem * sqrt(n)` |
+| `center` | Estadístico de centro que publica el artículo: `mean` o `median`. Una fila con `median` conserva la razón como descripción, pero queda fuera de toda estimación agrupada y marcada como `delta_unreliable`, porque el método delta necesita una desviación estándar alrededor de una media |
+| `mean_pre`, `mean_post` | Centro publicado antes y después del bloqueo, del tipo que declare `center` |
+| `disp_pre`, `disp_post`, `disp_type` | Dispersión y su tipo: `SD`, `SEM`, `SE_median` o `undeclared`. El código homogeneiza a DE con `sd = sem * sqrt(n)`; `SE_median` y `undeclared` quedan en `NA`, de modo que esas filas no aportan varianza |
 | `source_location` | Tabla o sección exacta del artículo |
 | `flag` | Advertencias separadas por `;`: dispersión cero, unidades no declaradas, bloqueo incompleto, grupo control no pareado, cifra leída solo de la capa de texto del PDF |
 

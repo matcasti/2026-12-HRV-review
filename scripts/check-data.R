@@ -35,12 +35,25 @@ check(all(nzchar(corr$source_location)),     "correlations: hay filas sin source
 check(all(blockade$mean_pre > 0 & blockade$mean_post >= 0), "blockade: medias no positivas")
 
 # El tipo de dispersion esta en el vocabulario esperado.
-check(all(blockade$disp_type %in% c("SD", "SEM", "undeclared")), "blockade: disp_type fuera de vocabulario")
+check(all(blockade$disp_type %in% c("SD", "SEM", "SE_median", "undeclared")),
+      "blockade: disp_type fuera de vocabulario")
 
 # La escala de las medias esta en el vocabulario esperado. Una fila sin escala
 # declarada se trata como identity aguas abajo, asi que aqui se exige explicita.
 check("scale" %in% names(blockade), "blockade: falta la columna scale")
 check(all(blockade$scale %in% c("identity", "log")), "blockade: scale fuera de vocabulario")
+
+# El estadistico de centro esta en el vocabulario esperado. Una fila sin centro
+# declarado se trata como mean aguas abajo, asi que aqui se exige explicito.
+check("center" %in% names(blockade), "blockade: falta la columna center")
+check(all(blockade$center %in% c("mean", "median")), "blockade: center fuera de vocabulario")
+
+# Una mediana no viene con una SD alrededor de una media, asi que no puede
+# declarar SD ni SEM: su dispersion es el error estandar de la mediana.
+check(all(blockade[center == "median", disp_type] == "SE_median"),
+      "blockade: fila con mediana que declara SD o SEM")
+check(all(blockade[disp_type == "SE_median", center] == "median"),
+      "blockade: SE_median en una fila cuyo centro no es la mediana")
 
 # Una media en escala log puede ser negativa, pero en escala identity la
 # potencia y la varianza son siempre positivas.

@@ -5,7 +5,8 @@
 sem_to_sd <- function(sem, n) sem * sqrt(n)
 
 #' Harmonise a dispersion column to standard deviations.
-#' disp_type is one of "SD", "SEM", "undeclared". Undeclared returns NA so that
+#' disp_type is one of "SD", "SEM", "SE_median", "undeclared". Anything that is
+#' not an SD or an SEM of a mean returns NA so that
 #' the row is excluded from any variance computation rather than silently wrong.
 harmonise_dispersion <- function(disp, n, disp_type) {
   data.table::fifelse(
