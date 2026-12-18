@@ -163,3 +163,22 @@ revisa diecinueve estudios de función autonómica no invasiva en hipertensión,
 pero relaciona los índices con rigidez arterial y grosor íntima-media, no con
 microneurografía ni con derrame de noradrenalina. Sus tres estudios de HRV no
 sirven. Queda anotado para no repetir la búsqueda con las mismas palabras.
+
+## 18 de diciembre — referencias exactas de los once candidatos
+
+Se leyó la lista de referencias de Maki et al. 2023 para no dejar los candidatos
+anotados solo por apellido y año. Diez de los once quedaron con revista, volumen,
+página y DOI en `unretrieved_studies.csv`; el undécimo, Silva et al. 2009, quedó
+cortado en el extracto y sigue sin referencia completa.
+
+Corrección de lo anotado antes: tres de los candidatos no están tras editorial
+sino en acceso abierto —Karmakar et al. 2011 (*Biomed Eng Online* 10:17),
+Miyabara et al. 2017 (*Front Physiol* 8:10) y Tan et al. 2009 (*J Physiol*
+587:3929)—, pero ninguno publica potencia espectral: el primero reporta SD1 y SD2
+del plot de Poincaré, el segundo medidas simbólicas en ratas y el tercero
+propiedades fractales. Por eso no pueden entrar en la razón de potencias y su
+campo `blocked_by` se corrigió para no atribuir a la editorial lo que es una
+cuestión de desenlace.
+
+Los dos que sí reportan potencia absoluta siguen tras editorial: Bolea et al.
+2014 en IEEE Xplore y Schiffers et al. 2010 en Springer.
