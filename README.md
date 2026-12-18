@@ -1,95 +1,96 @@
-# El simpático no vive en la varianza
+# Sympathetic influence does not live in the variance
 
-Revisión crítica sobre la interpretación simpática de la variabilidad de la frecuencia cardíaca medida en reposo, con todo el material para reproducirla.
+A critical review of the sympathetic interpretation of heart rate variability measured at rest, with everything needed to reproduce it.
 
-**Tesis.** En reposo la influencia simpática sobre el intervalo RR reside en el primer momento de la serie, su nivel, y no en el segundo, su dispersión. Como todo índice de HRV es invariante a la locación, el error no es de interpretación de bandas sino de especificación del modelo.
+**Thesis.** At rest the sympathetic influence on the RR interval resides in the first moment of the series, its level, and not in the second, its dispersion. Since every HRV index is location invariant, the error is not one of band interpretation but one of model specification.
 
-El artículo se escribe en inglés y vive completo en `manuscript/paper.qmd`.
+The article is written in English and lives in full in `manuscript/paper.qmd`.
 
-## Requisitos
+## Requirements
 
-- R ≥ 4.3 con `data.table`, `ggplot2`, `ragg`, `here`, `knitr` y `rmarkdown`. Opcional: `metafor`.
-- [Quarto](https://quarto.org) ≥ 1.4 (probado con 1.7).
-- GNU Make (la versión que trae macOS basta). Opcional: todo corre también sin él.
-- Solo para el PDF: LaTeX (`quarto install tinytex`). El HTML y el Word no lo necesitan.
+- R ≥ 4.3 with `data.table`, `ggplot2`, `ragg`, `here`, `knitr` and `rmarkdown`. Optional: `metafor`.
+- [Quarto](https://quarto.org) ≥ 1.4 (tested with 1.7).
+- GNU Make (the version shipped with macOS is enough). Optional, since everything also runs without it.
+- For the article in PDF only: LaTeX (`quarto install tinytex`). HTML, Word and the supplementary PDF do not need it, because the supplement is typeset with the Typst engine that Quarto already bundles.
 
-`make tools` revisa que todo esté instalado.
+`make tools` checks that everything is installed.
 
 ```r
 install.packages(c("data.table", "ggplot2", "ragg", "here", "knitr", "rmarkdown"))
 ```
 
-## Reproducir
+## Reproducing it
 
-Todo se corre desde la raíz del repositorio.
+Everything runs from the root of the repository.
 
 ```bash
 make all
 ```
 
-Verifica los datos, busca datos personales en los archivos versionados, y renderiza el artículo en HTML y en Word en `docs/html/` y `docs/word/`. `make help` lista todos los objetivos:
+That verifies the data, looks for personal data in the versioned files, and renders the article in HTML and in Word, plus the supplementary material in PDF. `make help` lists every target.
 
-| Para hacer esto | Corre | Salida |
+| To do this | Run | Output |
 |---|---|---|
-| Revisar las tablas de extracción, las citas y los datos personales | `make check` | |
-| Artículo en HTML (texto, tablas, figuras y código) | `make html` | `docs/html/paper.html` |
-| Manuscrito Word para la revista | `make docx` | `docs/word/` |
-| PDF vía LaTeX | `make pdf` | `docs/pdf/` |
-| Vista en vivo mientras se edita | `make preview` | |
-| Borrar todo lo regenerable | `make clean` | |
+| Check the extraction tables, the citations and personal data | `make check` | |
+| Article in HTML (text, tables, figures and code) | `make html` | `docs/html/paper.html` |
+| Article in Word for the journal | `make docx` | `docs/word/` |
+| Supplementary material, one PDF | `make supplement` | `docs/pdf/supplement.pdf` |
+| Article in PDF through LaTeX | `make pdf` | `docs/pdf/` |
+| Live preview while editing | `make preview` | |
+| Delete everything that can be regenerated | `make clean` | |
 
-Sin `make`: `Rscript R/04-check-data.R`, `Rscript R/05-check-pii.R` y `quarto render manuscript --to html --output-dir ../docs/html`. Las figuras y los derivados de `data/` se calculan dentro del artículo al renderizar; `freeze: auto` reutiliza los chunks que no cambiaron.
+Without `make`: `Rscript R/04-check-data.R`, `Rscript R/05-check-pii.R`, `quarto render manuscript --to html` and `quarto render manuscript/supplement.qmd`. Figures and the derivatives in `data/` are computed inside the documents at render time, and `freeze: auto` reuses the chunks that did not change.
 
-## Estructura
+## Layout
 
-En la raíz hay cinco carpetas, y cada una tiene su propio README.
+The root holds five directories, and each one carries a README of its own.
 
 ```
 ├── README.md  LICENSE  Makefile  DESCRIPTION
 │
-├── R/                       Código numerado: setup, carga, tamaños de efecto,
-│                            figuras y las dos verificaciones
-├── manuscript/              El artículo y todo lo que necesita para renderizarse
-│   ├── paper.qmd            El texto completo, en inglés, en un solo archivo
-│   ├── appendix/            Las dos síntesis cuantitativas, material suplementario
-│   ├── references.bib       Bibliografía con marcador de verificación
-│   ├── templates/           Plantilla de estilos del Word
-│   └── _quarto.yml          Configuración del render
-├── data-raw/                Tablas de extracción. Solo lectura
-│   └── search/              Protocolo, consultas literales, bitácora
-├── data/                    Salidas calculadas. Regenerables, no se versionan
-└── docs/                    Artículo renderizado, una carpeta por formato
+├── R/                       Numbered code: setup, loading, effect sizes,
+│                            figures and the two checks
+├── manuscript/              The article and everything it needs to render
+│   ├── paper.qmd            The full text, in English, in one file
+│   ├── supplement.qmd       The supplementary material, in one file, to one PDF
+│   ├── references.bib       Bibliography with a verification marker
+│   ├── templates/           Word template and citation style
+│   └── _quarto.yml          Render configuration
+├── data-raw/                Extraction tables. Read only
+│   └── search/              Protocol, literal queries, search log
+├── data/                    Computed output. Regenerable, not versioned
+└── docs/                    Rendered output, one directory per format
 ```
 
-El flujo va en un solo sentido: `data-raw/` → `R/` → `manuscript/` → `docs/`. Lo que se edita está en `data-raw/`, `R/` y `manuscript/`; `docs/` y `data/` se regeneran.
+The flow runs one way, `data-raw/` → `R/` → `manuscript/` → `docs/`. What gets edited lives in `data-raw/`, `R/` and `manuscript/`, while `docs/` and `data/` are regenerated.
 
-## Reglas que sostienen la reproducibilidad
+## The rules that keep it reproducible
 
-1. **`data-raw/` es de solo lectura.** Ningún script escribe ahí. Una corrección se hace editando el CSV a mano, con la fuente en `source_location`.
-2. **Ninguna cifra se lee de una figura.** Un estudio con valores solo en gráficos va a `unretrieved_studies.csv`.
-3. **Los porcentajes se calculan en el código**, nunca se copian de un artículo que no los enuncia.
-4. **Las banderas son columnas, no filtros.** Una fila problemática se marca y se conserva.
-5. **Ningún estimador combinado sin cinco estudios independientes.** Umbral fijado en el protocolo antes de buscar.
+1. **`data-raw/` is read only.** No script writes there. A correction is made by editing the CSV by hand, with the source recorded in `source_location`.
+2. **No figure is ever read for a number.** A study whose values exist only in graphs goes to `unretrieved_studies.csv`.
+3. **Percentages are computed in the code**, never copied from an article that does not state them.
+4. **Flags are columns, not filters.** A problematic row is marked and kept.
+5. **No pooled estimate below five independent studies.** The threshold was fixed in the protocol before searching.
 
-## Para coautores
+## For coauthors
 
-Trabajo por ramas, una por sección o por tarea:
+Work in branches, one per section or per task.
 
 ```bash
-git checkout -b seccion/discusion
-# editar la sección correspondiente de manuscript/paper.qmd
+git checkout -b section/discussion
+# edit the corresponding section of manuscript/paper.qmd
 make preview
-git commit -am "Discusión: confrontar Castiglioni 2025"
+git commit -am "Discussion: confront Castiglioni 2025"
 ```
 
-Antes de abrir un pull request, correr `make check`: valida que cada fila de extracción tenga fuente, que toda cita del texto exista en `manuscript/references.bib` y que ningún archivo versionado tenga datos personales.
+Before opening a pull request, run `make check`. It validates that every extraction row has a source, that every citation in the text exists in `manuscript/references.bib`, and that no versioned file carries personal data.
 
-Si corriges una cifra de una tabla de extracción, indícalo en el mensaje del commit con el DOI y la tabla del artículo original. Esa trazabilidad es el activo del proyecto.
+If you correct a figure in an extraction table, say so in the commit message with the digital object identifier and the table of the original article. That traceability is the asset of this project.
 
-## Estado
+## Status
 
-Borrador de trabajo. Lo que falta antes de someter está en `data-raw/unretrieved_studies.csv`, ordenado por prioridad: los cuatro primeros pueden cambiar conclusiones.
+Working draft. What is still missing before submission is listed in `data-raw/unretrieved_studies.csv`, ordered by priority, and the first four could change the conclusions.
 
-## Licencia
+## Licence
 
-Texto y datos bajo CC BY 4.0. Código bajo MIT; ver `LICENSE`.
+Text and data under CC BY 4.0. Code under MIT; see `LICENSE`.

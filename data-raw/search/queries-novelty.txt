@@ -1,5 +1,5 @@
-# Consultas de la verificación adversarial de novedad
-# Ejecutadas el 2026-12-07. Una por línea, verbatim.
+# Queries of the adversarial novelty check
+# Run on 2026-12-07. One per line, verbatim.
 closed-loop identification heart rate variability sympathetic transfer function
 parameter identifiability baroreflex model cardiovascular
 "structural identifiability" cardiovascular model autonomic heart rate

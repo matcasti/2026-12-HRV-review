@@ -4,13 +4,10 @@ project:
   execute-dir: project
   render:
     - paper.qmd
-    - appendix/01-blockade.qmd
-    - appendix/02-validity.qmd
-    - appendix/03-audit.qmd
 
 lang: en
 bibliography: references.bib
-csl: https://www.zotero.org/styles/vancouver
+csl: templates/vancouver.csl
 
 format:
   html:

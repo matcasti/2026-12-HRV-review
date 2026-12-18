@@ -1,3 +1,3 @@
-# Salidas
+# Output
 
-Aquí llega el artículo renderizado, una carpeta por formato: `html/`, `word/` y `pdf/`. Se regeneran con `make html`, `make docx` y `make pdf`, y por eso no se versionan.
+The rendered documents land here, one directory per format: `html/`, `word/` and `pdf/`. They are regenerated with `make html`, `make docx`, `make supplement` and `make pdf`, which is why they are not versioned.

@@ -1,402 +1,450 @@
-# Bitácora de búsqueda
+# Search log
 
-| Fecha | Corriente | Qué se hizo | Resultado |
+| Date | Stream | What was done | Result |
 | --- | --- | --- | --- |
-| 2026-12-07 | 1 | Búsqueda y extracción de estudios de bloqueo y denervación | 3 estudios muscarínicos con datos extraíbles; 18 no recuperables |
-| 2026-12-07 | 2 | Búsqueda y extracción de correlaciones con medidas directas | 6 estudios con coeficiente; sin meta-análisis previo de la pregunta |
-| 2026-12-07 | 3 | Cinética del nodo SA y medidas directas | Cifras de corte obtenidas de fuente secundaria; primario inaccesible |
-| 2026-12-07 | 4 | Auditoría de prevalencia 2020–2026 | 21 ejemplos verificados; conteos de PubMed sin triangulación |
-| 2026-12-07 | Novedad | Verificación adversarial con 51 consultas | Reclamo parcialmente erosionado; ver `queries-novelty.txt` |
+| 2026-12-07 | 1 | Search and extraction of blockade and denervation studies | 3 muscarinic studies with extractable data; 18 unretrieved |
+| 2026-12-07 | 2 | Search and extraction of correlations with direct measures | 6 studies with a coefficient; no prior meta-analysis of the question |
+| 2026-12-07 | 3 | SA node kinetics and direct measures | Corner figures obtained from a secondary source; primary inaccessible |
+| 2026-12-07 | 4 | Prevalence audit 2020 to 2026 | 21 verified examples; PubMed counts not triangulated |
+| 2026-12-07 | Novelty | Adversarial check with 51 queries | Claim partly eroded; see `queries-novelty.txt` |
 
-## Pendientes de acceso institucional
+## Awaiting institutional access
 
-Ver `data/raw/unretrieved_studies.csv`, ordenado por prioridad. Los cuatro primeros pueden cambiar conclusiones.
+See `unretrieved_studies.csv`, ordered by priority. The first four can change conclusions.
 
-## Actualización del 2026-12-18
+## Update of 2026-12-18
 
-| Fecha | Corriente | Qué se hizo | Resultado |
+| Date | Stream | What was done | Result |
 | --- | --- | --- | --- |
-| 2026-12-18 | 1 y 2 | Nuevo intento de acceso a los cuatro estudios de prioridad máxima | Ninguno abierto: Jokkel 1995, Zaza y Lombardi 2001 y Berntson 1997 sin versión accesible; Tygesen 2001 confirmado tras muro de pago, sin resumen |
-| 2026-12-18 | 1 | Hallazgo lateral al buscar Berntson 1997 | Cacioppo et al. 1994 (*Psychophysiology* 31:586) está en abierto y trae datos de bloqueo. Candidato a cuarto estudio muscarínico independiente. Cifras **sin verificar** |
-| 2026-12-18 | 2 y 4 | Actualización de la búsqueda desde el 7 de diciembre | Sin estudios nuevos con HRV en reposo y medida directa simultánea. Un artículo de 2026 revisado y descartado como ejemplo de prevalencia: interpreta lo simpático en bipedestación, no en reposo |
+| 2026-12-18 | 1 and 2 | Fresh attempt at the four highest-priority studies | None opened: Jokkel 1995, Zaza and Lombardi 2001 and Berntson 1997 have no accessible version; Tygesen 2001 confirmed behind a paywall, with no abstract |
+| 2026-12-18 | 1 | Side finding while searching for Berntson 1997 | Cacioppo et al. 1994 (*Psychophysiology* 31:586) is open and carries blockade data. Candidate fourth independent muscarinic study. Figures **unverified** |
+| 2026-12-18 | 2 and 4 | Search updated since 7 December | No new studies with resting HRV and a simultaneous direct measure. One 2026 article reviewed and dropped as a prevalence example: it reads the sympathetic claim into standing, not rest |
 
-### Cacioppo et al. 1994: qué falta para usarlo
+### Cacioppo et al. 1994: what is needed before it can be used
 
-*Psychophysiology* 31:586-598, PDF en abierto en el sitio del laboratorio. Diez sujetos, sentados, atropina 2 mg, metoprolol 14 mg y bloqueo doble. El desenlace es el logaritmo natural de la varianza de la banda respiratoria, no potencia espectral, de modo que la razón post/pre sale como `exp(HF_post - HF_pre)` y no entra en la columna `outcome` actual sin declarar esa transformación. La dispersión es EEM.
+*Psychophysiology* 31:586-598, open PDF on the laboratory site. Ten subjects, seated, atropine 2 mg, metoprolol 14 mg and double blockade. The outcome is the natural logarithm of the variance of the respiratory band, not spectral power, so the post/pre ratio comes out as `exp(HF_post - HF_pre)` and does not fit the current `outcome` column without declaring that transformation. The dispersion is SEM.
 
-Las cifras se leyeron de una extracción automática de texto del PDF que advirtió columnas desalineadas en una de las dos tablas. Por la regla de trazabilidad no entran a `blockade_extraction.csv` hasta leerlas en el PDF. Si se confirman, serían el cuarto estudio muscarínico independiente, con el umbral de síntesis fijado en cinco.
+The figures were read from an automatic text extraction of the PDF that warned of misaligned columns in one of the two tables. Under the traceability rule they do not enter `blockade_extraction.csv` until they are read in the PDF. If confirmed, they would be the fourth independent muscarinic study, with the synthesis threshold set at five.
 
-### Resultado de la verificación de Cacioppo 1994
+### Result of the Cacioppo 1994 check
 
-Las celdas de HF se leyeron dos veces, en consultas separadas, y coincidieron en
-ambas: Tabla 1 (basal posinfusión) da 6,68 (0,30) salino, 1,08 (0,27) atropina,
-7,08 (0,40) metoprolol y 1,61 (0,24) doble; Tabla 2 (medias por postura y
-bloqueo), columna de sentado, da 6,58 (0,35), 1,11 (0,23), 7,08 (0,34) y 1,73
-(0,20). Se extrajo la columna de sentado de la Tabla 2 porque es un registro
-estacionario de tres minutos en sedestación, que es lo que pide el criterio de
-reposo; la postura del basal posinfusión no se declara.
+The HF cells were read twice, in separate queries, and matched both
+times: Table 1 (post-infusion baseline) gives 6.68 (0.30) saline, 1.08 (0.27)
+atropine, 7.08 (0.40) metoprolol and 1.61 (0.24) double; Table 2 (means by
+posture and blockade), seated column, gives 6.58 (0.35), 1.11 (0.23), 7.08
+(0.34) and 1.73 (0.20). The seated column of Table 2 was extracted because it is
+a steady three-minute seated recording, which is what the rest criterion asks
+for; the posture of the post-infusion baseline is not declared.
 
-El estudio entra como cuarto estudio muscarínico independiente del estrato
-farmacológico, con tres salvedades anotadas en el archivo de extracción. La
-primera: las cifras provienen de la capa de texto del PDF, no del ejemplar
-impreso, y quedan marcadas `text_layer_only_pending_print_check`. La segunda:
-la asignación sentado/de pie en la Tabla 2 se infiere del orden de las filas,
-porque las filas no llevan rótulo explícito. La tercera: el control es el día de
-salino, no una medición previa al fármaco en el mismo día, lo que ya figura en
-`flag`.
+The study enters as the fourth independent muscarinic study of the
+pharmacological stratum, with three caveats recorded in the extraction file. The
+first: the figures come from the text layer of the PDF, not from the printed
+copy, and are flagged `text_layer_only_pending_print_check`. The second: the
+seated/standing assignment in Table 2 is inferred from the row order, because the
+rows carry no explicit label. The third: the control is the saline day, not a
+pre-drug measurement on the same day, which already appears in `flag`.
 
-Con el estudio incorporado, el rango de supresión muscarínica en LF y HF no
-cambia (97,1 % a 99,9 %): la supresión por atropina es del 99,6 %, dentro del
-rango existente. El metoprolol aumenta la potencia de HF un 64,9 %, también
-dentro del rango. El umbral preespecificado de cinco estudios sigue sin
-alcanzarse, de modo que no se publica estimador combinado.
+With the study included, the range of muscarinic suppression in LF and HF does
+not change (97.1 % to 99.9 %): suppression by atropine is 99.6 %, inside the
+existing range. Metoprolol raises HF power by 64.9 %, also inside the range. The
+prespecified threshold of five studies is still unmet, so no pooled estimator is
+published.
 
-### Rastreo de la fuente primaria del corte simpático
+### Tracing the primary source of the sympathetic corner
 
-Berger, Saul y Cohen (1989, *Am J Physiol* 256:H142-H152) es la fuente a la que
-Quigley et al. 2024 atribuye las frecuencias de corte. El texto completo sigue
-sin recuperarse: la APS lo mantiene tras muro de pago y el enlace del DOI
-devuelve error. Sí se leyó el resumen, que confirma tres cosas: el nodo
-sinoauricular responde como filtro pasa-bajos a las fluctuaciones de ambas
-ramas; para las simpáticas la esquina es mucho más baja que para las vagales; y
-la vía simpática lleva un retardo puro de alrededor de 1,7 s. El resumen añade
-que las características del filtro dependen del nivel medio de tono.
+Berger, Saul and Cohen (1989, *Am J Physiol* 256:H142-H152) is the source
+Quigley et al. 2024 attributes the corner frequencies to. The full text is still
+unretrieved: the APS keeps it behind a paywall and the DOI link returns an error.
+The abstract was read, and it confirms three things: the sinoatrial node responds
+as a low-pass filter to fluctuations of both branches; for sympathetic ones the
+corner is far lower than for vagal ones; and the sympathetic path carries a pure
+delay of about 1.7 s. The abstract adds that the filter characteristics depend on
+the mean level of tone.
 
-Consecuencias para la extracción. El retardo simpático de 1,7 s pasa de
-`secondary` a `primary`, porque consta en el resumen de la fuente primaria y no
-solo en la guía que lo cita. Se añade una fila
-`corner_frequency_ordering` con la ordenación de las dos esquinas, también
-`primary`. Los intervalos numéricos (0,01-0,02 Hz y 0,12-0,15 Hz) siguen siendo
-`secondary` y la entrada de Berger 1989 sigue en la lista de no recuperados, con
-lo que falta acotado a esas dos cifras.
+Consequences for the extraction. The sympathetic delay of 1.7 s moves from
+`secondary` to `primary`, because it appears in the abstract of the primary
+source and not only in the guideline that cites it. A `corner_frequency_ordering`
+row was added with the ordering of the two corners, also `primary`. The numeric
+intervals (0.01 to 0.02 Hz and 0.12 to 0.15 Hz) remain `secondary` and the
+Berger 1989 entry stays on the unretrieved list, with the gap narrowed to those
+two figures.
 
-También se revisó la tesis doctoral de Berger (MIT, 1987), accesible en texto
-completo, pero la copia disponible no incluye el capítulo de resultados de las
-funciones de transferencia, de modo que no sirve para cotejar los intervalos.
+Berger's doctoral thesis (MIT, 1987) was also reviewed, available in full text,
+but the available copy does not include the results chapter on the transfer
+functions, so it cannot be used to check the intervals.
 
-### Método de Cacioppo 1994, leído para el riesgo de sesgo
+### Cacioppo 1994 methods, read for the risk of bias
 
-Participaron 13 mujeres jóvenes sanas, estudiantes de pregrado, de 22,5 años de
-media (EEM 0,8); dos abandonaron por efectos adversos de la atropina y una tuvo
-problemas técnicos, de modo que completaron 10, que es la n de la extracción. El
-orden de los días de fármaco se contrabalanceó entre días y sujetas. La
-respiración se midió con respirómetro de galga, sin pautarla. El periodo
-cardíaco intrínseco se derivó de la condición de bloqueo doble. Cada postura,
-sentada y de pie, se registró tres minutos tras medio minuto de acomodación.
+Thirteen healthy young women took part, undergraduates, mean age 22.5 years
+(SEM 0.8); two withdrew because of adverse effects of atropine and one had
+technical problems, so ten completed, which is the n of the extraction. The order
+of the drug days was counterbalanced across days and subjects. Respiration was
+measured with a strain-gauge respirometer, unpaced. The intrinsic cardiac period
+was derived from the double blockade condition. Each posture, seated and
+standing, was recorded for three minutes after half a minute of settling.
 
-Dos consecuencias. La primera: el método confirma por su cuenta que la Tabla 2
-contrasta un registro sentado de tres minutos con uno de pie, que es lo que
-sostiene la extracción de la columna de sentado; lo que sigue descansando en el
-orden de las filas es cuál de las dos columnas es cuál. La segunda: la muestra
-es íntegramente femenina, así que la afirmación del capítulo de agenda de que
-"casi no hay mujeres" era falsa y se corrigió. El vacío real es que ningún
-estudio compara los dos sexos dentro de una misma muestra, y que la composición
-por sexo de los demás estudios no se extrajo.
+Two consequences. The first: the methods independently confirm that Table 2
+contrasts a seated three-minute recording with a standing one, which is what the
+extraction of the seated column rests on; what still rests on the row order is
+which of the two columns is which. The second: the sample is entirely female, so
+the agenda section's claim that there are "almost no women" was false and was
+corrected. The real gap is that no study compares the two sexes within one
+sample, and that the sex composition of the other studies was not extracted.
 
-### Los tres artículos que bloqueaban el capítulo de validez concurrente
+### The three articles that were blocking the concurrent validity section
 
-Baumert et al. 2009 (*Am J Physiol Heart Circ Physiol* 297:H674-H679) se
-localizó en resumen a través del repositorio institucional de SAHMRI. El
-resultado apoya la conclusión del capítulo en lugar de amenazarla: en 27 sujetos
-(8 sanos, 12 con depresión, 7 con trastorno de pánico) no hay diferencias entre
-grupos ni en HRV ni en spillover cardíaco de noradrenalina, y los índices
-estándar no correlacionan con el spillover. Solo dos medidas de dinámica
-simbólica se asocian, y en el límite: r = -0,37 (p = 0,05) y r = 0,34
-(p = 0,06). Los autores concluyen que la mayoría de los índices reflejan
-actividad vagal. Las tres filas entran en la extracción de correlaciones con
-`meets_rest_criterion = UNCLEAR`, porque el resumen no declara la postura, y con
-n = 27 pendiente de confirmar en el texto completo, que sigue tras muro de pago.
+Baumert et al. 2009 (*Am J Physiol Heart Circ Physiol* 297:H674-H679) was located
+in abstract through SAHMRI's institutional repository. The result supports the
+section's conclusion rather than threatening it: in 27 subjects (8 healthy, 12
+with depression, 7 with panic disorder) there are no group differences in HRV or
+in cardiac noradrenaline spillover, and the standard indices do not correlate
+with spillover. Only two symbolic dynamics measures are associated, and
+marginally: r = -0.37 (p = 0.05) and r = 0.34 (p = 0.06). The authors conclude
+that most indices reflect vagal activity. The three rows enter the correlation
+extraction with `meets_rest_criterion = UNCLEAR`, because the abstract does not
+declare the posture, and with n = 27 pending confirmation in the full text, which
+is still behind a paywall.
 
-Kienzle et al. 1992 (*Am J Cardiol* 69(8):761-767, PMID 1546651) no tiene
-resumen disponible; se confirmó la cita exacta y nada más. Tygesen et al. 2001
-sigue igual: sin resumen y tras el muro de pago de Elsevier. Esos dos siguen
-siendo el riesgo de sesgo del capítulo.
+Kienzle et al. 1992 (*Am J Cardiol* 69(8):761-767, PMID 1546651) has no available
+abstract; the exact citation was confirmed and nothing more. Tygesen et al. 2001
+is unchanged: no abstract and behind Elsevier's paywall. Those two remain the
+section's risk of bias.
 
-## 18 de diciembre — revisión de Maki et al. 2023 y quinto estudio de bloqueo
+## 18 December, the Maki et al. 2023 review and a fifth blockade study
 
-Buscando estudios de bloqueo abiertos en PMC apareció la revisión integrativa de
-Maki, Goodyke, Rasmussen y Bronas (*J Cardiovasc Nurs*, PMC10684820): diecinueve
-estudios de manipulación farmacológica de 2002 a 2022, once en humanos y ocho en
-roedores, de 3371 resultados iniciales. Dos consecuencias.
+Searching for open blockade studies in PMC turned up the integrative review by
+Maki, Goodyke, Rasmussen and Bronas (*J Cardiovasc Nurs*, PMC10684820): nineteen
+studies of pharmacological manipulation from 2002 to 2022, eleven in humans and
+eight in rodents, out of 3371 initial results. Two consequences.
 
-La primera es que su conclusión coincide con la de esta revisión y es anterior:
-la potencia LF no debe leerse como modulación simpática directa y el cociente
-LF/HF no es balance simpaticovagal. Queda citada en el @sec-discusion como sexto
-precedente que estrecha el reclamo.
+The first is that its conclusion matches this review's and predates it: LF power
+should not be read as direct sympathetic modulation and the LF/HF ratio is not
+sympathovagal balance. It is cited in @sec-discussion as a sixth precedent that
+narrows the claim.
 
-La segunda es que su tabla de estudios incluidos es una lista de candidatos que
-esta revisión no tenía. Ninguno de los once estudios humanos que nombra estaba en
-la tabla de extracción. Se verificó uno por uno contra el repositorio y quedaron
-registrados en `unretrieved_studies.csv` con lo que falta de cada uno y por qué
-no se pudo recuperar. Varios son antimuscarínicos orales periféricos
-(oxibutinina, tolterodina) o reportan solo unidades normalizadas, de modo que no
-sirven para la razón de potencias aunque se recuperen.
+The second is that its table of included studies is a candidate list this review
+did not have. None of the eleven human studies it names was in the extraction
+table. Each was checked against the repository and recorded in
+`unretrieved_studies.csv` with what is missing from each and why it could not be
+retrieved. Several are peripheral oral antimuscarinics (oxybutynin, tolterodine)
+or report only normalised units, so they are no use for the power ratio even if
+retrieved.
 
-De esa lista se pudo recuperar uno. Castiglioni, Parati, Di Rienzo, Carabalona,
-Cividjian y Quintin, *J Physiol* 589(2):355-369 (PMC3043538), está en acceso
-abierto y tabula VLF, LF, HF y la desviación estándar del RR en supino bajo
-atropina 40 µg/kg, propranolol 200 µg/kg y clonidina 6 µg/kg, en nueve médicos
-sanos varones. La tabla 1 está en **medianas con el error estándar de la
-mediana**, no en medias, así que se agregó la columna `center` a la extracción:
-la razón queda como descripción y el estudio no entra en el recuento de cuatro ni
-en ninguna estimación agrupada. La dirección sí es utilizable y refuerza el
-argumento del @sec-bloqueo: la atropina suprime el 99,3 % de la LF y el 99,8 % de
-la HF, mientras el propranolol **aumenta** la LF un 34,7 % y la HF un 147,5 %.
+One of that list could be retrieved. Castiglioni, Parati, Di Rienzo, Carabalona,
+Cividjian and Quintin, *J Physiol* 589(2):355-369 (PMC3043538), is open access
+and tabulates VLF, LF, HF and the standard deviation of RR supine under atropine
+40 µg/kg, propranolol 200 µg/kg and clonidine 6 µg/kg, in nine healthy male
+physicians. Table 1 is in **medians with the standard error of the median**, not
+means, so the `center` column was added to the extraction: the ratio stands as a
+description and the study enters neither the count of four nor any pooled
+estimate. The direction is usable and it strengthens the argument of
+@sec-blockade: atropine suppresses 99.3 % of LF and 99.8 % of HF, while
+propranolol **raises** LF by 34.7 % and HF by 147.5 %.
 
-El mismo artículo trae el dato más desfavorable a la proposición: la clonidina
-reduce la LF un 48,4 %. Queda extraído con `intervention = central_sympatholytic`
-y declarado en el @sec-bloqueo y en el @sec-limitaciones en lugar de omitirse.
+The same article carries the datum least favourable to the proposition: clonidine
+lowers LF by 48.4 %. It is extracted with
+`intervention = central_sympatholytic` and declared in @sec-blockade and
+@sec-limitations rather than omitted.
 
-El año de la revista para Castiglioni se tomó de la línea de cita de PMC, que
-imprime 2010 como año en línea; el volumen 589(2) corresponde a 2011 y así se
-cita. Lo mismo con Maki, que PMC fecha en 2023 con el número 39(1). doi.org,
-api.crossref.org y el servicio REST de Europe PMC están fuera de alcance desde
-aquí, de modo que ninguno de los dos años se pudo confirmar contra Crossref.
+The journal year for Castiglioni was taken from PMC's citation line, which prints
+2010 as the online year; volume 589(2) corresponds to 2011 and is cited as such.
+The same for Maki, which PMC dates to 2023 with issue 39(1). doi.org,
+api.crossref.org and the Europe PMC REST service are out of reach from here, so
+neither year could be confirmed against Crossref.
 
-## 18 de diciembre — intento de repetir la jugada en el brazo de correlaciones
+## 18 December, trying the same move on the correlation arm
 
-La ruta que funcionó para el bloqueo fue buscar revisiones y minar su tabla de
-incluidos, así que se probó lo mismo con las correlaciones entre índices de HRV y
-medidas directas de actividad simpática. No dio nada. La revisión sistemática más
-reciente que apareció, Ooi et al., *Biomed Eng Online* 23:23 (2024), PMC10880234,
-revisa diecinueve estudios de función autonómica no invasiva en hipertensión,
-pero relaciona los índices con rigidez arterial y grosor íntima-media, no con
-microneurografía ni con derrame de noradrenalina. Sus tres estudios de HRV no
-sirven. Queda anotado para no repetir la búsqueda con las mismas palabras.
+The route that worked for blockade was to find reviews and mine their table of
+included studies, so the same was tried for correlations between HRV indices and
+direct measures of sympathetic activity. It yielded nothing. The most recent
+systematic review that turned up, Ooi et al., *Biomed Eng Online* 23:23 (2024),
+PMC10880234, reviews nineteen studies of non-invasive autonomic function in
+hypertension, but relates the indices to arterial stiffness and intima-media
+thickness, not to microneurography or noradrenaline spillover. Its three HRV
+studies are no use. Recorded so the search is not repeated with the same words.
 
-## 18 de diciembre — referencias exactas de los once candidatos
+## 18 December, exact references for the eleven candidates
 
-Se leyó la lista de referencias de Maki et al. 2023 para no dejar los candidatos
-anotados solo por apellido y año. Diez de los once quedaron con revista, volumen,
-página y DOI en `unretrieved_studies.csv`; el undécimo, Silva et al. 2009, quedó
-cortado en el extracto y sigue sin referencia completa.
+The reference list of Maki et al. 2023 was read so the candidates would not be
+recorded by surname and year alone. Ten of the eleven now carry journal, volume,
+page and DOI in `unretrieved_studies.csv`; the eleventh, Silva et al. 2009, was
+cut off in the excerpt and still has no complete reference.
 
-Corrección de lo anotado antes: tres de los candidatos no están tras editorial
-sino en acceso abierto —Karmakar et al. 2011 (*Biomed Eng Online* 10:17),
-Miyabara et al. 2017 (*Front Physiol* 8:10) y Tan et al. 2009 (*J Physiol*
-587:3929)—, pero ninguno publica potencia espectral: el primero reporta SD1 y SD2
-del plot de Poincaré, el segundo medidas simbólicas en ratas y el tercero
-propiedades fractales. Por eso no pueden entrar en la razón de potencias y su
-campo `blocked_by` se corrigió para no atribuir a la editorial lo que es una
-cuestión de desenlace.
+Correction to an earlier note: three of the candidates are not behind a publisher
+but open access, Karmakar et al. 2011 (*Biomed Eng Online* 10:17), Miyabara et
+al. 2017 (*Front Physiol* 8:10) and Tan et al. 2009 (*J Physiol* 587:3929), but
+none publishes spectral power: the first reports SD1 and SD2 of the Poincaré
+plot, the second symbolic measures in rats and the third fractal properties. So
+they cannot enter the power ratio and their `blocked_by` field was corrected, so
+as not to attribute to the publisher what is a matter of outcome.
 
-Los dos que sí reportan potencia absoluta siguen tras editorial: Bolea et al.
-2014 en IEEE Xplore y Schiffers et al. 2010 en Springer.
+The two that do report absolute power are still behind a publisher: Bolea et al.
+2014 in IEEE Xplore and Schiffers et al. 2010 in Springer.
 
-## Los dos PDF que Matías consiguió: uno extraído, uno cerrado
+## The two PDFs the author obtained: one extracted, one closed
 
-**Fecha:** 18 de diciembre de 2026.
-**Por qué:** dos de los once candidatos de la revisión de Maki estaban tras una
-barrera de pago y no se podían recuperar desde aquí. Matías los bajó y los pasó.
+**Date:** 18 December 2026.
+**Why:** two of the eleven candidates from the Maki review were behind a paywall
+and could not be retrieved from here. The author downloaded them and passed them
+on.
 
-**Schiffers et al. 2010** (*World J Urol* 28(5):651-656). Extraído: 15 filas,
-tres brazos paralelos de diez mujeres jóvenes sanas (placebo, tolterodina ER
-4 mg, tolterodina ER 8 mg), ECG de diez minutos en supino antes y cuatro horas
-después de la dosis. La tabla 1 viene en medianas con rango intercuartil, así
-que las filas llevan `center = median` y `disp_type = IQR`, con el ancho
-Q3 − Q1 en la columna de dispersión; no entran en el recuento de k ni en los
-rangos publicados. Con 8 mg la HF cae 72,7 % y la LF sube 42,9 %, y el cociente
-LF/HF que reporta el propio artículo pasa de 0,9 a 2,9 (p = 0,007). El brazo
-placebo baja por su cuenta entre 14,9 % y 36,4 % en las mismas cuatro horas:
-el caveat queda declarado en el capítulo 3. Marcas: antimuscarínico oral
-periférico, no atropina intravenosa; grupos paralelos, no cruzado; muestra
-íntegramente femenina.
+**Schiffers et al. 2010** (*World J Urol* 28(5):651-656). Extracted: 15 rows,
+three parallel arms of ten healthy young women (placebo, tolterodine ER 4 mg,
+tolterodine ER 8 mg), ten-minute supine ECG before and four hours after the dose.
+Table 1 comes in medians with the interquartile range, so the rows carry
+`center = median` and `disp_type = IQR`, with the width Q3 − Q1 in the dispersion
+column; they enter neither the count of k nor the published ranges. At 8 mg HF
+falls 72.7 % and LF rises 42.9 %, and the LF/HF ratio the article itself reports
+goes from 0.9 to 2.9 (p = 0.007). The placebo arm falls on its own by between
+14.9 % and 36.4 % over the same four hours: the caveat is declared in the
+blockade section. Flags: peripheral oral antimuscarinic, not intravenous
+atropine; parallel groups, not crossover; entirely female sample.
 
-**Bolea et al. 2014** (IEEE EMBC 2014:3252-5). Leído completo, **no extraíble**.
-Su única tabla compara dos condiciones construidas —supino con propranolol
-contra de pie con atropina— en medianas con cuartiles y unidades adimensionales;
-los valores de control frente a bloqueo están solo en la figura 3, y la regla de
-no leer cifras de gráficos lo deja fuera de los datos. Su fila en
-`unretrieved_studies.csv` queda cerrada con `blocked_by = "figures only; the
-paper was read"`. El texto sí se usa en el capítulo 3: el bloqueo parasimpático
-redujo significativamente la potencia LF y la HF mientras el simpático solo
-cambió una de las entropías, y los autores leen la LF normalizada como marcador
-simpático porque resultó más baja tras propranolol que tras atropina —una
-comparación entre dos fármacos, no contra el control, sobre un cociente cuyo
-denominador la atropina destruye.
+**Bolea et al. 2014** (IEEE EMBC 2014:3252-5). Read in full, **not extractable**.
+Its only table compares two constructed conditions, supine with propranolol
+against standing with atropine, in medians with quartiles and dimensionless
+units; the control versus blockade values are only in figure 3, and the rule
+against reading figures off plots leaves it out of the data. Its row in
+`unretrieved_studies.csv` is closed with `blocked_by = "figures only; the
+paper was read"`. The text is used in the blockade section: parasympathetic
+blockade significantly reduced LF and HF power while sympathetic blockade changed
+only one of the entropies, and the authors read normalised LF as a sympathetic
+marker because it came out lower after propranolol than after atropine, a
+comparison between two drugs, not against control, on a ratio whose denominator
+atropine destroys.
 
-**Queda para él:** nada de estos dos. Los nueve candidatos restantes de la lista
-de Maki siguen sin recuperar.
+**Left for him:** nothing from these two. The remaining nine candidates from the
+Maki list are still unretrieved.
 
-## Miyabara et al. 2017: leído completo, cerrado por la misma razón que Bolea
+## Miyabara et al. 2017: read in full, closed for the same reason as Bolea
 
-**Fecha:** 18 de diciembre de 2026.
-**Por qué:** su fila decía "open access but reports no spectral power", pero el
-resumen anunciaba que "se seleccionó el componente VLF", así que la fila y el
-resumen se contradecían. Valía la pena abrirlo.
+**Date:** 18 December 2026.
+**Why:** its row said "open access but reports no spectral power", yet the
+abstract announced that "the VLF component was selected", so the row and the
+abstract contradicted each other. It was worth opening.
 
-**Qué tiene.** Cinco bloqueos en ratas Sprague-Dawley despiertas y sin
-restricción, seis por grupo, con catéter en vena femoral: metilatropina
-0,5 mg/kg, metoprolol 1 mg/kg, la combinación, prazosina 1 mg/kg y hexametonio
-10 mg/kg. Treinta minutos de basal y sesenta de seguimiento hasta el pico del
-efecto. Mide índices clásicos (meanNN, cvNN, RMSSD, VLF, LF, HF) y de dinámica
-simbólica (FWSHANNON, POLVAR3).
+**What it has.** Five blockades in awake, unrestrained Sprague-Dawley rats, six
+per group, with a femoral vein catheter: methylatropine 0.5 mg/kg, metoprolol
+1 mg/kg, the combination, prazosin 1 mg/kg and hexamethonium 10 mg/kg. Thirty
+minutes of baseline and sixty of follow-up to the peak of the effect. It measures
+classic indices (meanNN, cvNN, RMSSD, VLF, LF, HF) and symbolic dynamics
+indices (FWSHANNON, POLVAR3).
 
-**Por qué no es extraíble.** Su tabla 1 solo define los parámetros y sus
-unidades. Su tabla 2 publica direcciones de cambio con símbolos (++, +, 0, −,
-−−), no cifras. Los valores están en la figura 2. Misma situación que Bolea:
-leído completo, cerrado para los datos. Fila actualizada a `priority = closed`.
+**Why it is not extractable.** Its table 1 only defines the parameters and their
+units. Its table 2 publishes directions of change as symbols (++, +, 0, −, −−),
+not figures. The values are in figure 2. Same situation as Bolea: read in full,
+closed for the data. Row updated to `priority = closed`.
 
-**Lo que sí aporta, y va al capítulo 8.** La potencia VLF cae bajo los cinco
-bloqueos —muscarínico, β1, ambos, α1 y ganglionar— y el texto lo dice cinco
-veces por separado, una por fármaco, además de la tabla. Un índice de
-variabilidad que baja se retire la rama que se retire no está indexando una
-rama. El patrón reaparece así en otra especie y en índices no lineales, que es
-justo lo que el argumento de invariancia a la locación predice.
+**What it does contribute, and it goes to the formal argument.** VLF power falls
+under all five blockades, muscarinic, β1, both, α1 and ganglionic, and the text
+says so five separate times, once per drug, besides the table. A variability
+index that falls whichever branch is withdrawn is not indexing a branch. The
+pattern reappears in another species and in non-linear indices, which is exactly
+what the location invariance argument predicts.
 
-**Cuidado con este artículo.** Tiene contradicciones internas: el texto dice que
-el metoprolol no alteró significativamente la FC media mientras la tabla y la
-discusión dicen que la bajó; dice que la prazosina bajó la FC mientras la
-discusión dice que la subió; y describe POLVAR3 como "fuertemente disminuido"
-bajo el bloqueo doble mientras la tabla lo marca como aumento. Por eso el
-capítulo se apoya solo en la VLF, que viene corroborada por separado, y declara
-la contradicción en vez de ignorarla.
+**Handle this article with care.** It has internal contradictions: the text says
+metoprolol did not significantly alter mean HR while the table and the discussion
+say it lowered it; it says prazosin lowered HR while the discussion says it
+raised it; and it describes POLVAR3 as "strongly decreased" under double blockade
+while the table marks it as an increase. So the manuscript relies on VLF alone,
+which is corroborated separately, and declares the contradiction rather than
+ignoring it.
 
-## Silva et al. 2009: la referencia que faltaba, y está en acceso abierto
+## Silva et al. 2009: the missing reference, and it is open access
 
-**Fecha:** 18 de diciembre de 2026.
-**Por qué:** era el único candidato de la lista de Maki sin revista ni DOI en
-`unretrieved_studies.csv`. La referencia no se había podido casar con la lista
-del review.
+**Date:** 18 December 2026.
+**Why:** it was the only candidate from the Maki list with neither journal nor
+DOI in `unretrieved_studies.csv`. The reference could not be matched to the
+review's list.
 
-**Qué es.** Silva GJJ, Ushizima MR, Lessa PS, Cardoso L, Drager LF, Atala MM,
+**What it is.** Silva GJJ, Ushizima MR, Lessa PS, Cardoso L, Drager LF, Atala MM,
 Consolim-Colombo FM, Lopes HF, Cestari IA, Krieger JE, Krieger EM. *Critical
 analysis of autoregressive and fast Fourier transform markers of cardiovascular
 variability in rats and humans*. Braz J Med Biol Res 2009;42(4):386-396,
-doi 10.1590/S0100-879X2009000400012, PMID 19330268. **En SciELO, acceso
-abierto**, no tras muro de pago: la fila estaba mal clasificada.
+doi 10.1590/S0100-879X2009000400012, PMID 19330268. **On SciELO, open access**,
+not behind a paywall: the row was misclassified.
 
-**Cómo se encontró.** Buscando el protocolo (metilatropina más propranolol en
-rata) en vez del apellido. El identificador S0100-879X2009000400012 que salió en
-los resultados fijó revista, año y número, y una segunda búsqueda acotada a
-scielo.br dio el artículo.
+**How it was found.** By searching for the protocol (methylatropine plus
+propranolol in rat) instead of the surname. The identifier
+S0100-879X2009000400012 that came up in the results fixed journal, year and
+issue, and a second search narrowed to scielo.br gave the article.
 
-**Por qué no es extraíble.** Sus tablas 3 y 5 están publicadas como imagen, así
-que las cifras por banda no se pueden leer como texto. El texto sí da los
-contrastes. Fila cerrada con `blocked_by = "tables published as images; the
-paper was read"`.
+**Why it is not extractable.** Its tables 3 and 5 are published as images, so the
+figures by band cannot be read as text. The text does give the contrasts. Row
+closed with `blocked_by = "tables published as images; the paper was read"`.
 
-**Lo que aporta, y va a los capítulos 3 y 12.** En ratas Wistar despiertas, ocho
-por grupo: la potencia **absoluta** de LF y HF no cambió bajo metilatropina ni
-bajo propranolol (p = 0,363 y p = 0,150, por AR y por FFT), aunque la
-metilatropina sí acortó el intervalo de pulso. La **HF normalizada**, en cambio,
-aumentó bajo propranolol (p < 0,001) y cayó bajo metilatropina, y el LF/HF subió
-tras la metilatropina por FFT mientras quedaba inalterado por AR. Los autores
-cifran en 43 % el desacuerdo global entre ambos métodos.
+**What it contributes, and it goes to the blockade and limitations sections.** In
+awake Wistar rats, eight per group: the **absolute** power of LF and HF did not
+change under methylatropine or under propranolol (p = 0.363 and p = 0.150, by AR
+and by FFT), although methylatropine did shorten the pulse interval. **Normalised
+HF**, by contrast, rose under propranolol (p < 0.001) and fell under
+methylatropine, and LF/HF rose after methylatropine by FFT while staying
+unchanged by AR. The authors put the overall disagreement between the two methods
+at 43 %.
 
-Es el único caso del corpus en que la potencia absoluta no cae bajo bloqueo
-muscarínico, así que corre en contra del capítulo 3 y queda declarado en el 12;
-con n = 8 el estudio tiene poca potencia para detectar la supresión. Y a la vez
-es el apoyo más limpio al argumento del cociente: en el mismo registro, lo
-normalizado se mueve y lo absoluto no.
+It is the only case in the corpus where absolute power does not fall under
+muscarinic blockade, so it runs against the blockade section and is declared in
+the limitations; with n = 8 the study has little power to detect the suppression.
+At the same time it is the cleanest support for the ratio argument: in the same
+recording, the normalised quantity moves and the absolute one does not.
 
-**Pendiente:** los cinco candidatos restantes (Elstad 2011, Cysarz 2015,
-Akbari 2014, Fazeli 2019, Beckers 2006) siguen tras muro de pago.
+**Pending:** the five remaining candidates (Elstad 2011, Cysarz 2015, Akbari
+2014, Fazeli 2019, Beckers 2006) are still behind a paywall.
 
-## Clemson et al. 2022: la mejor tabla del corpus, y no venía de ninguna lista
+## Clemson et al. 2022: the best table in the corpus, and it came from no list
 
-**Fecha:** 18 de diciembre de 2026.
-**Cómo apareció:** buscando copias abiertas de Elstad 2011. Entre los resultados
-salió dos veces un artículo de Frontiers in Network Physiology que no estaba en
-ninguna lista previa. Se abrió por curiosidad y resultó ser un estudio de bloqueo.
+**Date:** 18 December 2026.
+**How it turned up:** while searching for open copies of Elstad 2011. Among the
+results an article in Frontiers in Network Physiology appeared twice that was on
+no earlier list. It was opened out of curiosity and turned out to be a blockade
+study.
 
-**Qué es.** Clemson PT, Hoag JB, Cooke WH, Eckberg DL, Stefanovska A. *Beyond the
-baroreflex*. Front Netw Physiol 2022;2:891604, doi 10.3389/fnetp.2022.891604.
-Acceso abierto. Siete voluntarios sanos (seis varones), 29,4 ± 2,3 años, salino,
-atropina 0,04 mg/kg iv, propranolol 0,2 mg/kg iv y bloqueo doble; cinco minutos
-de respiración espontánea y cinco de respiración pautada a 15 por minuto.
+**What it is.** Clemson PT, Hoag JB, Cooke WH, Eckberg DL, Stefanovska A. *Beyond
+the baroreflex*. Front Netw Physiol 2022;2:891604,
+doi 10.3389/fnetp.2022.891604. Open access. Seven healthy volunteers (six male),
+29.4 ± 2.3 years, saline, atropine 0.04 mg/kg iv, propranolol 0.2 mg/kg iv and
+double blockade; five minutes of spontaneous breathing and five of breathing
+paced at 15 per minute.
 
-**Lo que trae la tabla 1** (medianas con percentiles 75 y 25, respiración
-espontánea), potencia total del intervalo RR en ms²:
+**What table 1 holds** (medians with the 75th and 25th percentiles, spontaneous
+breathing), total RR interval power in ms²:
 
-| Condición | Mediana |
+| Condition | Median |
 | --- | --- |
-| Salino 1 | 2153 |
-| Salino 2 (otro día) | 2241 |
-| Atropina | 14 |
+| Saline 1 | 2153 |
+| Saline 2 (another day) | 2241 |
+| Atropine | 14 |
 | Propranolol | 4647 |
-| Bloqueo doble | 11 |
+| Double blockade | 11 |
 
-Es decir: −99,3 % bajo atropina, **+115,8 % bajo propranolol**, −99,5 % bajo
-bloqueo doble, y +4,1 % entre los dos controles con salino. El segundo control es
-lo que vuelve interpretable al primero: la medición es estable entre días, así
-que el aumento bajo propranolol no es deriva. Y el bloqueo doble en 11 ms² frente
-a la atropina sola en 14 dice que, una vez retirado el vago, retirar también el
-simpático ya no cambia nada.
+That is: −99.3 % under atropine, **+115.8 % under propranolol**, −99.5 % under
+double blockade, and +4.1 % between the two saline controls. The second control
+is what makes the first interpretable: the measurement is stable between days, so
+the rise under propranolol is not drift. And double blockade at 11 ms² against
+atropine alone at 14 says that, once the vagus is withdrawn, withdrawing the
+sympathetic branch as well changes nothing more.
 
-**Extraído:** cuatro filas `CLE22-*`, `center = median`, `disp_type = IQR` con el
-ancho de los percentiles. No cambia k, porque los filtros `center == "mean"` lo
-excluyen del recuento. Fila de riesgo de sesgo agregada.
+**Extracted:** four `CLE22-*` rows, `center = median`, `disp_type = IQR` with the
+width of the percentiles. It does not change k, because the `center == "mean"`
+filters exclude it from the count. A risk of bias row was added.
 
-**Límites declarados en el capítulo 3:** con n = 7 y estadística de medianas el
-artículo marca como significativas solo la diferencia entre atropina y
-propranolol y la del bloqueo doble frente al salino, no la caída ni el aumento
-por separado; y publica potencia total, sin descomponer en bandas. La postura no
-se declara en el artículo, así que la fila lleva `posture = not_reported`.
+**Limits declared in the blockade section:** with n = 7 and median statistics the
+article marks as significant only the difference between atropine and propranolol
+and that of double blockade against saline, not the fall or the rise separately;
+and it publishes total power, without decomposing into bands. The posture is not
+declared in the article, so the row carries `posture = not_reported`.
 
-**Lo que esto cambia.** El resumen decía que el betabloqueo aumenta la potencia
-"hasta un 77 %"; ahora añade que en un estudio con medianas el propranolol la
-duplica. Y el capítulo 10 ya no puede decir que los once candidatos de Maki
-sigan todos sin recuperar: uno extraído, tres leídos y cerrados, dos sin potencia
-espectral, cinco tras muro de pago.
+**What this changes.** The abstract said beta blockade raises power "by up to
+77 %"; it now adds that in one study with medians propranolol doubles it. And the
+manuscript can no longer say that all eleven Maki candidates remain unretrieved:
+one extracted, three read and closed, two with no spectral power, five behind a
+paywall.
 
-**Nota sobre muros de pago.** Entre los resultados de Elstad 2011 apareció una
-copia del PDF subida al sitio de un laboratorio. No se descargó: rodear el muro
-de pago por una copia de terceros no corresponde. Los cinco que quedan son los
-que Matías puede bajar por la biblioteca de la UMAG, como hizo con los dos
-anteriores.
+**Note on paywalls.** Among the results for Elstad 2011 a copy of the PDF
+uploaded to a laboratory site appeared. It was not downloaded: going around the
+paywall through a third-party copy is not appropriate. The five that remain are
+the ones the author can download through the UMAG library, as he did with the two
+earlier ones.
 
-## Las citas que faltaban en el capítulo 4
+## The citations missing from the concurrent validity section
 
-**Fecha:** 18 de diciembre de 2026.
-**Qué se encontró.** El capítulo 4 nombraba cinco estudios en prosa —Sayegh,
-Moak, Rahman, Notarius y Goldstein— sin citarlos; solo Baumert llevaba cita. Son
-afirmaciones verificables que un revisor pediría referenciadas. Cuatro ya tenían
-clave en la bibliografía y ahora la usan. Moak 2007 no la tenía: se verificó en
-PMC2204059 y se agregó (Heart Rhythm 2007;4(12):1523-1529,
-doi 10.1016/j.hrthm.2007.07.019, PMID 17997358).
+**Date:** 18 December 2026.
+**What was found.** The concurrent validity section named five studies in prose,
+Sayegh, Moak, Rahman, Notarius and Goldstein, without citing them; only Baumert
+carried a citation. These are verifiable claims a reviewer would ask to see
+referenced. Four already had a key in the bibliography and now use it. Moak 2007
+did not: it was verified in PMC2204059 and added (Heart Rhythm
+2007;4(12):1523-1529, doi 10.1016/j.hrthm.2007.07.019, PMID 17997358).
 
-Los otros siete estudios del brazo de correlación (Asghar, Bari, DeBeck,
-Kingwell, Marchi, Pagani, Valenza) aparecen solo en la tabla de extracción, que
-lleva sus DOI, y no se nombran en prosa, así que no necesitan clave.
+The other seven studies of the correlation arm (Asghar, Bari, DeBeck, Kingwell,
+Marchi, Pagani, Valenza) appear only in the extraction table, which carries their
+DOIs, and are not named in prose, so they need no key.
 
-## Un hallazgo fuerte que todavía no se puede citar
+## A strong finding that still cannot be cited
 
-**Fecha:** 18 de diciembre de 2026.
-**Qué es.** "Heart rate variability and muscle sympathetic nerve activity
+**Date:** 18 December 2026.
+**What it is.** "Heart rate variability and muscle sympathetic nerve activity
 response to acute stress: the effect of breathing", Am J Physiol Regul Integr
-Comp Physiol, doi 10.1152/ajpregu.00246.2009, PMID 20410469, PMC5017870. Doce
-varones sanos en semisupino, con MSNA del peroneo y ECG registrados en continuo.
+Comp Physiol, doi 10.1152/ajpregu.00246.2009, PMID 20410469, PMC5017870. Twelve
+healthy men semi-supine, with peroneal MSNA and ECG recorded continuously.
 
-**El dato.** En reposo, controlar la respiración **bajó la potencia LF** (en ms²
-y en unidades normalizadas, p = 0,01 y p = 0,04) mientras **la MSNA no cambió**.
-Mismos sujetos, mismo registro, al mismo tiempo. Es una disociación directa: el
-índice se mueve con la respiración y el tráfico simpático real no. No reporta
-correlaciones en reposo, así que no aporta una fila al brazo de correlación, pero
-el contraste vale para el capítulo 4.
+**The datum.** At rest, controlling respiration **lowered LF power** (in ms² and
+in normalised units, p = 0.01 and p = 0.04) while **MSNA did not change**. Same
+subjects, same recording, at the same time. It is a direct dissociation: the
+index moves with respiration and the real sympathetic traffic does not. It
+reports no resting correlations, so it adds no row to the correlation arm, but
+the contrast is worth having in the concurrent validity section.
 
-**Por qué no está en el texto todavía.** No se pudo verificar la lista de autores.
-La página del editor rechazó la descarga, PubMed devuelve una página vacía a
-través de WebFetch, y la copia de PMC a la que se llega no trae portada ni
-sección de autores; solo el agradecimiento (Hubenig, Hartley) y la nota de
-financiamiento (M. K. Stickland). El proyecto no inventa referencias, así que el
-hallazgo queda registrado aquí y entra al capítulo 4 cuando alguien con acceso a
-la biblioteca confirme los autores. El DOI y el PMID ya están.
+**Why it is not in the text yet.** The author list could not be verified. The
+publisher's page refused the download, PubMed returns an empty page through
+WebFetch, and the PMC copy that can be reached carries no front matter or author
+section; only the acknowledgement (Hubenig, Hartley) and the funding note
+(M. K. Stickland). The project does not invent references, so the finding is
+recorded here and enters the concurrent validity section when someone with
+library access confirms the authors. The DOI and the PMID are already in hand.
 
-## 18 dic 2026 — Los seis PDF que envió el autor
+## 18 Dec 2026, the six PDFs the author sent
 
-Los cinco estudios que seguían tras muro de pago, más uno del brazo de correlación cuya lista de autores faltaba, llegaron como PDF enviados por el autor. Se leyeron los seis completos.
+The five studies still behind a paywall, plus one from the correlation arm whose
+author list was missing, arrived as PDFs sent by the author. All six were read in
+full.
 
-**Cysarz et al. 2015, *Physiol Meas* 36:643. Extraído.** Reanálisis del protocolo de atropina de Pagani y Montano, diez jóvenes sanos, dos dosis en bolo: 2 y 15 µg/kg. La Tabla 1 publica medianas con cuartiles de RR, SDNN, ln(LF), ln(HF) y ln(LF/HF) para reposo y ambas dosis. Seis filas nuevas, tres por dosis, en escala logarítmica como Cacioppo. Con la dosis alta la potencia LF queda dividida por 133 y la HF por 469. Con la dosis baja, que es vagomimética, la LF baja de forma significativa mientras la HF no se mueve. No reporta postura y la respiración fue espontánea. Su fila de no recuperables se eliminó, porque un estudio extraído deja de ser no recuperable.
+**Cysarz et al. 2015, *Physiol Meas* 36:643. Extracted.** A reanalysis of the
+Pagani and Montano atropine protocol, ten healthy young adults, two bolus doses:
+2 and 15 µg/kg. Table 1 publishes medians with quartiles of RR, SDNN, ln(LF),
+ln(HF) and ln(LF/HF) for rest and both doses. Six new rows, three per dose, on a
+logarithmic scale as with Cacioppo. At the high dose LF power is divided by 133
+and HF by 469. At the low dose, which is vagomimetic, LF falls significantly
+while HF does not move. It reports no posture and respiration was spontaneous.
+Its unretrieved row was removed, because an extracted study is no longer
+unretrieved.
 
-**Beckers et al. 2006, *Clin Exp Pharmacol Physiol* 33:431. Extraído, y es la objeción más seria del corpus.** Trece ratas Wistar macho, tres bloqueos con basal propia cada uno: propranolol 4 mg/kg, fentolamina 10 mg/kg y atropina sulfato 1 mg/kg, todos intravenosos. La Tabla 2 publica medias con desviación estándar de la potencia absoluta en ms², un detalle que casi ningún estudio humano da. Doce filas nuevas. El bloqueo colinérgico reproduce el patrón humano, pero el propranolol **reduce** la potencia LF un 69,9 % de forma significativa, al revés que en el humano. Primer estudio animal del estrato farmacológico, de modo que el recuento de estudios independientes pasó a hacerse por intervención y por especie: contados juntos, el subgrupo muscarínico habría parecido alcanzar el umbral de cinco mezclando una rata con cuatro humanos. El capítulo de bloqueo gana una sección sobre la rata, el de generalización acota la extrapolación y el de limitaciones declara la objeción.
+**Beckers et al. 2006, *Clin Exp Pharmacol Physiol* 33:431. Extracted, and it is
+the most serious objection in the corpus.** Thirteen male Wistar rats, three
+blockades each with its own baseline: propranolol 4 mg/kg, phentolamine 10 mg/kg
+and atropine sulphate 1 mg/kg, all intravenous. Table 2 publishes means with
+standard deviation of the absolute power in ms², a detail almost no human study
+gives. Twelve new rows. Cholinergic blockade reproduces the human pattern, but
+propranolol **reduces** LF power by 69.9 % significantly, the reverse of the
+human case. It is the first animal study of the pharmacological stratum, so the
+count of independent studies is now made by intervention and by species: counted
+together, the muscarinic subgroup would have appeared to reach the threshold of
+five by mixing one rat with four humans. The blockade section gains a part on the
+rat, the generalisation section narrows the extrapolation and the limitations
+declare the objection.
 
-**Akbari et al. 2014, *Clin Auton Res* 24:167. Extraído.** Ocho varones jóvenes sanos, cruzado y a doble ciego, oxibutinina oral 2,5, 5 y 10 mg contra placebo, HRV en supino cada media hora durante dos horas. No publica potencia espectral absoluta, como decía su fila, pero sí SDNN en ms con medianas y cuartiles, que la fila no recogía. Dos filas nuevas, la dosis de 10 mg y el placebo. El SDNN sube en los cuatro brazos a lo largo de las dos horas, sin orden de dosis respuesta, así que el estudio mide la deriva del reposo supino y no el fármaco. Entra al manuscrito como argumento de diseño.
+**Akbari et al. 2014, *Clin Auton Res* 24:167. Extracted.** Eight healthy young
+men, crossover and double blind, oral oxybutynin 2.5, 5 and 10 mg against
+placebo, supine HRV every half hour for two hours. It publishes no absolute
+spectral power, as its row said, but it does publish SDNN in ms with medians and
+quartiles, which the row did not record. Two new rows, the 10 mg dose and the
+placebo. SDNN rises in all four arms over the two hours, with no dose-response
+order, so the study measures the drift of supine rest and not the drug. It enters
+the manuscript as an argument about design.
 
-**Fazeli et al. 2019, *J Pediatr Urol* 15:642.e1. Extraído con reservas.** Diez niños con vejiga hiperactiva, mediana de 11,8 semanas de oxibutinina oral, cohorte antes y después sin brazo control. La tabla resumen publica HF y potencia total en ms²/Hz con medianas y rango intercuartil. Dos filas nuevas. HF baja un 19,7 % (p = 0,047) y la potencia total no cambia. Muestra pediátrica, dosificación crónica y sin control: las tres reservas quedan en las marcas de las filas.
+**Fazeli et al. 2019, *J Pediatr Urol* 15:642.e1. Extracted with reservations.**
+Ten children with overactive bladder, a median of 11.8 weeks of oral oxybutynin,
+a before-and-after cohort with no control arm. The summary table publishes HF and
+total power in ms²/Hz with medians and interquartile range. Two new rows. HF
+falls 19.7 % (p = 0.047) and total power does not change. A paediatric sample,
+chronic dosing and no control: all three reservations are in the row flags.
 
-**Elstad et al. 2011, *J Hypertens* 29:1327. Leído completo, no extraíble.** Diez sanos en supino, propranolol 0,2 mg/kg y luego atropina 0,04 mg/kg. La Tabla 2 publica la potencia LF del RR como mediana de Wilcoxon con intervalo de confianza del 96 %: 21 unidades de 10⁻⁴ s² en reposo, 0 tras el bloqueo doble, con intervalo de 0 a 0. Al redondeo del artículo la cantidad desaparece, así que no hay razón que calcular y la fila no entra en los datos. El dato sí entra en el texto como el suelo del efecto. Su fila de no recuperables queda cerrada con el motivo.
+**Elstad et al. 2011, *J Hypertens* 29:1327. Read in full, not extractable.** Ten
+healthy subjects supine, propranolol 0.2 mg/kg and then atropine 0.04 mg/kg.
+Table 2 publishes RR LF power as a Wilcoxon median with a 96 % confidence
+interval: 21 units of 10⁻⁴ s² at rest, 0 after double blockade, with an interval
+of 0 to 0. At the article's rounding the quantity disappears, so there is no
+ratio to compute and the row does not enter the data. The datum does enter the
+text as the floor of the effect. Its unretrieved row is closed with the reason.
 
-**DeBeck et al. 2010, *Am J Physiol Regul Integr Comp Physiol* 299:R80. Autores verificados.** Ya estaba en el brazo de correlación con una fila; lo que faltaba era la lista de autores, que ningún buscador accesible devolvía. Son DeBeck, Petersen, Jones y Stickland. Con la clave ya en la bibliografía, el capítulo de validez concurrente puede por fin escribir el hallazgo que importa: pautar la respiración a veinte ciclos por minuto no alteró la MSNA y sin embargo bajó la LF normalizada de forma significativa, y los propios autores recomiendan cautela al usarla como marcador simpático.
+**DeBeck et al. 2010, *Am J Physiol Regul Integr Comp Physiol* 299:R80. Authors
+verified.** It was already in the correlation arm with one row; what was missing
+was the author list, which no accessible search engine returned. They are DeBeck,
+Petersen, Jones and Stickland. With the key now in the bibliography, the
+concurrent validity section can at last write the finding that matters: pacing
+respiration at twenty cycles per minute did not alter MSNA and yet lowered
+normalised LF significantly, and the authors themselves recommend caution in
+using it as a sympathetic marker.
 
-Con esto quedan veinticuatro filas en el archivo de no recuperables y ningún estudio del lote original de Maki sigue tras muro de pago.
+That leaves twenty-four rows in the unretrieved file and no study from the
+original Maki batch still behind a paywall.

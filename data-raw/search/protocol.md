@@ -1,49 +1,49 @@
-# Protocolo de búsqueda
+# Search protocol
 
-Fijado antes de ejecutar ninguna consulta. Fecha de ejecución: **2026-12-07**.
+Fixed before any query was run. Execution date: **2026-12-07**.
 
-## Pregunta general
+## Overall question
 
-¿Puede la variabilidad de la frecuencia cardíaca medida en reposo estacionario indexar la actividad simpática cardíaca?
+Can heart rate variability measured at steady resting state index cardiac sympathetic activity?
 
-## Corrientes, con sus criterios
+## Streams, with their criteria
 
-### Corriente 1 — Bloqueo autonómico y denervación
+### Stream 1, autonomic blockade and denervation
 
-- **Pregunta.** ¿Qué fracción de la varianza o potencia espectral del RR en reposo sobrevive al bloqueo muscarínico, beta-adrenérgico, doble o ganglionar, y a la denervación cardíaca?
-- **Inclusión.** Registro de intervalos RR latido a latido en reposo estacionario; intervención de bloqueo o denervación; desenlace de varianza o potencia espectral con media, medida de dispersión y n. Humanos y animales, cualquier año, inglés o español.
-- **Exclusión.** Sin medición pre/post; solo frecuencia cardíaca media sin componente de variabilidad; revisiones sin datos primarios.
-- **Exclusión dura de extracción.** Si el artículo no da media y dispersión numéricas, no entra al conjunto de datos. Se registra en `unretrieved_studies.csv` con la figura o tabla que contiene el dato. **Ninguna cifra se lee de una figura.**
+- **Question.** What fraction of resting RR variance or spectral power survives muscarinic, beta-adrenergic, double or ganglionic blockade, and cardiac denervation?
+- **Inclusion.** Beat-to-beat RR interval recording at steady rest; a blockade or denervation intervention; a variance or spectral power outcome with a mean, a dispersion measure and n. Humans and animals, any year, English or Spanish.
+- **Exclusion.** No pre/post measurement; mean heart rate alone with no variability component; reviews without primary data.
+- **Hard extraction exclusion.** If the article gives no numeric mean and dispersion, it does not enter the dataset. It is recorded in `unretrieved_studies.csv` with the figure or table that holds the datum. **No figure is read off a plot.**
 
-### Corriente 2 — Validez concurrente
+### Stream 2, concurrent validity
 
-- **Pregunta.** ¿Correlacionan los índices de HRV en reposo con medidas directas de actividad simpática, y cómo se compara eso con su correlación con la ganancia barorrefleja?
-- **Inclusión.** Humanos; HRV en reposo supino o sentado estacionario; al menos una medida de referencia simultánea (MSNA, spillover de noradrenalina cardíaca, PET con 18F-dopamina, MIBG, periodo preeyectivo) o ganancia barorrefleja.
-- **Exclusión.** Medidas no simultáneas; Holter de 24 h sin segmento estacionario; estudios no humanos.
-- **Regla.** Los resultados nulos son esenciales, no opcionales. Un estudio que reporta solo p se registra como tal y no se le imputa un coeficiente.
+- **Question.** Do resting HRV indices correlate with direct measures of sympathetic activity, and how does that compare with their correlation with baroreflex gain?
+- **Inclusion.** Humans; HRV at steady supine or seated rest; at least one simultaneous reference measure (MSNA, cardiac noradrenaline spillover, PET with 18F-dopamine, MIBG, pre-ejection period) or baroreflex gain.
+- **Exclusion.** Non-simultaneous measures; 24 h Holter with no steady segment; non-human studies.
+- **Rule.** Null results are essential, not optional. A study reporting only a p value is recorded as such and is given no imputed coefficient.
 
-### Corriente 3 — Cinética del efector
+### Stream 3, effector kinetics
 
-- **Pregunta.** ¿Cuál es la respuesta en frecuencia del nodo sinoauricular a la entrada simpática frente a la vagal?
-- **Inclusión.** Estudios de función de transferencia por estimulación nerviosa; modelos biofísicos del nodo SA; estudios de mecanismo molecular.
-- **Regla.** Toda cifra se registra con la fuente en la que se verificó y con la fuente primaria a la que esa fuente la atribuye, en columnas separadas. Una cifra tomada de fuente secundaria se marca como tal.
+- **Question.** What is the frequency response of the sinoatrial node to sympathetic versus vagal input?
+- **Inclusion.** Transfer-function studies using nerve stimulation; biophysical models of the SA node; molecular mechanism studies.
+- **Rule.** Every figure is recorded with the source it was verified in and with the primary source that source attributes it to, in separate columns. A figure taken from a secondary source is marked as such.
 
-### Corriente 4 — Auditoría de prevalencia
+### Stream 4, prevalence audit
 
-- **Pregunta.** ¿Sigue vigente entre 2020 y 2026 la interpretación simpática de la HRV en reposo?
-- **Inclusión.** Artículos empíricos 2020–2026 que midan HRV en reposo e interpreten explícitamente algún índice como actividad, tono o drive simpático.
-- **Exclusión.** Registros de 24 h sin segmento estacionario.
-- **Regla.** Los conteos son resultados brutos de búsqueda, no registros cribados, y se reportan como tales con la consulta literal y la fecha.
+- **Question.** Does the sympathetic reading of resting HRV persist between 2020 and 2026?
+- **Inclusion.** Empirical articles from 2020 to 2026 that measure resting HRV and explicitly interpret some index as sympathetic activity, tone or drive.
+- **Exclusion.** 24 h recordings with no steady segment.
+- **Rule.** The counts are raw search results, not screened records, and are reported as such with the literal query and the date.
 
-### Verificación adversarial de novedad
+### Adversarial novelty check
 
-- **Objetivo.** Refutar la afirmación de que el argumento de identificabilidad no ha sido formulado antes. El éxito consiste en encontrar el contraejemplo, no en confirmar la novedad.
-- **Entregable.** Veredicto, tabla de proximidad y lista completa de consultas.
+- **Aim.** To refute the claim that the identifiability argument has not been made before. Success means finding the counterexample, not confirming novelty.
+- **Deliverable.** A verdict, a proximity table and the full list of queries.
 
-## Síntesis
+## Synthesis
 
-Preespecificado: modelo de efectos aleatorios solo si se alcanzan **cinco estudios independientes** por subgrupo. Por debajo de ese umbral, presentación descriptiva con efectos individuales y sin estimador combinado.
+Prespecified: a random-effects model only if **five independent studies** are reached per subgroup. Below that threshold, a descriptive presentation with individual effects and no pooled estimator.
 
-## Desviaciones del protocolo
+## Protocol deviations
 
-Ninguna hasta la fecha. Las desviaciones futuras se anotan aquí con su fecha y su razón.
+None to date. Future deviations are recorded here with their date and reason.

@@ -1,15 +1,15 @@
-# Código
+# Code
 
-Los archivos corren en ese orden y cada uno hace una sola cosa.
+The files run in this order and each one does a single thing.
 
-| Archivo | Qué hace |
+| File | What it does |
 | --- | --- |
-| `00-setup.R` | Paquetes, rutas del proyecto y tema de las figuras |
-| `01-load-data.R` | Lee las tablas de `data-raw/`. Nada escribe en esa carpeta |
-| `02-effect-sizes.R` | Razones logarítmicas, varianzas por método delta y Fisher z |
-| `03-figures.R` | Constructores de figuras. Cada uno devuelve un objeto de ggplot |
-| `04-check-data.R` | Integridad de las tablas de extracción y de las citas |
-| `05-check-pii.R` | Busca datos personales en los archivos versionados |
-| `utils.R` | Ayudas puras y pequeñas: dispersión, formato de razones, CV² |
+| `00-setup.R` | Packages, project paths and the figure theme |
+| `01-load-data.R` | Reads the tables in `data-raw/`. Nothing writes to that directory |
+| `02-effect-sizes.R` | Log response ratios, delta method variances and Fisher z |
+| `03-figures.R` | Figure constructors. Each one returns a ggplot object |
+| `04-check-data.R` | Integrity of the extraction tables and of the citations |
+| `05-check-pii.R` | Looks for personal data in the versioned files |
+| `utils.R` | Small pure helpers: dispersion, ratio formatting, CV² |
 
-El artículo carga los cinco primeros con `source()` al renderizar, así que no hay que correrlos a mano. Los dos de verificación se corren solos con `make check`.
+The article and the supplementary material load the first five with `source()` at render time, so there is no need to run them by hand. The two checks run on their own with `make check`.

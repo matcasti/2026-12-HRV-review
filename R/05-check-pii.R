@@ -1,8 +1,8 @@
 #!/usr/bin/env Rscript
-# 05-check-pii.R -- busca datos personales en los archivos que git versionaria
-# (RUT, correos, telefonos chilenos). Falla con estado distinto de cero si encuentra
-# alguno, para correrlo antes de cada push (`make check`).
-# El correo institucional del autor de correspondencia es publico y se permite.
+# 05-check-pii.R -- looks for personal data in the files git would version
+# (Chilean national ID numbers, emails, phone numbers). Exits with a non-zero
+# status if it finds any, so it can run before every push (`make check`).
+# The corresponding author's institutional email is public and is allowed.
 
 PATTERNS <- c(
   rut   = "(^|[^0-9.])(\\d{1,2}\\.\\d{3}\\.\\d{3}|\\d{7,8})-[0-9kK]($|[^0-9A-Za-z])",
@@ -11,19 +11,19 @@ PATTERNS <- c(
 )
 ALLOW <- c("matias\\.castillo@umag\\.cl", "doi\\.org", "@(article|book|incollection|inproceedings|misc|techreport)\\{")
 
-#' Lineas de un archivo de texto; NULL si el archivo es binario.
+#' Lines of a text file; NULL if the file is binary.
 read_text_lines <- function(f) {
   raw <- readBin(f, "raw", file.size(f))
   if (any(raw == as.raw(0))) return(NULL)
   iconv(strsplit(rawToChar(raw), "\r?\n")[[1]], "UTF-8", "UTF-8", sub = "?")
 }
 
-#' Coincidencias de cada patron en un archivo: data.frame(file, line, pattern).
+#' Matches of each pattern in a file: data.frame(file, line, pattern).
 scan_file <- function(f) {
   lines <- read_text_lines(f)
   if (is.null(lines)) return(NULL)
   for (a in ALLOW) lines[grepl(a, lines, perl = TRUE)] <- ""
-  # digitos separados por espacios (codigo de pais, numero en grupos) se unen antes de buscar telefonos
+  # digits split by spaces (country code, number in groups) are joined before the phone search
   joined <- gsub("(?<=\\d)[ ]+(?=[+\\d])", "", lines, perl = TRUE)
   hits <- lapply(names(PATTERNS), function(p) {
     i <- grep(PATTERNS[[p]], if (p == "phone") joined else lines, perl = TRUE)
@@ -33,12 +33,14 @@ scan_file <- function(f) {
 }
 
 files <- system("git ls-files --cached --others --exclude-standard", intern = TRUE)
-files <- files[file.exists(files) & !grepl("\\.(docx|png|pdf|tiff?)$", files)]
+# .csl is a third-party citation style, carrying its own authors' public
+# emails, and is never a place the author's own data would land.
+files <- files[file.exists(files) & !grepl("\\.(docx|png|pdf|tiff?|csl)$", files)]
 hits <- do.call(rbind, lapply(files, scan_file))
 
 if (!is.null(hits) && nrow(hits)) {
-  cat("Posibles datos personales en archivos versionados:\n")
+  cat("Possible personal data in versioned files:\n")
   print(hits, row.names = FALSE)
   quit(status = 1)
 }
-cat(sprintf("Datos personales: ninguno en %d archivos versionados.\n", length(files)))
+cat(sprintf("Personal data: none in %d versioned files.\n", length(files)))

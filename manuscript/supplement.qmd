@@ -1,0 +1,315 @@
+---
+title: "Supplementary material"
+subtitle: "Sympathetic influence does not live in the variance. A specification error in resting heart rate variability"
+author:
+  - name: Matías Castillo-Aguilar
+    orcid: 0000-0001-7291-247X
+    affiliations:
+      - name: Escuela de Medicina, Universidad de Magallanes
+        city: Punta Arenas
+        country: Chile
+date: last-modified
+date-format: "D MMMM YYYY"
+bibliography: references.bib
+csl: templates/vancouver.csl
+format:
+  typst:
+    citeproc: true
+    toc: true
+    toc-depth: 2
+    number-sections: true
+    papersize: a4
+    margin: {x: 2cm, y: 2cm}
+    df-print: kable
+    include-in-header:
+      text: |
+        // Long tables must break across pages, and the wide ones only fit small.
+        #show figure: set block(breakable: true)
+        #show table: set text(size: 7pt)
+        #set table(inset: (x: 3.5pt, y: 2.5pt), stroke: none)
+        #show raw: set text(size: 8pt)
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+This document holds the material withdrawn from the main text, in the order in which the article invokes it. Section 1 covers the autonomic blockade evidence, section 2 the correlational evidence, and section 3 the search protocol, the kinetic parameters and the prevalence audit. All searches were run on 7 December 2026. The code is deliberately on view, because the decision not to aggregate is a result rather than an omission.
+
+```{r}
+#| label: setup
+source(here::here("R", "00-setup.R"))
+source(here::here("R", "utils.R"))
+source(here::here("R", "01-load-data.R"))
+source(here::here("R", "02-effect-sizes.R"))
+
+blockade    <- load_blockade()
+effects     <- compute_blockade_effects(blockade, rho_values = c(0, 0.5))
+corr        <- load_correlations()
+corr_eff    <- compute_correlation_effects(corr)
+kinetics    <- load_kinetics()
+counts      <- load_prevalence_counts()
+examples    <- load_prevalence_examples()
+unretrieved <- load_unretrieved()
+```
+
+# Autonomic blockade, extraction and effect sizes
+
+## Extraction
+
+```{r}
+#| label: tbl-blockade-raw
+#| tbl-cap: "Extraction from the pharmacological blockade studies at steady resting state. Dispersion is reported exactly as each article publishes it."
+cols <- c("author", "year", "n", "posture", "intervention", "band",
+          "units", "mean_pre", "mean_post", "disp_type", "source_location")
+knitr::kable(
+  effects[stratum == "pharmacological", ..cols],
+  col.names = c("Author", "Year", "n", "Posture", "Intervention", "Band",
+                "Units", "Pre", "Post", "Dispersion", "Source")
+)
+```
+
+Three studies in the main text are recorded on a scale of their own, and the code handles each according to the scale stored in its row. Cacioppo et al. [-@cacioppo1994] tabulates power as the natural logarithm of the variance rather than in ms², so on that scale the effect size is a difference of means and not a ratio, its variance is exact, and there is no delta method to correct. Its figures were read from the text layer of the PDF and are flagged as awaiting comparison against the printed copy. Castiglioni et al. [-@castiglioni2011] and Cysarz et al. [-@cysarz2015] publish medians, so a ratio of medians is kept as description and no variance is computed from it.
+
+## Effect sizes
+
+```{r}
+#| label: tbl-effects
+#| tbl-cap: "Ratio, lnRR, lnRR with the second order correction, and paired variance under two assumptions about the pre to post correlation."
+knitr::kable(
+  effects[stratum == "pharmacological",
+          .(author, band, intervention,
+            ratio       = round(ratio, 5),
+            lnrr        = round(lnrr, 3),
+            lnrr_corr   = round(lnrr_corrected, 3),
+            var_rho0    = round(var_lnrr_rho0, 4),
+            var_rho05   = round(var_lnrr_rho05, 4),
+            center, delta_unreliable)]
+)
+```
+
+The second order correction and the variance diverge visibly in the rows where the post blockade mean approaches zero. That is not a defect of the computation but the signal that the estimator is inappropriate in that regime.
+
+In the rows from Cacioppo et al. [-@cacioppo1994] the lnRR and its corrected version coincide, and the delta method is not flagged as unreliable, by construction. The article publishes power as the natural logarithm of the variance, so the lnRR is a difference of means rather than a ratio. It is exact, so is its variance, and there is no delta method to correct.
+
+## Why k decides the matter
+
+```{r}
+#| label: tbl-k
+#| tbl-cap: "Rows against independent studies, by intervention and species."
+knitr::kable(count_independent_studies(
+  effects[stratum == "pharmacological" & center == "mean"],
+  by = c("intervention", "species")))
+```
+
+The prespecified threshold was five independent studies per subgroup. No subgroup reaches it.
+
+The count is made by intervention **and by species**. With Beckers et al. [-@beckers2006] included, which tabulates means with standard deviations in the rat, the muscarinic subgroup would add up to five studies were the species counted together. Counting them together would be an error of a different order from the threshold itself, because averaging one rodent experiment with four human ones estimates the effect of blocking the vagus in neither species, and in the LF band the two populations do not even move in the same direction under beta blockade. The main text therefore restricts the ranges it quotes to the human rows and describes the animal stratum separately.
+
+The count is made only over the rows with a published mean. Castiglioni et al. [-@castiglioni2011] supplies a fifth study of resting muscarinic blockade, but it publishes medians with the standard error of the median. Its ratio remains in @tbl-effects as description, with its centre recorded as a median and the delta method flagged as unreliable, and it does not count toward the threshold, because a median yields no variance to the model. Counting it would make the muscarinic subgroup appear to reach the threshold while no pooled estimate was possible.
+
+```{r}
+#| label: k-check
+k <- count_independent_studies(effects[stratum == "pharmacological" & center == "mean"],
+                               by = c("intervention", "species"))
+k[, enough_for_random_effects := n_studies >= 5]
+k[]
+```
+
+## What would happen if the model were forced
+
+This is deliberately left unrun. With metafor installed, fitting a random effects model to the muscarinic subgroup returns a number, but its interval depends almost entirely on the heterogeneity estimator chosen, and the row with zero dispersion has to be excluded by hand. That number would not be evidence.
+
+```{r}
+#| label: forced-model
+#| eval: false
+# An example of what is NOT reported in the main text.
+library(metafor)
+musc <- effects[intervention == "muscarinic" & stratum == "pharmacological" &
+                  delta_unreliable == FALSE & species == "human"]
+rma(yi = musc$lnrr, vi = musc$var_lnrr_rho0, method = "REML", test = "knha")
+```
+
+## Sensitivity to the pre to post correlation
+
+```{r}
+#| label: fig-rho-sensitivity
+#| fig-cap: "Variance of the lnRR under rho = 0 and rho = 0.5. The difference shows how much any model depends on an assumption that no study reports."
+musc <- effects[intervention == "muscarinic" & stratum == "pharmacological" &
+                  delta_unreliable == FALSE & species == "human"]
+long <- data.table::melt(
+  musc[, .(label = paste(sub(" et al.", "", author), band), var_lnrr_rho0, var_lnrr_rho05)],
+  id.vars = "label", variable.name = "assumption", value.name = "variance"
+)
+ggplot(long, aes(x = variance, y = label, colour = assumption)) +
+  geom_point(size = 2.5) +
+  labs(x = "Variance of the lnRR", colour = NULL) +
+  theme_review()
+```
+
+## Comparisons where the delta method is unreliable
+
+```{r}
+#| label: tbl-blockade-flags
+#| tbl-cap: "Comparisons where the delta method is unreliable, either through zero dispersion or through a post blockade mean too close to zero."
+knitr::kable(
+  effects[delta_unreliable == TRUE & stratum == "pharmacological",
+          .(author, band, intervention, mean_post, disp_post, flag)]
+)
+```
+
+## Risk of bias
+
+```{r}
+#| label: tbl-rob
+#| tbl-cap: "Risk of bias across five prespecified domains."
+knitr::kable(load_risk_of_bias())
+```
+
+The five domains were chosen because they can reverse the conclusion and not because a generic tool happens to list them. The main text states what the assessment found.
+
+# Concurrent validity, extraction and effect sizes
+
+## Extraction
+
+```{r}
+#| label: tbl-correlations
+#| tbl-cap: "Reported correlations between HRV indices and reference measures. The cluster column marks rows that are not independent of each other."
+knitr::kable(
+  corr_eff[, .(study, year, n, population, reference_class, hrv_index, r, p,
+               meets_rest_criterion, cluster_id)]
+)
+```
+
+## Fisher transformation
+
+```{r}
+#| label: tbl-fisher
+#| tbl-cap: "Reported coefficients with their z transformation and exact variance."
+knitr::kable(
+  corr_eff[, .(study, hrv_index, reference_class, n,
+               r, z = round(z, 3), var_z = round(var_z, 4),
+               meets_rest_criterion, cluster_id)]
+)
+```
+
+## Counting independent units
+
+The number of rows is not the number of studies, and the number of studies is not the number of independent samples, because several share a laboratory and a cohort.
+
+```{r}
+#| label: tbl-clusters
+#| tbl-cap: "Rows, studies and clusters by class of reference measure, with the resting criterion applied."
+corr_eff[meets_rest_criterion == TRUE,
+         .(rows = .N,
+           studies = data.table::uniqueN(study),
+           clusters = data.table::uniqueN(cluster_id)),
+         by = reference_class]
+```
+
+## Why there is no pooled estimate
+
+Three reasons, in order of seriousness.
+
+1. The number of independent units is insufficient, since no group reaches five independent clusters.
+2. The reference measures are not interchangeable. MSNA measures discharge rate in a muscle bed, MIBG and PET measure innervation density, and spillover measures transmitter release. Pooling them assumes they are the same construct, which is what this work questions.
+3. The indices are not interchangeable either. The cleanest null results come from LF alone, while the significant correlations are mostly with ratios. Averaging them destroys the informative distinction.
+
+```{r}
+#| label: tbl-by-index
+#| tbl-cap: "Median and range of r by class of reference and type of index, in place of a pooled effect."
+corr_eff[meets_rest_criterion == TRUE,
+         .(n_rows = .N,
+           median_r = round(median(r), 3),
+           min_r = round(min(r), 3),
+           max_r = round(max(r), 3)),
+         by = .(reference_class, is_ratio = hrv_index %like% "/")]
+```
+
+## Rows with no coefficient
+
+These are kept in the source table and reported narratively. They are never imputed.
+
+```{r}
+#| label: tbl-no-r
+#| tbl-cap: "Documented dissociations with no computable coefficient."
+knitr::kable(corr[r_reported == FALSE, .(study, year, population, reference_measure, hrv_index, posture_condition)])
+```
+
+# Search protocol, effector kinetics and prevalence audit
+
+## Design and prespecification
+
+The question was decomposed into four streams of evidence with criteria fixed before searching. Each stream has its own focal question, its own criteria and its own outcome, and each was searched separately so that one combined query would not return shallow results in all four at once.
+
+| Stream | Focal question | Inclusion | Exclusion | Outcome |
+| --- | --- | --- | --- | --- |
+| 1. Blockade and denervation | What fraction of resting RR variance survives blockade? | Beat to beat RR at steady resting state; blockade or denervation; outcome with mean, dispersion and n | No pre and post measurement; mean rate only; reviews without primary data | Mean and SD before and after, by band and intervention |
+| 2. Concurrent validity | Do resting indices correlate with direct measures, and how does that compare with baroreflex gain? | Humans; resting HRV; simultaneous reference (MSNA, spillover, PET, MIBG, PEP) or baroreflex gain | Non simultaneous measures; Holter without a steady segment | Coefficient, n and reference measure |
+| 3. Effector kinetics | What is the frequency response of the sinoatrial node to each input? | Transfer functions from nerve stimulation; biophysical models; molecular mechanism | Studies without dynamic characterisation | Corner frequency, delay, time constants |
+| 4. Prevalence audit | Is the resting sympathetic interpretation still current in 2020 to 2026? | Empirical work from 2020 to 2026 with resting HRV and an explicit sympathetic interpretation | Twenty four hour recordings without a steady segment | Index, interpretation, field, journal |
+
+A fifth search was added to the four, an adversarial novelty check, designed explicitly to refute the claim that the identifiability argument has not been formulated before. Its fifty one literal queries, and the full protocol with the inclusion and exclusion criteria of each stream, are distributed with the data of this review.
+
+## Sinoatrial node kinetics
+
+```{r}
+#| label: tbl-kinetics
+#| tbl-cap: "Parameters of the frequency response of the sinoatrial node, with the source in which each figure was verified and its verification status."
+knitr::kable(kinetics)
+```
+
+Two traceability warnings are needed. The first is that the figure of 0.15 Hz which circulates as the sympathetic corner is in fact the vagal corner, while the sympathetic one is an order of magnitude lower. The second is that the only numerical values of corner frequency, damping and delay published by the transfer function review belong to the peripheral arc in the rat and not to heart rate control, so they should not be cited as the sympathetic corner of the sinoatrial node.
+
+## Prevalence counts
+
+All queries were run in the PubMed web interface. They are raw counts of search results rather than screened records, and therefore a floor and not a prevalence.
+
+```{r}
+#| label: tbl-prevalence-counts
+#| tbl-cap: "Literal queries and annual counts."
+knitr::kable(counts[, .(query, filter, year, annual_count)])
+```
+
+```{r}
+#| label: tbl-prevalence-fraction
+#| tbl-cap: "Fraction of the field that mentions the sympathetic inference in title or abstract."
+num <- counts[query %like% "sympathetic activity" & query %like% "heart rate variability",
+              .(year, numerator = annual_count)]
+den <- counts[query == '"heart rate variability"[tiab]', .(year, denominator = annual_count)]
+frac <- merge(num, den, by = "year")
+frac[, percentage := round(100 * numerator / denominator, 1)]
+knitr::kable(frac)
+```
+
+```{r}
+#| label: tbl-prevalence-examples
+#| tbl-cap: "Verified articles whose digital object identifier was checked on the article page."
+knitr::kable(examples[, .(study, year, journal, field, index, recording_condition)])
+```
+
+## Unretrieved studies
+
+Each row is a missing cell of the dataset. A reader with institutional access can fill it and recompute the syntheses without redoing the search.
+
+```{r}
+#| label: tbl-unretrieved
+#| tbl-cap: "Unretrieved studies, their digital object identifier, what is missing and the priority."
+knitr::kable(unretrieved[order(factor(priority, levels = c("highest", "high", "medium", "low")))])
+```
+
+## Unreachable domains
+
+Blocked by the search environment were the programmatic interfaces of Europe PMC, NCBI E-utilities, Semantic Scholar and arXiv, together with the domains of the American Physiological Society, the American Heart Association journals, ScienceDirect, part of Wiley and Oxford University Press. Blocked by the site itself were the search interfaces of Semantic Scholar, CORE, Europe PMC and bioRxiv, and the individual article pages of PubMed.
+
+## Computing environment
+
+```{r}
+#| label: session-info
+sessionInfo()
+```
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

@@ -1,14 +1,16 @@
 # ==============================================================================
-# El simpatico no vive en la varianza -- rehace todo lo que se puede rehacer.   `make help`.
+# Sympathetic influence does not live in the variance -- rebuilds all that can be
+# rebuilt.  `make help`.
 #
-#   data-raw/    tablas de extraccion, editadas a mano (nunca las escribe el codigo)
-#   docs/html/   <- make html   articulo en HTML (texto, tablas, figuras y codigo)
-#   docs/word/   <- make docx   articulo en Word para la revista
-#   docs/pdf/    <- make pdf    PDF via LaTeX
-# Cada formato va a su carpeta de salida.
+#   data-raw/    extraction tables, edited by hand (never written by the code)
+#   docs/html/   <- make html        article in HTML (text, tables, figures, code)
+#   docs/word/   <- make docx        article in Word for the journal
+#   docs/pdf/    <- make supplement  supplementary material in one PDF, via Typst
+#                <- make pdf         article in PDF, via LaTeX
+# Each format goes to its own output directory.
 #
-# Las figuras y los derivados de data/ se calculan dentro del articulo al renderizar.
-# Funciona con GNU Make 3.81 (la version de macOS) y posteriores.
+# Figures and the derivatives in data/ are computed inside the documents at
+# render time. Works with GNU Make 3.81 (the macOS version) and later.
 # ==============================================================================
 
 RSCRIPT ?= Rscript
@@ -16,42 +18,49 @@ QUARTO  ?= quarto
 SRC     := manuscript
 
 .DEFAULT_GOAL := help
-.PHONY: help all tools check html docx pdf preview clean
+.PHONY: help all tools check html docx supplement pdf preview clean
 
-help:  ## lista los objetivos
-	@echo "Revision critica HRV y actividad simpatica -- objetivos:"
-	@echo "  make all      verificaciones, articulo en HTML y en Word"
-	@echo "  make check    integridad de las tablas de extraccion y busqueda de datos personales"
-	@echo "  make html     articulo en HTML                -> docs/html/paper.html"
-	@echo "  make docx     articulo en Word (plantilla en manuscript/templates/ref.docx) -> docs/word/"
-	@echo "  make pdf      PDF via LaTeX (requiere TinyTeX: quarto install tinytex) -> docs/pdf/"
-	@echo "  make preview  vista en vivo mientras se edita"
-	@echo "  make clean    borra lo renderizado y los derivados regenerables"
-	@echo "  make tools    revisa que R, Quarto y los paquetes esten instalados"
+help:  ## list the targets
+	@echo "Critical review of HRV and sympathetic activity -- targets:"
+	@echo "  make all         checks, article in HTML and in Word, supplement in PDF"
+	@echo "  make check       integrity of the extraction tables and search for personal data"
+	@echo "  make html        article in HTML                  -> docs/html/paper.html"
+	@echo "  make docx        article in Word (template in manuscript/templates/ref.docx) -> docs/word/"
+	@echo "  make supplement  supplementary material, one PDF  -> docs/pdf/supplement.pdf"
+	@echo "  make pdf         article in PDF via LaTeX (needs TinyTeX: quarto install tinytex) -> docs/pdf/"
+	@echo "  make preview     live preview while editing"
+	@echo "  make clean       delete the rendered output and the regenerable derivatives"
+	@echo "  make tools       check that R, Quarto and the R packages are installed"
 
-all: tools check html docx  ## todo lo que no requiere LaTeX
+all: tools check html docx supplement  ## everything that does not need LaTeX
 
-tools:  ## R, Quarto y paquetes de R
-	@command -v $(RSCRIPT) >/dev/null || { echo "Rscript no encontrado (se requiere R >= 4.3)"; exit 1; }
-	@command -v $(QUARTO)  >/dev/null || { echo "quarto no encontrado"; exit 1; }
-	@$(RSCRIPT) -e 'miss <- setdiff(c("data.table","ggplot2","ragg","here","knitr","rmarkdown"), rownames(installed.packages())); if (length(miss)) { cat("Faltan paquetes de R:", miss, "\n"); quit(status = 1) }'
+tools:  ## R, Quarto and the R packages
+	@command -v $(RSCRIPT) >/dev/null || { echo "Rscript not found (R >= 4.3 required)"; exit 1; }
+	@command -v $(QUARTO)  >/dev/null || { echo "quarto not found"; exit 1; }
+	@$(RSCRIPT) -e 'miss <- setdiff(c("data.table","ggplot2","ragg","here","knitr","rmarkdown"), rownames(installed.packages())); if (length(miss)) { cat("Missing R packages:", miss, "\n"); quit(status = 1) }'
 
-check:  ## datos con fuente y DOI, sin claves rotas; sin datos personales en archivos versionados
+check:  ## every datum with a source and a DOI, no broken keys, no personal data in versioned files
 	$(RSCRIPT) R/04-check-data.R
 	$(RSCRIPT) R/05-check-pii.R
 
-html: check  ## articulo en HTML
+html: check  ## article in HTML
 	$(QUARTO) render $(SRC) --to html
 
-docx: check  ## articulo en Word para la revista
+docx: check  ## article in Word for the journal
 	$(QUARTO) render $(SRC) --to docx --output-dir ../docs/word
 
-pdf: check  ## PDF via LaTeX
+supplement: check  ## supplementary material in one PDF, typeset with Typst
+	$(QUARTO) render $(SRC)/supplement.qmd
+	@mkdir -p docs/pdf
+	@mv $(SRC)/supplement.pdf docs/pdf/supplement.pdf
+	@echo "docs/pdf/supplement.pdf"
+
+pdf: check  ## article in PDF via LaTeX
 	$(QUARTO) render $(SRC) --to pdf --output-dir ../docs/pdf
 
 preview:
 	$(QUARTO) preview $(SRC) --to html
 
-clean:  ## nada de esto esta versionado
-	rm -rf docs/html docs/word docs/pdf manuscript/_freeze manuscript/.quarto
+clean:  ## none of this is versioned
+	rm -rf docs/html docs/word docs/pdf $(SRC)/_freeze $(SRC)/.quarto $(SRC)/supplement.pdf
 	find data -type f ! -name README.md -delete

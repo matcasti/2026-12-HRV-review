@@ -1,15 +1,15 @@
-# Artículo
+# Manuscript
 
-`paper.qmd` es el texto completo, en inglés y en un solo archivo. `appendix/` tiene los tres documentos de material suplementario, numerados en el orden en que el texto principal los invoca:
+`paper.qmd` is the full text, in English and in a single file. `supplement.qmd` is the supplementary material, also in a single file, and it renders to one PDF with the Typst engine that Quarto bundles, so it needs no LaTeX. Its three sections follow the order in which the article invokes them:
 
-| Archivo | Contenido |
+| Section | Content |
 | --- | --- |
-| `01-blockade.qmd` | Extracción del bloqueo autonómico, tamaños de efecto y riesgo de sesgo |
-| `02-validity.qmd` | Extracción de las correlaciones, transformación de Fisher y conteo de unidades independientes |
-| `03-audit.qmd` | Protocolo de búsqueda, cinética del nodo, auditoría de prevalencia y estudios no recuperados |
+| 1 | Autonomic blockade extraction, effect sizes and risk of bias |
+| 2 | Correlation extraction, Fisher transformation and the count of independent units |
+| 3 | Search protocol, sinoatrial node kinetics, prevalence audit and unretrieved studies |
 
-El texto principal se queda con el argumento y las dos figuras; toda tabla de extracción o de auditoría vive en el suplemento.
+The main text keeps the argument and the two figures. Every extraction and audit table lives in the supplement.
 
-`references.bib` es la bibliografía y `templates/ref.docx` da los estilos del Word. Las figuras se dibujan al renderizar, dentro del propio documento.
+`references.bib` is the bibliography, and `templates/` holds the Word styles and the Vancouver citation style, which is kept in the repository so that a render needs no network.
 
-La configuración de Quarto vive aquí, en `_quarto.yml`, de modo que el render se lanza con `make html` desde la raíz, o con `quarto render manuscript`.
+The Quarto configuration lives here, in `_quarto.yml`, so the article is rendered with `make html` from the root, or with `quarto render manuscript`.

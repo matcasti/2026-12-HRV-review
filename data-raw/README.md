@@ -1,55 +1,55 @@
-# Tablas de extracción
+# Extraction tables
 
-`data-raw/` es la capa de solo lectura. Ningún script escribe en ella. Cada cifra es trazable a una tabla o sección de un artículo mediante la columna `source_location` y el `doi`.
+`data-raw/` is the read-only layer. No script writes to it. Every figure traces back to a table or section of an article through the `source_location` column and the `doi`.
 
-`search/` guarda cómo se obtuvieron esas filas: el protocolo de búsqueda, las consultas y el registro de lo que se corrió y cuándo.
+`search/` records how those rows were obtained: the search protocol, the queries and a log of what was run and when.
 
 ## blockade_extraction.csv
 
-Una fila por comparación pre/post dentro de un estudio.
+One row per pre/post comparison within a study.
 
-| Columna | Qué contiene |
+| Column | What it holds |
 | --- | --- |
-| `study_id` | Clave única: estudio, banda e intervención |
-| `author`, `year`, `n`, `species`, `posture` | Identificación y diseño |
-| `stratum` | `pharmacological`, `surgical_denervation` o `denervated_then_blocked`. Solo el primero entra en la síntesis principal |
-| `intervention` | `muscarinic`, `beta`, `double`, `ganglionic`, `bilateral_vagotomy`, `ganglionated_plexi_ablation`, `placebo`, `central_sympatholytic` (clonidina: reduce la descarga simpática aguas arriba en lugar de bloquear el efector, así que no es un bloqueo comparable y se describe aparte) |
-| `drug_dose` | Fármaco y dosis tal como los reporta el artículo |
-| `outcome`, `band`, `units` | Desenlace, banda espectral y unidades. `undeclared` donde el artículo no las da. `ln_ms2` marca potencia publicada como logaritmo natural de la varianza |
-| `scale` | Escala en la que están `mean_*` y `disp_*`: `identity` (la cifra es la potencia) o `log` (la cifra ya es su logaritmo). Decide cómo se calcula el tamaño de efecto; ver `R/02-effect-sizes.R` |
-| `center` | Estadístico de centro que publica el artículo: `mean` o `median`. Una fila con `median` conserva la razón como descripción, pero queda fuera de toda estimación agrupada y marcada como `delta_unreliable`, porque el método delta necesita una desviación estándar alrededor de una media |
-| `mean_pre`, `mean_post` | Centro publicado antes y después del bloqueo, del tipo que declare `center` |
-| `disp_pre`, `disp_post`, `disp_type` | Dispersión y su tipo: `SD`, `SEM`, `SE_median`, `IQR` o `undeclared`. El código homogeneiza a DE con `sd = sem * sqrt(n)`; los demás quedan en `NA`, de modo que esas filas no aportan varianza. Con `IQR` la cifra guardada es el ancho del rango intercuartil, Q3 menos Q1 |
-| `source_location` | Tabla o sección exacta del artículo |
-| `flag` | Advertencias separadas por `;`: dispersión cero, unidades no declaradas, bloqueo incompleto, grupo control no pareado, cifra leída solo de la capa de texto del PDF |
+| `study_id` | Unique key: study, band and intervention |
+| `author`, `year`, `n`, `species`, `posture` | Identification and design |
+| `stratum` | `pharmacological`, `surgical_denervation` or `denervated_then_blocked`. Only the first enters the main synthesis |
+| `intervention` | `muscarinic`, `beta`, `double`, `ganglionic`, `bilateral_vagotomy`, `ganglionated_plexi_ablation`, `placebo`, `central_sympatholytic` (clonidine lowers sympathetic outflow upstream rather than blocking the effector, so it is not a comparable blockade and is described separately) |
+| `drug_dose` | Drug and dose exactly as the article reports them |
+| `outcome`, `band`, `units` | Outcome, spectral band and units. `undeclared` where the article does not state them. `ln_ms2` marks power published as the natural logarithm of the variance |
+| `scale` | The scale `mean_*` and `disp_*` are on: `identity` (the figure is the power) or `log` (the figure is already its logarithm). It decides how the effect size is computed; see `R/02-effect-sizes.R` |
+| `center` | Centre statistic the article publishes: `mean` or `median`. A `median` row keeps its ratio as a description but stays out of every pooled estimate and is flagged `delta_unreliable`, because the delta method needs a standard deviation around a mean |
+| `mean_pre`, `mean_post` | Published centre before and after blockade, of whichever type `center` declares |
+| `disp_pre`, `disp_post`, `disp_type` | Dispersion and its type: `SD`, `SEM`, `SE_median`, `IQR` or `undeclared`. The code converts to SD with `sd = sem * sqrt(n)`; the rest stay `NA`, so those rows contribute no variance. With `IQR` the stored figure is the width of the interquartile range, Q3 minus Q1 |
+| `source_location` | Exact table or section of the article |
+| `flag` | Warnings separated by `;`: zero dispersion, undeclared units, incomplete blockade, unpaired control group, figure read only from the text layer of the PDF |
 
 ## correlations_extraction.csv
 
-Una fila por correlación reportada. Las filas sin coeficiente se conservan con `r_reported = FALSE` y nunca se imputan.
+One row per reported correlation. Rows without a coefficient are kept with `r_reported = FALSE` and are never imputed.
 
-| Columna | Qué contiene |
+| Column | What it holds |
 | --- | --- |
-| `reference_class` | `sympathetic_direct` o `baroreflex`. Define los dos grupos de la comparación |
-| `reference_measure` | La medida concreta: MSNA, spillover, PET, MIBG, pendiente barorrefleja |
-| `meets_rest_criterion` | `TRUE`, `FALSE` o `UNCLEAR`. Las filas `FALSE` se excluyen de la síntesis y se reportan aparte |
-| `cluster_id` | Agrupa filas no independientes: misma muestra, mismo laboratorio o cohortes solapadas |
+| `reference_class` | `sympathetic_direct` or `baroreflex`. It defines the two arms of the comparison |
+| `reference_measure` | The specific measure: MSNA, spillover, PET, MIBG, baroreflex slope |
+| `meets_rest_criterion` | `TRUE`, `FALSE` or `UNCLEAR`. `FALSE` rows are excluded from the synthesis and reported separately |
+| `cluster_id` | Groups rows that are not independent: same sample, same laboratory or overlapping cohorts |
 
 ## sa_node_kinetics.csv
 
-| Columna | Qué contiene |
+| Column | What it holds |
 | --- | --- |
-| `verified_in` | Fuente donde se leyó la cifra |
-| `primary_source_attributed` | Fuente a la que esa fuente la atribuye |
-| `verification_status` | `primary` o `secondary`. Las cifras de corte del filtro son `secondary`: el artículo original no fue accesible |
+| `verified_in` | Source the figure was read in |
+| `primary_source_attributed` | Source that source attributes it to |
+| `verification_status` | `primary` or `secondary`. The filter cut-off figures are `secondary`: the original article was not accessible |
 
-## prevalence_counts.csv y prevalence_examples.csv
+## prevalence_counts.csv and prevalence_examples.csv
 
-Conteos brutos de resultados de búsqueda con la consulta literal y la fecha, y los artículos verificados con DOI comprobado en la página del artículo. Los conteos **no** son registros cribados.
+Raw search-result counts with the literal query and the date, and the verified articles with the DOI checked on the article page. The counts are **not** screened records.
 
 ## risk_of_bias.csv
 
-Cinco dominios preespecificados, elegidos porque pueden invertir la conclusión: control respiratorio, control postural, aleatorización del orden del bloqueo, verificación de la completitud y reporte selectivo de bandas.
+Five prespecified domains, chosen because each can reverse the conclusion: respiratory control, postural control, randomisation of blockade order, verification of completeness and selective reporting of bands.
 
 ## unretrieved_studies.csv
 
-Estudios que cumplen criterios pero cuyos datos no se pudieron obtener, con la razón del bloqueo y la prioridad. Es la lista de trabajo para quien tenga acceso institucional.
+Studies that meet the criteria but whose data could not be obtained, with the reason for the block and the priority. It is the worklist for anyone with institutional access.
