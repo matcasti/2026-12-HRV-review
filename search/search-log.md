@@ -50,3 +50,26 @@ cambia (97,1 % a 99,9 %): la supresión por atropina es del 99,6 %, dentro del
 rango existente. El metoprolol aumenta la potencia de HF un 64,9 %, también
 dentro del rango. El umbral preespecificado de cinco estudios sigue sin
 alcanzarse, de modo que no se publica estimador combinado.
+
+### Rastreo de la fuente primaria del corte simpático
+
+Berger, Saul y Cohen (1989, *Am J Physiol* 256:H142-H152) es la fuente a la que
+Quigley et al. 2024 atribuye las frecuencias de corte. El texto completo sigue
+sin recuperarse: la APS lo mantiene tras muro de pago y el enlace del DOI
+devuelve error. Sí se leyó el resumen, que confirma tres cosas: el nodo
+sinoauricular responde como filtro pasa-bajos a las fluctuaciones de ambas
+ramas; para las simpáticas la esquina es mucho más baja que para las vagales; y
+la vía simpática lleva un retardo puro de alrededor de 1,7 s. El resumen añade
+que las características del filtro dependen del nivel medio de tono.
+
+Consecuencias para la extracción. El retardo simpático de 1,7 s pasa de
+`secondary` a `primary`, porque consta en el resumen de la fuente primaria y no
+solo en la guía que lo cita. Se añade una fila
+`corner_frequency_ordering` con la ordenación de las dos esquinas, también
+`primary`. Los intervalos numéricos (0,01-0,02 Hz y 0,12-0,15 Hz) siguen siendo
+`secondary` y la entrada de Berger 1989 sigue en la lista de no recuperados, con
+lo que falta acotado a esas dos cifras.
+
+También se revisó la tesis doctoral de Berger (MIT, 1987), accesible en texto
+completo, pero la copia disponible no incluye el capítulo de resultados de las
+funciones de transferencia, de modo que no sirve para cotejar los intervalos.

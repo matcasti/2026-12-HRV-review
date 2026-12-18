@@ -26,7 +26,7 @@ knitr::kable(kinetics)
 
 Dos advertencias de trazabilidad. Primera: **la cifra de 0,15 Hz que circula como corte simpático es en realidad la esquina vagal**; la simpática es un orden de magnitud más baja. Segunda: los únicos valores numéricos de corte, amortiguamiento y retardo que publica la revisión de funciones de transferencia corresponden al **arco periférico** en rata y **no al control de la frecuencia cardíaca**. No deben citarse como el corte simpático del nodo SA.
 
-Los valores de corte provienen de una fuente secundaria normativa que los atribuye a Berger. El texto completo del artículo primario no fue accesible, de modo que **la cifra central del argumento mecánico queda pendiente de verificación en su fuente original** antes de la publicación.
+Los valores de corte en Hz provienen de una fuente secundaria normativa que los atribuye a Berger. El resumen del artículo primario sí fue accesible y confirma dos cosas: que el nodo responde como filtro pasa-bajos a ambas ramas, y que **para las fluctuaciones simpáticas la esquina es mucho más baja que para las vagales** [@berger1989]. Confirma también el retardo puro simpático de 1,7 s. Es decir, la dirección del argumento está verificada en la fuente original; lo que sigue sin verificarse ahí son los dos intervalos numéricos, porque el texto completo está tras el muro de pago de la APS. El argumento no depende de la cifra exacta sino del orden de magnitud que las separa, pero conviene cotejar los intervalos antes de publicar.
 
 ## La observabilidad es banda-dependiente, no nula
 
