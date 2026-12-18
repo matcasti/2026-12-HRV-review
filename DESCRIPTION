@@ -17,3 +17,5 @@ Suggests:
     quarto
 Encoding: UTF-8
 License: CC BY 4.0
+URL: https://github.com/matcasti/hrvSympatheticReview
+BugReports: https://github.com/matcasti/hrvSympatheticReview/issues
