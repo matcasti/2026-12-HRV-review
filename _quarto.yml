@@ -8,15 +8,15 @@ book:
   subtitle: "Error de especificación en la variabilidad de la frecuencia cardíaca de reposo"
   date: last-modified
   date-format: "D [de] MMMM [de] YYYY"
-  lang: es
   author:
     - name: Matías Castillo-Aguilar
-      orcid: 0000-0000-0000-0000
+      orcid: 0000-0001-7291-247X
       affiliations:
-        - name: Universidad de Magallanes
+        - name: Escuela de Medicina, Universidad de Magallanes
+          address: Avenida Bulnes 01855
           city: Punta Arenas
           country: Chile
-      email: cambiar@ejemplo.cl
+      email: matias.castillo@umag.cl
       attributes:
         corresponding: true
   chapters:
@@ -40,6 +40,7 @@ book:
     - analysis/01-blockade-synthesis.qmd
     - analysis/02-correlation-synthesis.qmd
 
+lang: es
 bibliography: bib/references.bib
 csl: https://www.zotero.org/styles/vancouver
 
@@ -52,6 +53,9 @@ format:
     code-fold: true
     code-tools: true
     df-print: kable
+  docx:
+    reference-doc: templates/ref.docx
+    echo: false
   pdf:
     documentclass: scrreprt
     papersize: a4

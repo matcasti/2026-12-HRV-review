@@ -6,40 +6,56 @@ Revisión crítica sobre la interpretación simpática de la variabilidad de la 
 
 ## Requisitos
 
-- R ≥ 4.3
-- Quarto ≥ 1.4
-- Paquetes R: `data.table`, `ggplot2`, `ragg`, `here`, `knitr`. Opcional: `metafor`.
+- R ≥ 4.3 con `data.table`, `ggplot2`, `ragg`, `here`, `knitr` y `rmarkdown`. Opcional: `metafor`.
+- [Quarto](https://quarto.org) ≥ 1.4 (probado con 1.7).
+- GNU Make (la versión que trae macOS basta). Opcional: todo corre también sin él.
+- Solo para el PDF: LaTeX (`quarto install tinytex`). El HTML y el Word no lo necesitan.
+
+`make tools` revisa que todo esté instalado.
 
 ```r
-install.packages(c("data.table", "ggplot2", "ragg", "here", "knitr"))
+install.packages(c("data.table", "ggplot2", "ragg", "here", "knitr", "rmarkdown"))
 ```
 
 ## Reproducir
 
+Todo se corre desde la raíz del repositorio.
+
 ```bash
-quarto render          # HTML y PDF en _output/
-quarto preview         # vista en vivo mientras se edita
-scripts/render.sh      # render completo más verificación de datos
+make all
 ```
 
-El primer render tarda; a partir del segundo, `freeze: auto` reutiliza los resultados de los chunks que no cambiaron.
+Verifica los datos, busca datos personales en los archivos versionados, y renderiza el libro HTML y el manuscrito Word en `_output/html/` y `_output/word/`. `make help` lista todos los objetivos:
+
+| Para hacer esto | Corre | Salida |
+|---|---|---|
+| Revisar las tablas de extracción, las citas y los datos personales | `make check` | |
+| Libro HTML (texto, tablas, figuras y código) | `make html` | `_output/html/index.html` |
+| Manuscrito Word para la revista | `make docx` | `_output/word/` |
+| PDF vía LaTeX | `make pdf` | `_output/pdf/` |
+| Vista en vivo mientras se edita | `make preview` | |
+| Borrar todo lo regenerable | `make clean` | |
+
+Sin `make`: `Rscript scripts/check-data.R`, `Rscript scripts/check-pii.R` y `quarto render --to html --output-dir _output/html`. Las figuras y `data/derived/` se calculan dentro de los capítulos al renderizar; `freeze: auto` reutiliza los chunks que no cambiaron.
 
 ## Estructura
 
 ```
-.
-├── _quarto.yml              Configuración del libro y formatos de salida
-├── index.qmd                Portada y reglas del proyecto
-├── manuscript/              Una sección del artículo por archivo
+├── README.md  LICENSE  Makefile  DESCRIPTION  _quarto.yml  index.qmd  references.qmd
+│
+├── manuscript/              Una sección del artículo por archivo, en orden de lectura
 ├── analysis/                Las dos síntesis cuantitativas, con el código visible
 ├── R/                       Módulos: setup, carga, tamaños de efecto, figuras
 ├── data/raw/                Tablas de extracción. Solo lectura
-├── data/derived/            Salidas calculadas. Regenerables
+├── data/derived/            Salidas calculadas. Regenerables, no se versionan
 ├── search/                  Protocolo, consultas literales, bitácora
 ├── bib/references.bib       Bibliografía con marcador de verificación
+├── templates/ref.docx       Plantilla de estilos del Word
 ├── figures/                 Figuras generadas. No se versionan
-└── scripts/                 Utilidades de render y verificación
+└── scripts/                 Verificación de datos y citas, y de datos personales
 ```
+
+El flujo va en un solo sentido: `data/raw/` → `R/` → capítulos `.qmd` → `_output/`. Lo que se edita está en `data/raw/`, `R/`, `manuscript/`, `analysis/` y `bib/`; `_output/`, `figures/` y `data/derived/` se regeneran.
 
 ## Reglas que sostienen la reproducibilidad
 
@@ -56,11 +72,11 @@ Trabajo por ramas, una por sección o por tarea:
 ```bash
 git checkout -b seccion/discusion
 # editar manuscript/10-discussion.qmd
-quarto render manuscript/10-discussion.qmd
+make preview
 git commit -am "Discusión: confrontar Castiglioni 2025"
 ```
 
-Antes de abrir un pull request, correr `scripts/check-data.R`: valida que cada fila de extracción tenga fuente y DOI, y que no haya claves de cita rotas.
+Antes de abrir un pull request, correr `make check`: valida que cada fila de extracción tenga fuente, que toda cita del texto exista en `bib/references.bib` y que ningún archivo versionado tenga datos personales.
 
 Si corriges una cifra de una tabla de extracción, indícalo en el mensaje del commit con el DOI y la tabla del artículo original. Esa trazabilidad es el activo del proyecto.
 
@@ -70,4 +86,4 @@ Borrador de trabajo. Lo que falta antes de someter está en `data/raw/unretrieve
 
 ## Licencia
 
-Texto y datos bajo CC BY 4.0. Código bajo MIT.
+Texto y datos bajo CC BY 4.0. Código bajo MIT; ver `LICENSE`.

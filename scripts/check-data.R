@@ -54,6 +54,19 @@ solapados <- intersect(clave(blockade$author, blockade$year), clave(unret$study,
 check(length(solapados) == 0,
       paste("estudio en extraccion y en no recuperables:", paste(solapados, collapse = ", ")))
 
+# Toda cita del texto (@clave) existe en bib/references.bib. Las referencias cruzadas de
+# Quarto (@sec-, @fig-, @tbl-, @eq-...) y los correos no son citas.
+qmd <- list.files(root, pattern = "\\.qmd$", recursive = TRUE, full.names = TRUE)
+qmd <- qmd[!grepl("/_output/", qmd)]
+texto <- unlist(lapply(qmd, readLines, encoding = "UTF-8", warn = FALSE))
+citas <- unlist(regmatches(texto, gregexpr("(?<![[:alnum:]._-])@[[:alpha:]][[:alnum:]_:-]*", texto, perl = TRUE)))
+citas <- unique(sub("^@", "", citas))
+citas <- citas[!grepl("^(sec|fig|tbl|eq|lst|thm|lem|cor|prp|cnj|def|exm|exr|sol|rem)-", citas)]
+bib <- readLines(file.path(root, "bib", "references.bib"), encoding = "UTF-8", warn = FALSE)
+claves <- sub("^@[[:alpha:]]+\\{([^,]+),.*$", "\\1", grep("^@[[:alpha:]]+\\{", bib, value = TRUE))
+rotas <- setdiff(citas, claves)
+check(length(rotas) == 0, paste("citas sin entrada en references.bib:", paste(rotas, collapse = ", ")))
+
 if (length(problemas)) {
   cat("FALLAS:\n"); cat(paste0("  - ", problemas, collapse = "\n"), "\n")
   quit(status = 1)
@@ -63,3 +76,4 @@ cat(sprintf("  blockade: %d filas, %d estudios\n", nrow(blockade), uniqueN(block
 cat(sprintf("  correlations: %d filas, %d estudios, %d clusters\n",
             nrow(corr), uniqueN(corr$study), uniqueN(corr$cluster_id)))
 cat(sprintf("  no recuperables: %d\n", nrow(unret)))
+cat(sprintf("  citas: %d claves usadas, %d en la bibliografia\n", length(citas), length(claves)))

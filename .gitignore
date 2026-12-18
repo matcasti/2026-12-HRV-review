@@ -1,6 +1,21 @@
 .Rproj.user
 .Rhistory
 .RData
+.Ruserdata
 .httr-oauth
 .DS_Store
-.quarto
+
+# Quarto cache and scratch files
+.quarto/
+_freeze/
+**/*.quarto_ipynb
+*_files/
+
+# Quarto renders here (html, docx, pdf); regenerated with `make`
+_output/
+
+# generated outputs: regenerated from data/raw/ by the code
+figures/*
+!figures/.gitkeep
+data/derived/*
+!data/derived/.gitkeep
