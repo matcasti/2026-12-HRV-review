@@ -93,4 +93,7 @@ Working draft. What is still missing before submission is listed in `data-raw/un
 
 ## Licence
 
-Text and data under CC BY 4.0. Code under MIT; see `LICENSE`.
+Two licences, one for each kind of material.
+
+- **Manuscript, figures and extraction tables**, which is to say `manuscript/`, `data-raw/` and `docs/`: Creative Commons Attribution 4.0 International. See `LICENSE-CC-BY-4.0.md`.
+- **Code**, which is to say `R/`, the `Makefile` and the render configuration: MIT. See `LICENSE`.

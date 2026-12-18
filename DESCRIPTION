@@ -17,5 +17,8 @@ Suggests:
     quarto
 Encoding: UTF-8
 License: MIT + file LICENSE
+Note: The code is licensed under MIT, as declared above. The manuscript,
+    the figures and the extraction tables are licensed under CC BY 4.0; see
+    LICENSE-CC-BY-4.0.md.
 URL: https://github.com/matcasti/2026-12-HRV-review
 BugReports: https://github.com/matcasti/2026-12-HRV-review/issues
