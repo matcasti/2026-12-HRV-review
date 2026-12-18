@@ -20,17 +20,16 @@ if (!isTRUE(l10n_info()[["UTF-8"]])) {
 }
 
 PATHS <- list(
-  raw     = file.path("data", "raw"),
-  derived = file.path("data", "derived"),
-  figures = "figures"
+  raw     = "data-raw",
+  derived = "data"
 )
 
-#' Resolve a path relative to the project root regardless of the caller's wd.
-#' Quarto renders chunks with the wd set to the project root (see _quarto.yml),
-#' so this is a guard for interactive use from R/ or analysis/.
+#' Resolve a path relative to the repository root regardless of the caller's wd.
+#' Quarto renders chunks with the wd set to manuscript/, and a session opened by
+#' hand can sit anywhere, so the root is found by walking up to DESCRIPTION.
 project_path <- function(...) {
   root <- getwd()
-  while (!file.exists(file.path(root, "_quarto.yml")) && dirname(root) != root) {
+  while (!file.exists(file.path(root, "DESCRIPTION")) && dirname(root) != root) {
     root <- dirname(root)
   }
   file.path(root, ...)

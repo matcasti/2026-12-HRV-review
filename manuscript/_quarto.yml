@@ -1,14 +1,15 @@
 project:
   type: default
-  output-dir: _output
+  output-dir: ../docs/html
   execute-dir: project
   render:
     - paper.qmd
-    - analysis/01-blockade-synthesis.qmd
-    - analysis/02-correlation-synthesis.qmd
+    - appendix/01-blockade.qmd
+    - appendix/02-validity.qmd
+    - appendix/03-audit.qmd
 
 lang: en
-bibliography: bib/references.bib
+bibliography: references.bib
 csl: https://www.zotero.org/styles/vancouver
 
 format:

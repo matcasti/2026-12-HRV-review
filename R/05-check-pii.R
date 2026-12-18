@@ -1,5 +1,5 @@
 #!/usr/bin/env Rscript
-# check-pii.R -- busca datos personales en los archivos que git versionaria
+# 05-check-pii.R -- busca datos personales en los archivos que git versionaria
 # (RUT, correos, telefonos chilenos). Falla con estado distinto de cero si encuentra
 # alguno, para correrlo antes de cada push (`make check`).
 # El correo institucional del autor de correspondencia es publico y se permite.

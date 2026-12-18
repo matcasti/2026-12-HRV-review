@@ -1,17 +1,17 @@
 #!/usr/bin/env Rscript
-# check-data.R -- integridad de las tablas de extraccion.
+# 04-check-data.R -- integridad de las tablas de extraccion.
 # Falla con estado distinto de cero si algo no cuadra, para usar en CI.
 
 suppressPackageStartupMessages(library(data.table))
 
-# Sube desde el directorio actual hasta encontrar la raiz del proyecto.
+# Sube desde el directorio actual hasta encontrar la raiz del repositorio.
 find_root <- function(start = getwd()) {
   root <- normalizePath(start, mustWork = TRUE)
-  while (!file.exists(file.path(root, "_quarto.yml")) && dirname(root) != root) {
+  while (!file.exists(file.path(root, "DESCRIPTION")) && dirname(root) != root) {
     root <- dirname(root)
   }
-  if (!file.exists(file.path(root, "_quarto.yml"))) {
-    stop("No se encontro _quarto.yml: ejecuta este script dentro del proyecto.")
+  if (!file.exists(file.path(root, "DESCRIPTION"))) {
+    stop("No se encontro DESCRIPTION: ejecuta este script dentro del repositorio.")
   }
   root
 }
@@ -23,9 +23,9 @@ check <- function(condicion, mensaje) {
   if (!isTRUE(condicion)) problemas <<- c(problemas, mensaje)
 }
 
-blockade <- fread(file.path(root, "data", "raw", "blockade_extraction.csv"))
-corr     <- fread(file.path(root, "data", "raw", "correlations_extraction.csv"))
-unret    <- fread(file.path(root, "data", "raw", "unretrieved_studies.csv"))
+blockade <- fread(file.path(root, "data-raw", "blockade_extraction.csv"))
+corr     <- fread(file.path(root, "data-raw", "correlations_extraction.csv"))
+unret    <- fread(file.path(root, "data-raw", "unretrieved_studies.csv"))
 
 # Toda fila de extraccion declara de donde salio la cifra.
 check(all(nzchar(blockade$source_location)), "blockade: hay filas sin source_location")
@@ -77,16 +77,16 @@ solapados <- intersect(clave(blockade$author, blockade$year), clave(unret$study,
 check(length(solapados) == 0,
       paste("estudio en extraccion y en no recuperables:", paste(solapados, collapse = ", ")))
 
-# Toda cita del texto (@clave) existe en bib/references.bib. Las referencias cruzadas de
+# Toda cita del texto (@clave) existe en la bibliografia. Las referencias cruzadas de
 # Quarto (@sec-, @fig-, @tbl-, @eq-...) y los correos no son citas.
-qmd <- list.files(root, pattern = "\\.qmd$", recursive = TRUE, full.names = TRUE)
-qmd <- qmd[!grepl("/_output/", qmd)]
+qmd <- list.files(file.path(root, "manuscript"), pattern = "\\.qmd$",
+                  recursive = TRUE, full.names = TRUE)
 texto <- unlist(lapply(qmd, readLines, encoding = "UTF-8", warn = FALSE))
 # El guion previo de la forma [-@clave] (cita con autor suprimido) si cuenta.
 citas <- unlist(regmatches(texto, gregexpr("(?<![[:alnum:]._])@[[:alpha:]][[:alnum:]_:-]*", texto, perl = TRUE)))
 citas <- unique(sub("^@", "", citas))
 citas <- citas[!grepl("^(sec|fig|tbl|eq|lst|thm|lem|cor|prp|cnj|def|exm|exr|sol|rem)-", citas)]
-bib <- readLines(file.path(root, "bib", "references.bib"), encoding = "UTF-8", warn = FALSE)
+bib <- readLines(file.path(root, "manuscript", "references.bib"), encoding = "UTF-8", warn = FALSE)
 claves <- sub("^@[[:alpha:]]+\\{([^,]+),.*$", "\\1", grep("^@[[:alpha:]]+\\{", bib, value = TRUE))
 rotas <- setdiff(citas, claves)
 check(length(rotas) == 0, paste("citas sin entrada en references.bib:", paste(rotas, collapse = ", ")))

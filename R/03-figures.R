@@ -76,10 +76,3 @@ plot_correlations <- function(effects) {
     ) +
     theme_review()
 }
-
-#' Save a figure at a size that matches the article column.
-save_figure <- function(plot, filename, width = 8, height = 6, dpi = 320) {
-  path <- project_path(PATHS$figures, filename)
-  ggplot2::ggsave(path, plot, width = width, height = height, dpi = dpi)
-  invisible(path)
-}

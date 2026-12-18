@@ -4,7 +4,7 @@ Revisión crítica sobre la interpretación simpática de la variabilidad de la 
 
 **Tesis.** En reposo la influencia simpática sobre el intervalo RR reside en el primer momento de la serie, su nivel, y no en el segundo, su dispersión. Como todo índice de HRV es invariante a la locación, el error no es de interpretación de bandas sino de especificación del modelo.
 
-El artículo se escribe en inglés y vive completo en `paper.qmd`.
+El artículo se escribe en inglés y vive completo en `manuscript/paper.qmd`.
 
 ## Requisitos
 
@@ -27,41 +27,45 @@ Todo se corre desde la raíz del repositorio.
 make all
 ```
 
-Verifica los datos, busca datos personales en los archivos versionados, y renderiza el artículo en HTML y en Word en `_output/html/` y `_output/word/`. `make help` lista todos los objetivos:
+Verifica los datos, busca datos personales en los archivos versionados, y renderiza el artículo en HTML y en Word en `docs/html/` y `docs/word/`. `make help` lista todos los objetivos:
 
 | Para hacer esto | Corre | Salida |
 |---|---|---|
 | Revisar las tablas de extracción, las citas y los datos personales | `make check` | |
-| Artículo en HTML (texto, tablas, figuras y código) | `make html` | `_output/html/paper.html` |
-| Manuscrito Word para la revista | `make docx` | `_output/word/` |
-| PDF vía LaTeX | `make pdf` | `_output/pdf/` |
+| Artículo en HTML (texto, tablas, figuras y código) | `make html` | `docs/html/paper.html` |
+| Manuscrito Word para la revista | `make docx` | `docs/word/` |
+| PDF vía LaTeX | `make pdf` | `docs/pdf/` |
 | Vista en vivo mientras se edita | `make preview` | |
 | Borrar todo lo regenerable | `make clean` | |
 
-Sin `make`: `Rscript scripts/check-data.R`, `Rscript scripts/check-pii.R` y `quarto render --to html --output-dir _output/html`. Las figuras y `data/derived/` se calculan dentro del artículo al renderizar; `freeze: auto` reutiliza los chunks que no cambiaron.
+Sin `make`: `Rscript R/04-check-data.R`, `Rscript R/05-check-pii.R` y `quarto render manuscript --to html --output-dir ../docs/html`. Las figuras y los derivados de `data/` se calculan dentro del artículo al renderizar; `freeze: auto` reutiliza los chunks que no cambiaron.
 
 ## Estructura
 
+En la raíz hay cinco carpetas, y cada una tiene su propio README.
+
 ```
-├── README.md  LICENSE  Makefile  DESCRIPTION  _quarto.yml
+├── README.md  LICENSE  Makefile  DESCRIPTION
 │
-├── paper.qmd                El artículo completo, en inglés, en un solo archivo
-├── analysis/                Las dos síntesis cuantitativas, material suplementario
-├── R/                       Módulos: setup, carga, tamaños de efecto, figuras
-├── data/raw/                Tablas de extracción. Solo lectura
-├── data/derived/            Salidas calculadas. Regenerables, no se versionan
-├── search/                  Protocolo, consultas literales, bitácora
-├── bib/references.bib       Bibliografía con marcador de verificación
-├── templates/ref.docx       Plantilla de estilos del Word
-├── figures/                 Figuras generadas. No se versionan
-└── scripts/                 Verificación de datos y citas, y de datos personales
+├── R/                       Código numerado: setup, carga, tamaños de efecto,
+│                            figuras y las dos verificaciones
+├── manuscript/              El artículo y todo lo que necesita para renderizarse
+│   ├── paper.qmd            El texto completo, en inglés, en un solo archivo
+│   ├── appendix/            Las dos síntesis cuantitativas, material suplementario
+│   ├── references.bib       Bibliografía con marcador de verificación
+│   ├── templates/           Plantilla de estilos del Word
+│   └── _quarto.yml          Configuración del render
+├── data-raw/                Tablas de extracción. Solo lectura
+│   └── search/              Protocolo, consultas literales, bitácora
+├── data/                    Salidas calculadas. Regenerables, no se versionan
+└── docs/                    Artículo renderizado, una carpeta por formato
 ```
 
-El flujo va en un solo sentido: `data/raw/` → `R/` → `paper.qmd` → `_output/`. Lo que se edita está en `data/raw/`, `R/`, `paper.qmd`, `analysis/` y `bib/`; `_output/`, `figures/` y `data/derived/` se regeneran.
+El flujo va en un solo sentido: `data-raw/` → `R/` → `manuscript/` → `docs/`. Lo que se edita está en `data-raw/`, `R/` y `manuscript/`; `docs/` y `data/` se regeneran.
 
 ## Reglas que sostienen la reproducibilidad
 
-1. **`data/raw/` es de solo lectura.** Ningún script escribe ahí. Una corrección se hace editando el CSV a mano, con la fuente en `source_location`.
+1. **`data-raw/` es de solo lectura.** Ningún script escribe ahí. Una corrección se hace editando el CSV a mano, con la fuente en `source_location`.
 2. **Ninguna cifra se lee de una figura.** Un estudio con valores solo en gráficos va a `unretrieved_studies.csv`.
 3. **Los porcentajes se calculan en el código**, nunca se copian de un artículo que no los enuncia.
 4. **Las banderas son columnas, no filtros.** Una fila problemática se marca y se conserva.
@@ -73,18 +77,18 @@ Trabajo por ramas, una por sección o por tarea:
 
 ```bash
 git checkout -b seccion/discusion
-# editar la sección correspondiente de paper.qmd
+# editar la sección correspondiente de manuscript/paper.qmd
 make preview
 git commit -am "Discusión: confrontar Castiglioni 2025"
 ```
 
-Antes de abrir un pull request, correr `make check`: valida que cada fila de extracción tenga fuente, que toda cita del texto exista en `bib/references.bib` y que ningún archivo versionado tenga datos personales.
+Antes de abrir un pull request, correr `make check`: valida que cada fila de extracción tenga fuente, que toda cita del texto exista en `manuscript/references.bib` y que ningún archivo versionado tenga datos personales.
 
 Si corriges una cifra de una tabla de extracción, indícalo en el mensaje del commit con el DOI y la tabla del artículo original. Esa trazabilidad es el activo del proyecto.
 
 ## Estado
 
-Borrador de trabajo. Lo que falta antes de someter está en `data/raw/unretrieved_studies.csv`, ordenado por prioridad: los cuatro primeros pueden cambiar conclusiones.
+Borrador de trabajo. Lo que falta antes de someter está en `data-raw/unretrieved_studies.csv`, ordenado por prioridad: los cuatro primeros pueden cambiar conclusiones.
 
 ## Licencia
 

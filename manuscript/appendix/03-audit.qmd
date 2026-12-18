@@ -1,0 +1,88 @@
+---
+title: "Supplementary material 3. Search protocol, prevalence audit and unretrieved studies"
+---
+
+This document holds the material withdrawn from the methods and from the sections of the main text on effector kinetics and on the prevalence of the practice. All searches were run on 7 December 2026.
+
+```{r}
+#| label: setup
+source(here::here("R", "00-setup.R"))
+source(here::here("R", "utils.R"))
+source(here::here("R", "01-load-data.R"))
+
+kinetics    <- load_kinetics()
+counts      <- load_prevalence_counts()
+examples    <- load_prevalence_examples()
+unretrieved <- load_unretrieved()
+```
+
+## Design and prespecification
+
+The question was decomposed into four streams of evidence with criteria fixed before searching. Each stream has its own focal question, its own criteria and its own outcome, and each was searched separately so that one combined query would not return shallow results in all four at once.
+
+| Stream | Focal question | Inclusion | Exclusion | Outcome |
+| --- | --- | --- | --- | --- |
+| 1. Blockade and denervation | What fraction of resting RR variance survives blockade? | Beat to beat RR at steady resting state; blockade or denervation; outcome with mean, dispersion and n | No pre and post measurement; mean rate only; reviews without primary data | Mean and SD before and after, by band and intervention |
+| 2. Concurrent validity | Do resting indices correlate with direct measures, and how does that compare with baroreflex gain? | Humans; resting HRV; simultaneous reference (MSNA, spillover, PET, MIBG, PEP) or baroreflex gain | Non simultaneous measures; Holter without a steady segment | Coefficient, n and reference measure |
+| 3. Effector kinetics | What is the frequency response of the sinoatrial node to each input? | Transfer functions from nerve stimulation; biophysical models; molecular mechanism | Studies without dynamic characterisation | Corner frequency, delay, time constants |
+| 4. Prevalence audit | Is the resting sympathetic interpretation still current in 2020 to 2026? | Empirical work from 2020 to 2026 with resting HRV and an explicit sympathetic interpretation | Twenty four hour recordings without a steady segment | Index, interpretation, field, journal |
+
+A fifth search was added to the four, an adversarial novelty check, designed explicitly to refute the claim that the identifiability argument has not been formulated before. Its fifty one literal queries, and the full protocol with the inclusion and exclusion criteria of each stream, are distributed with the data of this review.
+
+## Sinoatrial node kinetics
+
+```{r}
+#| label: tbl-kinetics
+#| tbl-cap: "Parameters of the frequency response of the sinoatrial node, with the source in which each figure was verified and its verification status."
+knitr::kable(kinetics)
+```
+
+Two traceability warnings are needed. The first is that the figure of 0.15 Hz which circulates as the sympathetic corner is in fact the vagal corner, while the sympathetic one is an order of magnitude lower. The second is that the only numerical values of corner frequency, damping and delay published by the transfer function review belong to the peripheral arc in the rat and not to heart rate control, so they should not be cited as the sympathetic corner of the sinoatrial node.
+
+## Prevalence counts
+
+All queries were run in the PubMed web interface. They are raw counts of search results rather than screened records, and therefore a floor and not a prevalence.
+
+```{r}
+#| label: tbl-prevalence-counts
+#| tbl-cap: "Literal queries and annual counts."
+knitr::kable(counts[, .(query, filter, year, annual_count)])
+```
+
+```{r}
+#| label: tbl-prevalence-fraction
+#| tbl-cap: "Fraction of the field that mentions the sympathetic inference in title or abstract."
+num <- counts[query %like% "sympathetic activity" & query %like% "heart rate variability",
+              .(year, numerator = annual_count)]
+den <- counts[query == '"heart rate variability"[tiab]', .(year, denominator = annual_count)]
+frac <- merge(num, den, by = "year")
+frac[, percentage := round(100 * numerator / denominator, 1)]
+knitr::kable(frac)
+```
+
+```{r}
+#| label: tbl-prevalence-examples
+#| tbl-cap: "Verified articles whose digital object identifier was checked on the article page."
+knitr::kable(examples[, .(study, year, journal, field, index, recording_condition)])
+```
+
+## Unretrieved studies
+
+Each row is a missing cell of the dataset. A reader with institutional access can fill it and recompute the syntheses without redoing the search.
+
+```{r}
+#| label: tbl-unretrieved
+#| tbl-cap: "Unretrieved studies, their digital object identifier, what is missing and the priority."
+knitr::kable(unretrieved[order(factor(priority, levels = c("highest", "high", "medium", "low")))])
+```
+
+## Unreachable domains
+
+Blocked by the search environment were the programmatic interfaces of Europe PMC, NCBI E-utilities, Semantic Scholar and arXiv, together with the domains of the American Physiological Society, the American Heart Association journals, ScienceDirect, part of Wiley and Oxford University Press. Blocked by the site itself were the search interfaces of Semantic Scholar, CORE, Europe PMC and bioRxiv, and the individual article pages of PubMed.
+
+## Computing environment
+
+```{r}
+#| label: session-info
+sessionInfo()
+```

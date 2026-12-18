@@ -1,4 +1,8 @@
-# Quantitative synthesis of concurrent validity {#sec-correlation-synthesis}
+---
+title: "Supplementary material 2. Concurrent validity, extraction and effect sizes"
+---
+
+This document holds the material withdrawn from the section of the main text on concurrent validity against direct measures. It gives the coefficients as each article reports them, their transformation, the counting of independent units, and the rows for which no coefficient exists.
 
 ```{r}
 #| label: setup
@@ -9,6 +13,17 @@ source(here::here("R", "02-effect-sizes.R"))
 
 corr     <- load_correlations()
 corr_eff <- compute_correlation_effects(corr)
+```
+
+## Extraction
+
+```{r}
+#| label: tbl-correlations
+#| tbl-cap: "Reported correlations between HRV indices and reference measures. The cluster column marks rows that are not independent of each other."
+knitr::kable(
+  corr_eff[, .(study, year, n, population, reference_class, hrv_index, r, p,
+               meets_rest_criterion, cluster_id)]
+)
 ```
 
 ## Fisher transformation

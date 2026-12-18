@@ -1,6 +1,8 @@
-# Quantitative synthesis of autonomic blockade {#sec-blockade-synthesis}
+---
+title: "Supplementary material 1. Autonomic blockade, extraction and effect sizes"
+---
 
-This appendix shows the full computation of the effect sizes used in the main text and the reasoning that leads to **not** publishing a pooled estimate. The code is deliberately on view, because the decision not to aggregate is a result rather than an omission.
+This document holds the material withdrawn from the section of the main text on autonomic blockade. It gives the extraction study by study, the full computation of the effect sizes, the reasoning that leads to **not** publishing a pooled estimate, and the risk of bias assessment. The code is deliberately on view, because the decision not to aggregate is a result rather than an omission.
 
 ```{r}
 #| label: setup
@@ -12,6 +14,18 @@ source(here::here("R", "02-effect-sizes.R"))
 blockade <- load_blockade()
 effects  <- compute_blockade_effects(blockade, rho_values = c(0, 0.5))
 ```
+
+## Extraction
+
+```{r}
+#| label: tbl-blockade-raw
+#| tbl-cap: "Extraction from the pharmacological blockade studies at steady resting state. Dispersion is reported exactly as each article publishes it."
+cols <- c("author", "year", "n", "posture", "intervention", "band",
+          "units", "mean_pre", "mean_post", "disp_type", "source_location")
+knitr::kable(effects[stratum == "pharmacological", ..cols])
+```
+
+Three studies in the main text are recorded on a scale of their own, and the code handles each according to the scale stored in its row. Cacioppo et al. [-@cacioppo1994] tabulates power as the natural logarithm of the variance rather than in ms², so on that scale the effect size is a difference of means and not a ratio, its variance is exact, and there is no delta method to correct. Its figures were read from the text layer of the PDF and are flagged as awaiting comparison against the printed copy. Castiglioni et al. [-@castiglioni2011] and Cysarz et al. [-@cysarz2015] publish medians, so a ratio of medians is kept as description and no variance is computed from it.
 
 ## Effect sizes
 
@@ -88,3 +102,24 @@ ggplot(long, aes(x = variance, y = label, colour = assumption)) +
   labs(x = "Variance of the lnRR", colour = NULL) +
   theme_review()
 ```
+
+## Comparisons where the delta method is unreliable
+
+```{r}
+#| label: tbl-blockade-flags
+#| tbl-cap: "Comparisons where the delta method is unreliable, either through zero dispersion or through a post blockade mean too close to zero."
+knitr::kable(
+  effects[delta_unreliable == TRUE & stratum == "pharmacological",
+          .(author, band, intervention, mean_post, disp_post, flag)]
+)
+```
+
+## Risk of bias
+
+```{r}
+#| label: tbl-rob
+#| tbl-cap: "Risk of bias across five prespecified domains."
+knitr::kable(load_risk_of_bias())
+```
+
+The five domains were chosen because they can reverse the conclusion and not because a generic tool happens to list them. The main text states what the assessment found.

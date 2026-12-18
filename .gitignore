@@ -12,10 +12,10 @@ _freeze/
 *_files/
 
 # Quarto renders here (html, docx, pdf); regenerated with `make`
-_output/
+docs/html/
+docs/word/
+docs/pdf/
 
-# generated outputs: regenerated from data/raw/ by the code
-figures/*
-!figures/.gitkeep
-data/derived/*
-!data/derived/.gitkeep
+# generated outputs: regenerated from data-raw/ by the code
+data/*
+!data/README.md
