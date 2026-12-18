@@ -40,4 +40,4 @@ Tres predicciones distinguen empíricamente ambas lecturas, y las tres son contr
 
 ## Alcance de lo que aquí se afirma
 
-La proposición está enunciada, no demostrada. Su prueba formal exige fijar el modelo de observación, el régimen asintótico y una definición operativa del piso de ruido del proceso, y la conclusión depende de forma crítica del valor de la frecuencia de corte simpática, que esta revisión no pudo verificar en su fuente primaria.
+La proposición está enunciada, no demostrada. Su prueba formal exige fijar el modelo de observación, el régimen asintótico y una definición operativa del piso de ruido del proceso, y la conclusión depende de forma crítica de la frecuencia de corte simpática. La fuente primaria confirma que esa esquina está muy por debajo de la vagal, que es la separación que el argumento necesita, pero los intervalos numéricos siguen leídos de una fuente secundaria (@sec-cinetica).

@@ -73,3 +73,22 @@ lo que falta acotado a esas dos cifras.
 También se revisó la tesis doctoral de Berger (MIT, 1987), accesible en texto
 completo, pero la copia disponible no incluye el capítulo de resultados de las
 funciones de transferencia, de modo que no sirve para cotejar los intervalos.
+
+### Método de Cacioppo 1994, leído para el riesgo de sesgo
+
+Participaron 13 mujeres jóvenes sanas, estudiantes de pregrado, de 22,5 años de
+media (EEM 0,8); dos abandonaron por efectos adversos de la atropina y una tuvo
+problemas técnicos, de modo que completaron 10, que es la n de la extracción. El
+orden de los días de fármaco se contrabalanceó entre días y sujetas. La
+respiración se midió con respirómetro de galga, sin pautarla. El periodo
+cardíaco intrínseco se derivó de la condición de bloqueo doble. Cada postura,
+sentada y de pie, se registró tres minutos tras medio minuto de acomodación.
+
+Dos consecuencias. La primera: el método confirma por su cuenta que la Tabla 2
+contrasta un registro sentado de tres minutos con uno de pie, que es lo que
+sostiene la extracción de la columna de sentado; lo que sigue descansando en el
+orden de las filas es cuál de las dos columnas es cuál. La segunda: la muestra
+es íntegramente femenina, así que la afirmación del capítulo de agenda de que
+"casi no hay mujeres" era falsa y se corrigió. El vacío real es que ningún
+estudio compara los dos sexos dentro de una misma muestra, y que la composición
+por sexo de los demás estudios no se extrajo.

@@ -6,9 +6,9 @@ La misma asimetría cinética que destruye la identificabilidad en el reposo est
 
 | Ruta | Restricción externa | Qué identifica | Vacío principal |
 | --- | --- | --- | --- |
-| Bloqueo farmacológico con determinación de frecuencia intrínseca | Anula una rama y fija $f_0$ bajo bloqueo doble | Descomposición del nivel en sus tres términos | Ningún estudio con desenlace espectral en adultos mayores; casi sin mujeres |
+| Bloqueo farmacológico con determinación de frecuencia intrínseca | Anula una rama y fija $f_0$ bajo bloqueo doble | Descomposición del nivel en sus tres términos | Ningún estudio con desenlace espectral en adultos mayores; ninguna muestra compara los dos sexos |
 | Protocolo no estacionario reposo–ejercicio–recuperación | Perturbación de inicio y fin conocidos, ramas separables por constante de tiempo | Trayectoria de la entrada simpática sin bloqueo | No existen estudios de bloqueo que traten la transición como proceso no estacionario |
-| Modelado conjunto del nivel con tono vagal y frecuencia intrínseca | Priores informados por la literatura de bloqueo | Estimación con incertidumbre declarada | Los priores disponibles provienen de varones jóvenes supinos |
+| Modelado conjunto del nivel con tono vagal y frecuencia intrínseca | Priores informados por la literatura de bloqueo | Estimación con incertidumbre declarada | Los priores disponibles provienen de muestras jóvenes, supinas o sentadas |
 
 Las tres comparten un requisito que la práctica corriente omite: **informar la media del intervalo RR junto a cualquier índice de variabilidad**, porque es el único estadístico de uso rutinario que no es ciego al parámetro de interés.
 
@@ -17,7 +17,7 @@ Las tres comparten un requisito que la práctica corriente omite: **informar la 
 Cuatro vacíos documentados en esta revisión son, cada uno, un estudio publicable.
 
 1. Ningún estudio midió simultáneamente periodo preeyectivo, HRV y una medida directa de actividad simpática en humanos.
-2. Ningún estudio de bloqueo autonómico con desenlace espectral se realizó en cohortes de edad avanzada, y casi no hay mujeres.
+2. Ningún estudio de bloqueo autonómico con desenlace espectral se realizó en cohortes de edad avanzada, y ninguno comparó los dos sexos dentro de una misma muestra. La serie de Cacioppo et al. [-@cacioppo1994] es íntegramente de mujeres jóvenes; del resto, la composición por sexo no se extrajo y queda por verificar estudio por estudio.
 3. Nadie caracterizó de qué está hecho el residuo que sobrevive al bloqueo completo, ni estimó el piso de ruido instrumental.
 4. La no aditividad entre ramas —el antagonismo acentuado— nunca se cuantificó en términos de potencia espectral.
 

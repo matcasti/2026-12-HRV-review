@@ -6,7 +6,7 @@
 
 **Sesgo de tabulación en la síntesis cuantitativa.** La regla de no estimar valores desde figuras es correcta para la integridad del dato, pero introduce un sesgo: los modelos descansan sobre los estudios que *tabularon* sus valores, no sobre los mejores estudios.
 
-**Una cifra central sin verificar.** El valor de la frecuencia de corte simpática, del que depende críticamente el argumento mecánico, se tomó de una fuente secundaria. Si la cifra real fuera un orden de magnitud mayor, la conclusión sobre las bandas LF cambiaría.
+**Una cifra central verificada solo en parte.** La fuente primaria confirma, en su resumen, que la esquina simpática está muy por debajo de la vagal, pero los dos intervalos en Hz se tomaron de una fuente secundaria porque el texto completo está tras muro de pago. Si el valor real fuera un orden de magnitud mayor, la conclusión sobre las bandas LF cambiaría.
 
 **La proposición está enunciada, no demostrada.**
 
