@@ -292,3 +292,56 @@ normalizado se mueve y lo absoluto no.
 
 **Pendiente:** los cinco candidatos restantes (Elstad 2011, Cysarz 2015,
 Akbari 2014, Fazeli 2019, Beckers 2006) siguen tras muro de pago.
+
+## Clemson et al. 2022: la mejor tabla del corpus, y no venía de ninguna lista
+
+**Fecha:** 18 de diciembre de 2026.
+**Cómo apareció:** buscando copias abiertas de Elstad 2011. Entre los resultados
+salió dos veces un artículo de Frontiers in Network Physiology que no estaba en
+ninguna lista previa. Se abrió por curiosidad y resultó ser un estudio de bloqueo.
+
+**Qué es.** Clemson PT, Hoag JB, Cooke WH, Eckberg DL, Stefanovska A. *Beyond the
+baroreflex*. Front Netw Physiol 2022;2:891604, doi 10.3389/fnetp.2022.891604.
+Acceso abierto. Siete voluntarios sanos (seis varones), 29,4 ± 2,3 años, salino,
+atropina 0,04 mg/kg iv, propranolol 0,2 mg/kg iv y bloqueo doble; cinco minutos
+de respiración espontánea y cinco de respiración pautada a 15 por minuto.
+
+**Lo que trae la tabla 1** (medianas con percentiles 75 y 25, respiración
+espontánea), potencia total del intervalo RR en ms²:
+
+| Condición | Mediana |
+| --- | --- |
+| Salino 1 | 2153 |
+| Salino 2 (otro día) | 2241 |
+| Atropina | 14 |
+| Propranolol | 4647 |
+| Bloqueo doble | 11 |
+
+Es decir: −99,3 % bajo atropina, **+115,8 % bajo propranolol**, −99,5 % bajo
+bloqueo doble, y +4,1 % entre los dos controles con salino. El segundo control es
+lo que vuelve interpretable al primero: la medición es estable entre días, así
+que el aumento bajo propranolol no es deriva. Y el bloqueo doble en 11 ms² frente
+a la atropina sola en 14 dice que, una vez retirado el vago, retirar también el
+simpático ya no cambia nada.
+
+**Extraído:** cuatro filas `CLE22-*`, `center = median`, `disp_type = IQR` con el
+ancho de los percentiles. No cambia k, porque los filtros `center == "mean"` lo
+excluyen del recuento. Fila de riesgo de sesgo agregada.
+
+**Límites declarados en el capítulo 3:** con n = 7 y estadística de medianas el
+artículo marca como significativas solo la diferencia entre atropina y
+propranolol y la del bloqueo doble frente al salino, no la caída ni el aumento
+por separado; y publica potencia total, sin descomponer en bandas. La postura no
+se declara en el artículo, así que la fila lleva `posture = not_reported`.
+
+**Lo que esto cambia.** El resumen decía que el betabloqueo aumenta la potencia
+"hasta un 77 %"; ahora añade que en un estudio con medianas el propranolol la
+duplica. Y el capítulo 10 ya no puede decir que los once candidatos de Maki
+sigan todos sin recuperar: uno extraído, tres leídos y cerrados, dos sin potencia
+espectral, cinco tras muro de pago.
+
+**Nota sobre muros de pago.** Entre los resultados de Elstad 2011 apareció una
+copia del PDF subida al sitio de un laboratorio. No se descargó: rodear el muro
+de pago por una copia de terceros no corresponde. Los cinco que quedan son los
+que Matías puede bajar por la biblioteca de la UMAG, como hizo con los dos
+anteriores.
