@@ -64,4 +64,8 @@ Se intentó refutar la afirmación de que no existe ningún estudio humano con p
 
 ## Lo que podría cambiar estas conclusiones
 
-Tres artículos quedaron tras dominios inaccesibles y son el mayor riesgo de sesgo de este apartado. El primero es el más serio: Tygesen et al. (2001), cuyo título afirma que la HRV **sí** correlaciona con el spillover de noradrenalina cardíaca y que no tiene resumen disponible. Le siguen Kienzle et al. (1992) y Baumert et al. (2009). Ninguna conclusión de esta sección debe publicarse sin haberlos leído.
+Tres artículos quedaron tras dominios inaccesibles. De los tres, uno ya no es un riesgo y dos lo siguen siendo.
+
+**Baumert et al. [-@baumert2009] se localizó en resumen y apoya la conclusión en lugar de amenazarla.** En 27 sujetos —ocho sanos, doce con depresión y siete con trastorno de pánico— no hay diferencias entre grupos ni en HRV ni en spillover cardíaco de noradrenalina, y **los índices estándar no correlacionan con el spillover**. Solo dos medidas de dinámica simbólica muestran asociación, y en el límite de la significación: $r = -0{,}37$ con $p = 0{,}05$ y $r = 0{,}34$ con $p = 0{,}06$. Los propios autores concluyen que la mayoría de los índices de HRV reflejan actividad vagal y no simpática. El texto completo sigue tras muro de pago, de modo que no se conoce la postura del registro ni si las correlaciones se calcularon sobre los 27 sujetos o por grupo.
+
+Los dos que siguen pendientes son Tygesen et al. (2001), el más serio porque su título afirma que la HRV **sí** correlaciona con el spillover de noradrenalina cardíaca y no tiene resumen disponible, y Kienzle et al. (1992), del que tampoco hay resumen. Ninguna conclusión de esta sección debe publicarse sin haber leído esos dos.

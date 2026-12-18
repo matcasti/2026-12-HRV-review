@@ -92,3 +92,22 @@ es íntegramente femenina, así que la afirmación del capítulo de agenda de qu
 "casi no hay mujeres" era falsa y se corrigió. El vacío real es que ningún
 estudio compara los dos sexos dentro de una misma muestra, y que la composición
 por sexo de los demás estudios no se extrajo.
+
+### Los tres artículos que bloqueaban el capítulo de validez concurrente
+
+Baumert et al. 2009 (*Am J Physiol Heart Circ Physiol* 297:H674-H679) se
+localizó en resumen a través del repositorio institucional de SAHMRI. El
+resultado apoya la conclusión del capítulo en lugar de amenazarla: en 27 sujetos
+(8 sanos, 12 con depresión, 7 con trastorno de pánico) no hay diferencias entre
+grupos ni en HRV ni en spillover cardíaco de noradrenalina, y los índices
+estándar no correlacionan con el spillover. Solo dos medidas de dinámica
+simbólica se asocian, y en el límite: r = -0,37 (p = 0,05) y r = 0,34
+(p = 0,06). Los autores concluyen que la mayoría de los índices reflejan
+actividad vagal. Las tres filas entran en la extracción de correlaciones con
+`meets_rest_criterion = UNCLEAR`, porque el resumen no declara la postura, y con
+n = 27 pendiente de confirmar en el texto completo, que sigue tras muro de pago.
+
+Kienzle et al. 1992 (*Am J Cardiol* 69(8):761-767, PMID 1546651) no tiene
+resumen disponible; se confirmó la cita exacta y nada más. Tygesen et al. 2001
+sigue igual: sin resumen y tras el muro de pago de Elsevier. Esos dos siguen
+siendo el riesgo de sesgo del capítulo.

@@ -27,3 +27,6 @@ PAG97-MSNA,Pagani et al.,1997,8,healthy,MSNA spectral,sympathetic_direct,LFnu,NA
 DEB10-MSNA,DeBeck et al.,2010,12,healthy,MSNA,sympathetic_direct,LFnu,NA,NA,FALSE,rest and stressors; ANOVA only,TRUE,debeck,Results,10.1152/ajpregu.00246.2009
 BAR21-SAI,Bari et al.,2021,12,healthy,MSNA,sympathetic_direct,SAI,NA,NA,FALSE,incremental head-up tilt,FALSE,porta_milan,abstract,10.1109/EMBC46164.2021.9630873
 KIN94-SPILL,Kingwell et al.,1994,NA,mixed clinical and ageing,cardiac NE spillover and MSNA,sympathetic_direct,total and 0.1 Hz power,NA,NA,FALSE,rest,TRUE,kingwell,not retrieved,10.1161/01.cir.90.1.234
+BAU09-STANDARD,Baumert et al.,2009,27,"depression, panic disorder and healthy",cardiac noradrenaline spillover,sympathetic_direct,standard time and frequency domain indices,NA,NA,FALSE,not stated,UNCLEAR,baumert,abstract,10.1152/ajpheart.00236.2009
+BAU09-SYM-2LV,Baumert et al.,2009,27,"depression, panic disorder and healthy",cardiac noradrenaline spillover,sympathetic_direct,symbolic dynamics 2LV,-0.37,0.05,TRUE,not stated,UNCLEAR,baumert,abstract,10.1152/ajpheart.00236.2009
+BAU09-SYM-0V,Baumert et al.,2009,27,"depression, panic disorder and healthy",cardiac noradrenaline spillover,sympathetic_direct,symbolic dynamics 0V,0.34,0.06,TRUE,not stated,UNCLEAR,baumert,abstract,10.1152/ajpheart.00236.2009
