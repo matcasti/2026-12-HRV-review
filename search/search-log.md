@@ -345,3 +345,40 @@ copia del PDF subida al sitio de un laboratorio. No se descargó: rodear el muro
 de pago por una copia de terceros no corresponde. Los cinco que quedan son los
 que Matías puede bajar por la biblioteca de la UMAG, como hizo con los dos
 anteriores.
+
+## Las citas que faltaban en el capítulo 4
+
+**Fecha:** 18 de diciembre de 2026.
+**Qué se encontró.** El capítulo 4 nombraba cinco estudios en prosa —Sayegh,
+Moak, Rahman, Notarius y Goldstein— sin citarlos; solo Baumert llevaba cita. Son
+afirmaciones verificables que un revisor pediría referenciadas. Cuatro ya tenían
+clave en la bibliografía y ahora la usan. Moak 2007 no la tenía: se verificó en
+PMC2204059 y se agregó (Heart Rhythm 2007;4(12):1523-1529,
+doi 10.1016/j.hrthm.2007.07.019, PMID 17997358).
+
+Los otros siete estudios del brazo de correlación (Asghar, Bari, DeBeck,
+Kingwell, Marchi, Pagani, Valenza) aparecen solo en la tabla de extracción, que
+lleva sus DOI, y no se nombran en prosa, así que no necesitan clave.
+
+## Un hallazgo fuerte que todavía no se puede citar
+
+**Fecha:** 18 de diciembre de 2026.
+**Qué es.** "Heart rate variability and muscle sympathetic nerve activity
+response to acute stress: the effect of breathing", Am J Physiol Regul Integr
+Comp Physiol, doi 10.1152/ajpregu.00246.2009, PMID 20410469, PMC5017870. Doce
+varones sanos en semisupino, con MSNA del peroneo y ECG registrados en continuo.
+
+**El dato.** En reposo, controlar la respiración **bajó la potencia LF** (en ms²
+y en unidades normalizadas, p = 0,01 y p = 0,04) mientras **la MSNA no cambió**.
+Mismos sujetos, mismo registro, al mismo tiempo. Es una disociación directa: el
+índice se mueve con la respiración y el tráfico simpático real no. No reporta
+correlaciones en reposo, así que no aporta una fila al brazo de correlación, pero
+el contraste vale para el capítulo 4.
+
+**Por qué no está en el texto todavía.** No se pudo verificar la lista de autores.
+La página del editor rechazó la descarga, PubMed devuelve una página vacía a
+través de WebFetch, y la copia de PMC a la que se llega no trae portada ni
+sección de autores; solo el agradecimiento (Hubenig, Hartley) y la nota de
+financiamiento (M. K. Stickland). El proyecto no inventa referencias, así que el
+hallazgo queda registrado aquí y entra al capítulo 4 cuando alguien con acceso a
+la biblioteca confirme los autores. El DOI y el PMID ya están.
