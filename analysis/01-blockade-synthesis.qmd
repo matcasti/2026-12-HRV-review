@@ -32,6 +32,8 @@ knitr::kable(
 
 La corrección de segundo orden y la varianza divergen de forma visible en las filas donde la media posterior se aproxima a cero. Eso no es un defecto del cálculo: es la señal de que el estimador no es apropiado en ese régimen.
 
+En las filas de Cacioppo et al. [-@cacioppo1994] las columnas `lnrr` y `lnrr_corr` coinciden, y `delta_unreliable` es `FALSE` por construcción. El artículo publica la potencia como logaritmo natural de la varianza, de modo que el lnRR es una diferencia de medias y no una razón: es exacto, su varianza también lo es, y no hay método delta que corregir.
+
 ## Por qué k decide
 
 ```{r}
@@ -58,7 +60,8 @@ Se deja deliberadamente sin ejecutar. Con `metafor` instalado, un `rma(yi = lnrr
 #| eval: false
 # Ejemplo de lo que NO se reporta en el manuscrito.
 library(metafor)
-musc <- effects[intervention == "muscarinic" & delta_unreliable == FALSE]
+musc <- effects[intervention == "muscarinic" & stratum == "pharmacological" &
+                  delta_unreliable == FALSE]
 rma(yi = musc$lnrr, vi = musc$var_lnrr_rho0, method = "REML", test = "knha")
 ```
 
@@ -67,7 +70,8 @@ rma(yi = musc$lnrr, vi = musc$var_lnrr_rho0, method = "REML", test = "knha")
 ```{r}
 #| label: fig-rho-sensitivity
 #| fig-cap: "Varianza del lnRR bajo rho = 0 y rho = 0,5. La diferencia marca cuánto depende cualquier modelo del supuesto que ningún estudio reporta."
-musc <- effects[intervention == "muscarinic" & delta_unreliable == FALSE]
+musc <- effects[intervention == "muscarinic" & stratum == "pharmacological" &
+                  delta_unreliable == FALSE]
 long <- data.table::melt(
   musc[, .(label = paste(sub(" et al.", "", author), band), var_lnrr_rho0, var_lnrr_rho05)],
   id.vars = "label", variable.name = "supuesto", value.name = "varianza"

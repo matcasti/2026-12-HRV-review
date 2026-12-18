@@ -36,7 +36,7 @@ plot_blockade_ratios <- function(effects) {
     labs(
       title = "El bloqueo muscarinico divide la potencia por cien o mas; el betabloqueo la aumenta",
       subtitle = "Razon entre la potencia espectral del RR despues y antes del bloqueo, escala logaritmica",
-      caption = "Sin intervalos de confianza: las medias tras el bloqueo se acercan a cero y su varianza no es fiable.",
+      caption = "Sin intervalos de confianza: en casi todas las filas la media tras el bloqueo se acerca a cero y su varianza no es fiable.",
       x = NULL
     ) +
     theme_review()

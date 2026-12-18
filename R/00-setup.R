@@ -6,6 +6,19 @@ suppressPackageStartupMessages({
   library(ggplot2)
 })
 
+# El texto lleva tildes, y en una sesion con locale C knitr escapa los acentos
+# de los titulos de tabla a <U+00F3> y similares. Donde haya un locale UTF-8
+# disponible se fija; donde no, se avisa en lugar de renderizar texto roto.
+if (!isTRUE(l10n_info()[["UTF-8"]])) {
+  for (loc in c("C.UTF-8", "C.utf8", "en_US.UTF-8", "es_CL.UTF-8")) {
+    if (suppressWarnings(Sys.setlocale("LC_CTYPE", loc)) != "") break
+  }
+  if (!isTRUE(l10n_info()[["UTF-8"]])) {
+    warning("Locale sin UTF-8: los acentos de los titulos de tabla saldran escapados.",
+            call. = FALSE)
+  }
+}
+
 PATHS <- list(
   raw     = file.path("data", "raw"),
   derived = file.path("data", "derived"),
