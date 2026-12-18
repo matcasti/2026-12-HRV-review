@@ -217,3 +217,37 @@ denominador la atropina destruye.
 
 **Queda para él:** nada de estos dos. Los nueve candidatos restantes de la lista
 de Maki siguen sin recuperar.
+
+## Miyabara et al. 2017: leído completo, cerrado por la misma razón que Bolea
+
+**Fecha:** 18 de diciembre de 2026.
+**Por qué:** su fila decía "open access but reports no spectral power", pero el
+resumen anunciaba que "se seleccionó el componente VLF", así que la fila y el
+resumen se contradecían. Valía la pena abrirlo.
+
+**Qué tiene.** Cinco bloqueos en ratas Sprague-Dawley despiertas y sin
+restricción, seis por grupo, con catéter en vena femoral: metilatropina
+0,5 mg/kg, metoprolol 1 mg/kg, la combinación, prazosina 1 mg/kg y hexametonio
+10 mg/kg. Treinta minutos de basal y sesenta de seguimiento hasta el pico del
+efecto. Mide índices clásicos (meanNN, cvNN, RMSSD, VLF, LF, HF) y de dinámica
+simbólica (FWSHANNON, POLVAR3).
+
+**Por qué no es extraíble.** Su tabla 1 solo define los parámetros y sus
+unidades. Su tabla 2 publica direcciones de cambio con símbolos (++, +, 0, −,
+−−), no cifras. Los valores están en la figura 2. Misma situación que Bolea:
+leído completo, cerrado para los datos. Fila actualizada a `priority = closed`.
+
+**Lo que sí aporta, y va al capítulo 8.** La potencia VLF cae bajo los cinco
+bloqueos —muscarínico, β1, ambos, α1 y ganglionar— y el texto lo dice cinco
+veces por separado, una por fármaco, además de la tabla. Un índice de
+variabilidad que baja se retire la rama que se retire no está indexando una
+rama. El patrón reaparece así en otra especie y en índices no lineales, que es
+justo lo que el argumento de invariancia a la locación predice.
+
+**Cuidado con este artículo.** Tiene contradicciones internas: el texto dice que
+el metoprolol no alteró significativamente la FC media mientras la tabla y la
+discusión dicen que la bajó; dice que la prazosina bajó la FC mientras la
+discusión dice que la subió; y describe POLVAR3 como "fuertemente disminuido"
+bajo el bloqueo doble mientras la tabla lo marca como aumento. Por eso el
+capítulo se apoya solo en la VLF, que viene corroborada por separado, y declara
+la contradicción en vez de ignorarla.
