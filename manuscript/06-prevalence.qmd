@@ -30,9 +30,17 @@ den <- counts[query == '"heart rate variability"[tiab]', .(year, denominador = a
 frac <- merge(num, den, by = "year")
 frac[, porcentaje := round(100 * numerador / denominador, 1)]
 knitr::kable(frac)
+
+# Cifras citadas en el texto, tomadas de los datos para que no queden desfasadas.
+simp     <- counts[query %like% "sympathetic activity" & query %like% "heart rate variability"]
+simp_max <- simp[which.max(annual_count)]
+simp_win <- unique(simp$filter)
+svb      <- counts[query %like% "sympathovagal balance"]
 ```
 
-En términos absolutos no cae: las 91 publicaciones de 2025 superan el máximo previo de la serie. La corrección relativa de alrededor de un punto porcentual en tres años es, en la práctica, estancamiento.
+En términos absolutos no cae: el máximo de la serie contada son las `r simp_max$annual_count` publicaciones de `r simp_max$year`. Conviene leer esa cifra con su ventana: esta consulta solo se contó para `r simp_win`, de modo que es el máximo de tres años y no de toda la serie histórica. La corrección relativa, de alrededor de un punto porcentual en esos tres años, es en la práctica estancamiento.
+
+La consulta que sí cubre los siete años da un matiz que conviene declarar antes de que lo haga un revisor: *sympathovagal balance* en título o resumen cae de `r svb[year == min(year), annual_count]` en `r svb[, min(year)]` a `r svb[year == max(year), annual_count]` en `r svb[, max(year)]`. Es decir, el término retrocede mientras la inferencia simpática sobre la HRV no lo hace. Las dos cosas son compatibles: lo que decae es el rótulo más desacreditado, no el supuesto que lo sostiene.
 
 Tres salvedades que impiden leer estas cifras como prevalencia real, todas en la misma dirección —**subestiman**—. La inferencia simpática suele declararse en métodos o discusión y no en el resumen, donde el campo `[tiab]` no alcanza. Las consultas no capturan variantes como *sympathetic predominance* o los índices comerciales de estrés. Y el denominador incluye toda la literatura de HRV, también la que no mide reposo.
 
