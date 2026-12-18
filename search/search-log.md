@@ -251,3 +251,44 @@ discusión dice que la subió; y describe POLVAR3 como "fuertemente disminuido"
 bajo el bloqueo doble mientras la tabla lo marca como aumento. Por eso el
 capítulo se apoya solo en la VLF, que viene corroborada por separado, y declara
 la contradicción en vez de ignorarla.
+
+## Silva et al. 2009: la referencia que faltaba, y está en acceso abierto
+
+**Fecha:** 18 de diciembre de 2026.
+**Por qué:** era el único candidato de la lista de Maki sin revista ni DOI en
+`unretrieved_studies.csv`. La referencia no se había podido casar con la lista
+del review.
+
+**Qué es.** Silva GJJ, Ushizima MR, Lessa PS, Cardoso L, Drager LF, Atala MM,
+Consolim-Colombo FM, Lopes HF, Cestari IA, Krieger JE, Krieger EM. *Critical
+analysis of autoregressive and fast Fourier transform markers of cardiovascular
+variability in rats and humans*. Braz J Med Biol Res 2009;42(4):386-396,
+doi 10.1590/S0100-879X2009000400012, PMID 19330268. **En SciELO, acceso
+abierto**, no tras muro de pago: la fila estaba mal clasificada.
+
+**Cómo se encontró.** Buscando el protocolo (metilatropina más propranolol en
+rata) en vez del apellido. El identificador S0100-879X2009000400012 que salió en
+los resultados fijó revista, año y número, y una segunda búsqueda acotada a
+scielo.br dio el artículo.
+
+**Por qué no es extraíble.** Sus tablas 3 y 5 están publicadas como imagen, así
+que las cifras por banda no se pueden leer como texto. El texto sí da los
+contrastes. Fila cerrada con `blocked_by = "tables published as images; the
+paper was read"`.
+
+**Lo que aporta, y va a los capítulos 3 y 12.** En ratas Wistar despiertas, ocho
+por grupo: la potencia **absoluta** de LF y HF no cambió bajo metilatropina ni
+bajo propranolol (p = 0,363 y p = 0,150, por AR y por FFT), aunque la
+metilatropina sí acortó el intervalo de pulso. La **HF normalizada**, en cambio,
+aumentó bajo propranolol (p < 0,001) y cayó bajo metilatropina, y el LF/HF subió
+tras la metilatropina por FFT mientras quedaba inalterado por AR. Los autores
+cifran en 43 % el desacuerdo global entre ambos métodos.
+
+Es el único caso del corpus en que la potencia absoluta no cae bajo bloqueo
+muscarínico, así que corre en contra del capítulo 3 y queda declarado en el 12;
+con n = 8 el estudio tiene poca potencia para detectar la supresión. Y a la vez
+es el apoyo más limpio al argumento del cociente: en el mismo registro, lo
+normalizado se mueve y lo absoluto no.
+
+**Pendiente:** los cinco candidatos restantes (Elstad 2011, Cysarz 2015,
+Akbari 2014, Fazeli 2019, Beckers 2006) siguen tras muro de pago.
