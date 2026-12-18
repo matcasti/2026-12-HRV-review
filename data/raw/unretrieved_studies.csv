@@ -18,12 +18,8 @@ Craft and Schwartz,1995,Am J Physiol,PMID 7733345,all data; age and intrinsic he
 Warren et al.,1997,Am J Physiol,PMID 9277531,all data,low,APS
 Bernardi et al.,1990,Cardiovasc Res,PMID 2097063,all data,low,Oxford University Press
 Bolea et al.,2014,Annu Int Conf IEEE Eng Med Biol Soc 2014:3252,10.1109/embc.2014.6944316,"resting LF and HF power under blockade; the paper was read in full and its only table compares pure parasympathetic against pure sympathetic conditions, while the control versus blockade values appear in a figure only",closed,figures only; the paper was read
-Elstad et al.,2011,J Hypertens 29:1327,10.1097/HJH.0b013e328347a17a,resting LF power under atropine and under atropine plus propranolol; whether absolute power is tabulated,high,publisher
-Cysarz et al.,2015,Physiol Meas 36:643,10.1088/0967-3334/36/4/643,"resting RR, SDNN and LF/HF under high-dose atropine in humans",high,publisher
+Elstad et al.,2011,J Hypertens 29:1327,10.1097/HJH.0b013e328347a17a,"read in full: Table 2 publishes LF power of RR as Wilcoxon medians with 96% confidence interval, and every blockade value rounds to zero, so no ratio is defined; the control value and the design are usable in prose",closed,resolved
 Karmakar et al.,2011,Biomed Eng Online 10:17,10.1186/1475-925x-10-17,resting Poincare SD1 and SD2 under atropine infusion in humans; no spectral power reported,medium,not blocked; open access but reports no spectral power
 Tan et al.,2009,J Physiol 587:3929,10.1113/jphysiol.2009.169219,resting SDNN and DFA under atenolol plus atropine in humans; no spectral power reported,medium,not blocked; open access but reports no spectral power
-Akbari et al.,2014,Clin Auton Res 24:167,10.1007/s10286-014-0247-9,"resting HRV under oxybutynin in humans; normalised units only, so no absolute power for the ratio",low,publisher
-Fazeli et al.,2019,J Pediatr Urol 15:642.e1,10.1016/j.jpurol.2019.08.010,resting HF and total power under oxybutynin in children; paediatric sample outside the adult resting criterion,low,publisher
-Beckers et al.,2006,Clin Exp Pharmacol Physiol 33:431,10.1111/j.1440-1681.2006.04384.x,resting spectral power under atropine and propranolol in rats; would add to the animal stratum only,medium,publisher
 Miyabara et al.,2017,Front Physiol 8:10,10.3389/fphys.2017.00010,"read in full; Table 2 publishes only directions of change (++, +, 0, -, --) and Figure 2 holds the numbers",closed,qualitative table and figures only; the paper was read
 Silva et al.,2009,Braz J Med Biol Res 42:386,10.1590/S0100-879X2009000400012,"read in full on SciELO; Tables 3 and 5 are published as images, so the band values cannot be read as text",closed,tables published as images; the paper was read

@@ -6,6 +6,7 @@ BLOCKADE_GROUP_LABELS <- c(
   ganglionic            = "Bloqueo ganglionar (trimetafan)",
   double                = "Bloqueo doble",
   beta                  = "Bloqueo beta-adrenergico",
+  alpha                 = "Bloqueo alfa-adrenergico (fentolamina)",
   central_sympatholytic = "Simpaticolisis central (clonidina)",
   placebo               = "Placebo"
 )
@@ -22,7 +23,9 @@ plot_blockade_ratios <- function(effects) {
     levels = BLOCKADE_GROUP_LABELS
   )]
   dt[, row_label := paste0(sub(" et al.", "", author), " · ", band,
-                           data.table::fifelse(center == "median", " (mediana)", ""))]
+                           data.table::fifelse(center == "median", " (mediana)", ""),
+                           data.table::fifelse(species == "human", "",
+                                               paste0(" (", species, ")")))]
   dt <- dt[order(group_label, -ratio)]
   dt[, row_label := factor(row_label, levels = unique(row_label))]
 
@@ -38,9 +41,9 @@ plot_blockade_ratios <- function(effects) {
     scale_colour_manual(values = c(`TRUE` = "#2563eb", `FALSE` = "grey60"), guide = "none") +
     facet_grid(group_label ~ ., scales = "free_y", space = "free_y", switch = "y") +
     labs(
-      title = "El bloqueo muscarinico divide la potencia por cien o mas; el betabloqueo la aumenta",
+      title = "El bloqueo muscarinico divide la potencia por cien o mas; en humanos el betabloqueo la aumenta",
       subtitle = "Razon entre la potencia espectral del RR despues y antes del bloqueo, escala logaritmica",
-      caption = "Sin intervalos de confianza: en casi todas las filas la media tras el bloqueo se acerca a cero y su varianza no es fiable. Las filas marcadas (mediana) son razones de medianas y no entran en ninguna estimacion agrupada.",
+      caption = "Sin intervalos de confianza: en casi todas las filas la media tras el bloqueo se acerca a cero y su varianza no es fiable. Las filas marcadas (mediana) son razones de medianas y no entran en ninguna estimacion agrupada. Las filas marcadas con una especie no son humanas y se describen aparte: en la rata el betabloqueo baja la potencia LF.",
       x = NULL
     ) +
     theme_review()

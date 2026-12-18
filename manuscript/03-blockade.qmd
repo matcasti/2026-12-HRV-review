@@ -17,16 +17,23 @@ effects  <- compute_blockade_effects(blockade)
 # las filas de bloqueo tras denervacion se describen aparte. Y solo las filas con
 # media publicada, porque una razon de medianas no es el mismo estimando ni
 # admite varianza; las de mediana se describen en su propio parrafo.
+# Y solo las filas humanas, porque desde la incorporacion del estrato animal
+# farmacologico el subgrupo muscarinico mezclaria especies: promediar una rata
+# con cuatro humanos no estima nada. El estrato animal se describe aparte.
 musc <- effects[intervention == "muscarinic" & stratum == "pharmacological" &
-                  center == "mean"]
+                  center == "mean" & species == "human"]
 musc_lfhf <- musc[band %in% c("LF", "HF"), -100 * (ratio - 1)]
 musc_all  <- musc[outcome == "spectral_power", -100 * (ratio - 1)]
 musc_k    <- uniqueN(musc[, paste(author, year)])
 fmt1 <- function(x) formatC(x, format = "f", digits = 1, decimal.mark = ",")
+fmt0 <- function(x) formatC(round(x), format = "d", big.mark = ".")
+# Cuantas veces se divide la potencia: el inverso de la razon post/pre.
+div_by <- function(id) fmt0(1 / effects[study_id == id, ratio])
+pc <- function(id) fmt1(abs(effects[study_id == id, pct_change]))
 
 # Cifras del bloqueo beta por estudio y banda, para no escribirlas a mano.
 bet <- effects[intervention == "beta" & stratum == "pharmacological" &
-               outcome == "spectral_power"]
+               outcome == "spectral_power" & species == "human"]
 bet_val <- function(autor, banda) fmt1(abs(bet[author %like% autor & band == banda, pct_change]))
 
 # Dominios de riesgo de sesgo que el texto cita, leidos de la tabla.
@@ -58,6 +65,24 @@ Hay un resultado que obliga a matizar, y viene de la rata. Silva et al. [-@silva
 
 Lo que sí se movió en ese mismo experimento dice más. La HF normalizada **aumentó** bajo propranolol (p < 0,001) y cayó bajo metilatropina, y el cociente LF/HF subió tras la metilatropina según la transformada de Fourier mientras quedaba inalterado según el modelo autorregresivo. En los mismos animales y el mismo registro, entonces, la potencia absoluta no se mueve, sus versiones normalizadas sí, y dos maneras legítimas de estimar el espectro dan respuestas opuestas sobre la misma serie. Los autores cifran en 43 % el desacuerdo global entre ambos métodos. Sus tablas están publicadas como imagen, así que el estudio no entra en los datos, pero el patrón es el mismo que en Schiffers: lo que cambia no es la potencia, es el cociente.
 
+El octavo estudio es el que más lejos lleva la supresión. Cysarz, Van Leeuwen, Edelhäuser, Montano, Somers y Porta [-@cysarz2015] reanalizaron el protocolo de atropina de Pagani y Montano en diez jóvenes sanos y tabulan medianas con cuartiles del logaritmo natural de la potencia. Con la dosis alta, 15 µg/kg, la potencia LF queda dividida por `r div_by("CYS15-LF-ATRHIGH")` y la HF por `r div_by("CYS15-HF-ATRHIGH")`, mientras la desviación estándar del RR cae de 61 a 7 ms. Son los cocientes más extremos de todo el corpus y confirman el patrón de los estudios anteriores con una escala distinta y un laboratorio distinto.
+
+El mismo artículo trae un resultado más fino que la supresión total. La dosis baja, 2 µg/kg, es la dosis vagomimética clásica, la que aumenta la salida vagal en lugar de bloquearla, y bajo ella el intervalo RR se alarga como corresponde. En esa condición la potencia LF **baja** un `r pc("CYS15-LF-ATRLOW")` % frente al reposo, de manera estadísticamente significativa, mientras la HF no se mueve (`r pc("CYS15-HF-ATRLOW")` %, sin significación) y la desviación estándar tampoco. Si la banda LF indexara actividad simpática, aumentar el tono vagal no tendría por qué reducirla; si refleja la vía vagal operando sobre el nodo sinusal, el resultado es el esperado. Los autores no interpretan el dato en esta clave y aquí no se le pide más peso que el de una señal coherente con el resto del capítulo.
+
+El noveno estudio pone el suelo. Elstad, Walløe, Chon y Toska [-@elstad2011] midieron en diez sujetos sanos en supino la potencia LF del intervalo RR antes y después de administrar propranolol y luego atropina. En reposo la mediana es de 21 unidades de 10^-4^ s^2^, con intervalo de confianza de 9 a 42; tras el bloqueo doble es de 0, con intervalo de 0 a 0. No es una caída grande, es la desaparición de la cantidad a la precisión con que el artículo la publica, de modo que no hay razón que calcular y el estudio queda fuera de los datos extraídos. El valor es doblemente informativo porque el objetivo del trabajo no era el espectro del RR sino la relación entre las oscilaciones de presión, gasto cardíaco y resistencia periférica, y los autores concluyen que las fluctuaciones de la frecuencia cardíaca no amortiguan de manera eficiente las de la presión arterial en reposo supino.
+
+## La rata no reproduce la asimetría
+
+Beckers, Verheyden, Ramaekers, Swynghedauw y Aubert [-@beckers2006] administraron tres bloqueos distintos a ratas Wistar macho y tabulan medias con desviación estándar de la potencia absoluta en ms^2^, un nivel de detalle que casi ningún estudio humano alcanza. El bloqueo colinérgico con atropina se comporta como en el humano: la potencia LF queda dividida por `r div_by("BEC06-LF-ATR")`, la HF por `r div_by("BEC06-HF-ATR")` y la potencia total por `r div_by("BEC06-TOT-ATR")`. El bloqueo beta-adrenérgico con propranolol, en cambio, **reduce** la potencia LF un `r pc("BEC06-LF-PROP")` % de manera significativa, exactamente al revés de lo que ocurre en los estudios humanos, aunque la HF sube un `r pc("BEC06-HF-PROP")` % sin alcanzar significación. El bloqueo alfa con fentolamina colapsa todas las bandas, pero baja la presión arterial y acorta el intervalo RR de 160 a 127 ms, de modo que el efecto no se puede separar de la taquicardia refleja.
+
+Ese resultado es la objeción más seria que el corpus animal opone al argumento, y conviene tomarla en serio antes de acotarla. La acotación es de especie y no de método. La rata en reposo late a unos 360 latidos por minuto, respira entre 1,5 y 2,5 Hz y tiene un tono simpático basal alto, de modo que la ventana de 0,04 a 0,15 Hz que en el humano queda bajo la respiración en la rata no contiene lo mismo: ni la banda es homóloga ni el punto de partida del tono lo es. Además el bloqueo se administró inmediatamente después de terminar la anestesia con halotano y los propios autores no descartan un efecto residual. La conclusión que soporta el dato es que la asimetría entre bloqueo muscarínico y bloqueo beta descrita en humanos no se puede extrapolar a la rata, no que la asimetría humana sea un artefacto. El capítulo de limitaciones recoge la objeción y el de generalización la desarrolla.
+
+## Dos antimuscarínicos orales y lo que enseñan sobre el diseño
+
+Los dos últimos estudios recuperados no miden bloqueo autonómico sino tratamiento urológico, y su valor está menos en la magnitud que en el diseño. Akbari, Zare y Alipour [-@akbari2014] dieron oxibutinina oral en tres dosis y placebo a ocho varones jóvenes sanos, en orden aleatorio y a doble ciego, y midieron HRV en supino cada media hora durante dos horas. La desviación estándar del RR **sube** un `r pc("AKB14-SDNN-OXY10")` % con la dosis de 10 mg. Leído sin brazo control, el resultado diría que un antimuscarínico aumenta la variabilidad. El brazo placebo del mismo estudio sube un `r pc("AKB14-SDNN-PLACEBO")` %, y las otras dos dosis se mueven en la misma dirección sin orden de dosis respuesta, así que lo que el estudio mide es la deriva de dos horas de reposo supino y no el fármaco. Es el argumento metodológico de este capítulo en miniatura: sin control concurrente, una deriva temporal se lee como un efecto autonómico.
+
+Fazeli y colaboradores [-@fazeli2019] siguieron a diez niños con vejiga hiperactiva durante una mediana de 11,8 semanas de oxibutinina oral y publican medianas con rango intercuartil. La potencia HF baja un `r pc("FAZ19-HF-OXY")` % (p = 0,047) mientras la potencia total no cambia (`r pc("FAZ19-TOT-OXY")` %, p = 0,333). La dirección coincide con la de la atropina, la magnitud no se le parece en nada, y el estudio no tiene brazo control, la muestra es pediátrica y la dosificación es crónica, de modo que las tres razones que lo dejan fuera de la síntesis principal están declaradas en los datos. Entra aquí porque completa la gradación de dosis: entre la atropina intravenosa que divide la potencia por cien y la oxibutinina oral crónica que la baja un quinto hay un continuo, y el tamaño del efecto sigue al grado de bloqueo del receptor, no a la etiqueta del fármaco.
+
 ```{r}
 #| label: tbl-blockade-raw
 #| tbl-cap: "Extracción de los estudios de bloqueo farmacológico en reposo estacionario. La dispersión se reporta tal como la publica cada artículo."
@@ -69,7 +94,7 @@ knitr::kable(effects[stratum == "pharmacological", ..cols])
 ```{r}
 #| label: fig-blockade-ratios
 #| fig-cap: "Razón entre la potencia espectral del RR después y antes del bloqueo, en escala logarítmica. Cada punto es una comparación pre-post dentro de un estudio."
-#| fig-height: 7
+#| fig-height: 9.5
 plot_blockade_ratios(effects)
 ```
 

@@ -38,17 +38,22 @@ En las filas de Cacioppo et al. [-@cacioppo1994] las columnas `lnrr` y `lnrr_cor
 
 ```{r}
 #| label: tbl-k
-#| tbl-cap: "Filas frente a estudios independientes, por intervención."
-knitr::kable(count_independent_studies(effects[stratum == "pharmacological" & center == "mean"]))
+#| tbl-cap: "Filas frente a estudios independientes, por intervención y especie."
+knitr::kable(count_independent_studies(
+  effects[stratum == "pharmacological" & center == "mean"],
+  by = c("intervention", "species")))
 ```
 
 El umbral preespecificado fue de cinco estudios independientes por subgrupo. Ningún subgrupo lo alcanza.
+
+El recuento se hace por intervención **y por especie**. Al incorporar Beckers et al. [-@beckers2006], que tabula medias con desviación estándar en la rata, el subgrupo muscarínico sumaría cinco estudios si se contaran juntas las especies. Contarlos juntos sería un error de otro orden que el del umbral: promediar un experimento en rata con cuatro en humano no estima el efecto de bloquear el vago en ninguna de las dos especies, y en la banda LF las dos poblaciones ni siquiera se mueven en la misma dirección bajo betabloqueo. El manuscrito filtra por `species == "human"` en los rangos que cita y describe el estrato animal aparte.
 
 El recuento se hace solo sobre las filas con media publicada. Castiglioni et al. [-@castiglioni2011] aporta un quinto estudio de bloqueo muscarínico en reposo, pero publica medianas con el error estándar de la mediana: su razón queda en la @tbl-effects como descripción, con `center` en `median` y `delta_unreliable` en verdadero, y no cuenta para el umbral, porque una mediana no entrega varianza al modelo. Contarlo haría que el subgrupo muscarínico pareciera alcanzar el umbral sin que ninguna estimación agrupada fuera posible.
 
 ```{r}
 #| label: k-check
-k <- count_independent_studies(effects[stratum == "pharmacological" & center == "mean"])
+k <- count_independent_studies(effects[stratum == "pharmacological" & center == "mean"],
+                               by = c("intervention", "species"))
 k[, suficiente_para_efectos_aleatorios := n_studies >= 5]
 k[]
 ```
@@ -63,7 +68,7 @@ Se deja deliberadamente sin ejecutar. Con `metafor` instalado, un `rma(yi = lnrr
 # Ejemplo de lo que NO se reporta en el manuscrito.
 library(metafor)
 musc <- effects[intervention == "muscarinic" & stratum == "pharmacological" &
-                  delta_unreliable == FALSE]
+                  delta_unreliable == FALSE & species == "human"]
 rma(yi = musc$lnrr, vi = musc$var_lnrr_rho0, method = "REML", test = "knha")
 ```
 
@@ -73,7 +78,7 @@ rma(yi = musc$lnrr, vi = musc$var_lnrr_rho0, method = "REML", test = "knha")
 #| label: fig-rho-sensitivity
 #| fig-cap: "Varianza del lnRR bajo rho = 0 y rho = 0,5. La diferencia marca cuánto depende cualquier modelo del supuesto que ningún estudio reporta."
 musc <- effects[intervention == "muscarinic" & stratum == "pharmacological" &
-                  delta_unreliable == FALSE]
+                  delta_unreliable == FALSE & species == "human"]
 long <- data.table::melt(
   musc[, .(label = paste(sub(" et al.", "", author), band), var_lnrr_rho0, var_lnrr_rho05)],
   id.vars = "label", variable.name = "supuesto", value.name = "varianza"
