@@ -9,6 +9,7 @@ Depends: R (>= 4.3.0)
 Imports:
     data.table (>= 1.15.0),
     ggplot2 (>= 3.5.0),
+    patchwork,
     ragg,
     here,
     knitr

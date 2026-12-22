@@ -37,7 +37,7 @@ all: tools check html docx supplement  ## everything that does not need LaTeX
 tools:  ## R, Quarto and the R packages
 	@command -v $(RSCRIPT) >/dev/null || { echo "Rscript not found (R >= 4.3 required)"; exit 1; }
 	@command -v $(QUARTO)  >/dev/null || { echo "quarto not found"; exit 1; }
-	@$(RSCRIPT) -e 'miss <- setdiff(c("data.table","ggplot2","ragg","here","knitr","rmarkdown"), rownames(installed.packages())); if (length(miss)) { cat("Missing R packages:", miss, "\n"); quit(status = 1) }'
+	@$(RSCRIPT) -e 'miss <- setdiff(c("data.table","ggplot2","patchwork","ragg","here","knitr","rmarkdown"), rownames(installed.packages())); if (length(miss)) { cat("Missing R packages:", miss, "\n"); quit(status = 1) }'
 
 check:  ## every datum with a source and a DOI, no broken keys, no personal data in versioned files
 	$(RSCRIPT) R/04-check-data.R

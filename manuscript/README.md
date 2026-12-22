@@ -8,7 +8,7 @@
 | 2 | Correlation extraction, Fisher transformation and the count of independent units |
 | 3 | Search protocol, sinoatrial node kinetics, prevalence audit and unretrieved studies |
 
-The main text keeps the argument and the two figures. Every extraction and audit table lives in the supplement.
+The main text keeps the argument and the five figures, which are built by `R/03-figures.R`: what the argument claims, the blockade ratios, the bandwidth of the two branches, the reported correlations and the prevalence counts. Every extraction and audit table lives in the supplement.
 
 `references.bib` is the bibliography, and `templates/` holds the Word styles and the Vancouver citation style, which is kept in the repository so that a render needs no network.
 

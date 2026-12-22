@@ -8,7 +8,7 @@ The article is written in English and lives in full in `manuscript/paper.qmd`.
 
 ## Requirements
 
-- R ≥ 4.3 with `data.table`, `ggplot2`, `ragg`, `here`, `knitr` and `rmarkdown`. Optional: `metafor`.
+- R ≥ 4.3 with `data.table`, `ggplot2`, `patchwork`, `ragg`, `here`, `knitr` and `rmarkdown`. Optional: `metafor`.
 - [Quarto](https://quarto.org) ≥ 1.4 (tested with 1.7).
 - GNU Make (the version shipped with macOS is enough). Optional, since everything also runs without it.
 - For the article in PDF only: LaTeX (`quarto install tinytex`). HTML, Word and the supplementary PDF do not need it, because the supplement is typeset with the Typst engine that Quarto already bundles.
@@ -16,7 +16,7 @@ The article is written in English and lives in full in `manuscript/paper.qmd`.
 `make tools` checks that everything is installed.
 
 ```r
-install.packages(c("data.table", "ggplot2", "ragg", "here", "knitr", "rmarkdown"))
+install.packages(c("data.table", "ggplot2", "patchwork", "ragg", "here", "knitr", "rmarkdown"))
 ```
 
 ## Reproducing it

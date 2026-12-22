@@ -4,6 +4,9 @@
 suppressPackageStartupMessages({
   library(data.table)
   library(ggplot2)
+  # Only the opening figure composes two panels, but loading it here keeps the
+  # dependency in one place.
+  library(patchwork)
 })
 
 # Author names carry accents, and in a session with a C locale knitr escapes
@@ -36,13 +39,64 @@ project_path <- function(...) {
   file.path(root, ...)
 }
 
-theme_review <- function(base_size = 11) {
+# ---- the visual system shared by every figure --------------------------------
+#
+# The rules are fixed once here and the builders in 03-figures.R only consume
+# them. Colour carries identity and never magnitude, no panel uses more than two
+# identities, and the message of a figure lives in its caption rather than in a
+# title drawn inside the panel, so the rendered document never states it twice.
+
+# Categorical slots. Only the first two appear in any one panel, which is what
+# keeps every pair of marks apart under colour vision deficiency.
+PAL <- c(
+  primary   = "#257de0",  # blue
+  secondary = "#f47230",  # orange
+  tertiary  = "#00b894"   # aqua, only where a third identity genuinely exists
+)
+
+INK <- c(
+  strong = "#191919",
+  soft   = "#666666",
+  grid   = "#e3e3e3",
+  band   = "#f2f2f2"
+)
+
+#' Shared theme, sized for a journal column rather than for a screen.
+theme_review <- function(base_size = 9) {
   theme_minimal(base_size = base_size) +
     theme(
-      panel.grid.minor = element_blank(),
-      panel.grid.major.y = element_blank(),
-      axis.title.y = element_blank(),
-      strip.text = element_text(hjust = 0, face = "bold"),
-      plot.title.position = "plot"
+      text                  = element_text(colour = INK[["strong"]]),
+      panel.grid.minor      = element_blank(),
+      panel.grid.major      = element_line(colour = INK[["grid"]], linewidth = 0.25),
+      panel.grid.major.y    = element_blank(),
+      axis.title            = element_text(size = rel(0.95), colour = INK[["soft"]]),
+      axis.text             = element_text(size = rel(0.9), colour = INK[["soft"]]),
+      axis.title.y          = element_blank(),
+      strip.text            = element_text(hjust = 0, face = "bold", size = rel(0.95),
+                                           colour = INK[["strong"]]),
+      strip.placement       = "outside",
+      legend.position       = "top",
+      legend.justification  = "left",
+      legend.key.size       = unit(9, "pt"),
+      legend.text           = element_text(size = rel(0.9)),
+      legend.margin         = margin(b = 0),
+      plot.title.position   = "plot",
+      plot.caption.position = "plot",
+      plot.caption          = element_text(hjust = 0, size = rel(0.85),
+                                           colour = INK[["soft"]], lineheight = 1.15),
+      plot.tag              = element_text(face = "bold", size = rel(1.05)),
+      plot.margin           = margin(4, 8, 4, 4)
+    )
+}
+
+#' Variant for a panel whose value axis is y, which needs the gridlines the
+#' other way round.
+theme_review_y <- function(base_size = 9) {
+  theme_review(base_size) +
+    theme(
+      panel.grid.major.y = element_line(colour = INK[["grid"]], linewidth = 0.25),
+      panel.grid.major.x = element_blank(),
+      axis.title.y       = element_text(size = rel(0.95), colour = INK[["soft"]],
+                                        margin = margin(r = 4))
     )
 }
