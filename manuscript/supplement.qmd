@@ -38,6 +38,7 @@ This document holds the material withdrawn from the main text, in the order in w
 
 ```{r}
 #| label: setup
+here::i_am("manuscript/supplement.qmd")
 source(here::here("R", "00-setup.R"))
 source(here::here("R", "utils.R"))
 source(here::here("R", "01-load-data.R"))
@@ -259,7 +260,17 @@ A fifth search was added to the four, an adversarial novelty check, designed exp
 knitr::kable(kinetics)
 ```
 
-Two traceability warnings are needed. The first is that the figure of 0.15 Hz which circulates as the sympathetic corner is in fact the vagal corner, while the sympathetic one is an order of magnitude lower. The second is that the only numerical values of corner frequency, damping and delay published by the transfer function review belong to the peripheral arc in the rat and not to heart rate control, so they should not be cited as the sympathetic corner of the sinoatrial node.
+Three traceability warnings are needed. The first is that the figure of 0.15 Hz which circulates as the sympathetic corner is in fact the vagal corner, while the sympathetic one is an order of magnitude lower. The second is that the only numerical values of corner frequency, damping and delay published by the transfer function review belong to the peripheral arc in the rat and not to heart rate control, so they should not be cited as the sympathetic corner of the sinoatrial node.
+
+The third concerns two rows of the table above that cannot both be right, and it was found while preparing the bandwidth figure of the main text. The secondary source gives a vagal corner of 0.12 to 0.15 Hz and, separately, a vagal gain of 80 % of direct current retained at 0.5 Hz. Under the first order low pass form that the same literature assigns to the vagal branch, a corner in that interval implies a retained gain at 0.5 Hz of
+
+```{r}
+#| label: vagal-gain-check
+first_order_gain <- function(f, fc) 1 / sqrt(1 + (f / fc)^2)
+round(100 * first_order_gain(0.5, c(0.12, 0.15)), 1)
+```
+
+per cent, not 80. Either one of the two published figures is wrong, or the vagal branch is not first order in the regime in which the 80 % was obtained. Both rows stay in the table with their `secondary` status, the main text declares the inconsistency, and the figure there plots the corner frequencies and omits the 80 %, because the argument rests on the separation between the two corners and that separation is what the primary source confirms.
 
 ## Prevalence counts
 

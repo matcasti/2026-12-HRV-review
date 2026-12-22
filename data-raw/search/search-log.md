@@ -448,3 +448,112 @@ using it as a sympathetic marker.
 
 That leaves twenty-four rows in the unretrieved file and no study from the
 original Maki batch still behind a paywall.
+
+## 22 December 2026, broadening the literature and auditing the bibliography
+
+**Why:** the review rested on a corpus assembled around four narrow streams, so
+it cited the primary evidence it extracted and little of the field that evidence
+sits in. Two things were done: every reference already in the bibliography was
+checked against Crossref, and the corpus was widened on five fronts.
+
+### The audit of the existing bibliography
+
+Each entry with a DOI was resolved through the Crossref REST API and its author
+list, title, journal, volume, pages and year compared with the stored record.
+**Two DOIs pointed at a different article altogether and seven titles did not
+match the DOI they were attached to.** The two wrong DOIs:
+
+| Key | Stored DOI resolved to | Correct DOI |
+| --- | --- | --- |
+| `cacioppo1994` | "Two separate frontal components in the N1 wave…", *Psychophysiology* 31:611-615 | `10.1111/j.1469-8986.1994.tb02351.x` (31:586-598) |
+| `zhang2002` | "Voltage- and cation-dependent inactivation of L-type Ca2+…", *J Physiol* 541:731-740 | `10.1113/jphysiol.2001.013398` (543:337-348) |
+
+The seven titles that were paraphrases rather than the published title were
+`carter2026`, `fontolliet2018`, `milovanovic2026`, `niewinski2025`,
+`notarius1999`, `yuda2026` and the `malik2019` entry, which carried the DOI of
+the *rebuttal* rather than of the CrossTalk proposal (`10.1113/jp277500`).
+Eight entries had no DOI at all; seven of them were found and verified.
+`kawadasugimachi2015` is dated 2016 by the publisher, matching volume 66.
+
+**The remedy was structural rather than a list of corrections.** The whole
+bibliography is now *generated* from Crossref metadata by a script, so that no
+author, title, journal, volume, page or year in `references.bib` is typed by
+hand. Only the verification markers `[TC]`, `[R]` and `[S]` and the explanatory
+notes are written by a person. Two entries carry no DOI and say why in their
+note: `bieberle2001`, which is not indexed, and for which the indexed German
+companion `bieberle2001bmt` was added so the precedent is checkable.
+
+One item needs the author's own confirmation: the bioRxiv record for `state2026`
+gives the second author as **Diego** Mabe-Castro, while the entry said Matías.
+The deposited record was followed.
+
+### The five fronts the corpus was widened on
+
+Fifty-seven references were added, each verified by DOI before being cited, and
+the `nocite` block was removed because every entry in the bibliography is now
+cited in the prose.
+
+1. **Where the sympathetic reading came from**, so the critique names its target:
+   Akselrod 1981, Pomeranz 1985, Pagani 1986, Malliani 1991 and the 1996 Task
+   Force standard. Pagani 1986 was already in the extraction table with its DOI
+   but had no bibliography entry.
+2. **The criticism that was already made with the same method**: Jokkel 1995,
+   Houle and Billman 1999, Goldberger 1994, 1999 and 2001, Ahmed 1994,
+   Eckberg 1997 with the Malliani reply, and the 2006 Point:Counterpoint.
+3. **The direct-measure and effector-bandwidth front**, which is where the two
+   findings below came from: Hopf 1995, Skyschally 1996, Martelli 2014 with the
+   letter and the reply, Jardine 2002, Kollai 1994, Esler 1990, Grassi 2009,
+   and for the band itself de Boer 1987, Julien 2006 and 2019, Ang and
+   Marina 2020, Saul 1989 and 1991, Mullen 1997 and Xiao 2005.
+4. **The rate-dependence and node-biophysics line**: de Geus 2019, van Roon 2016,
+   Jose 1970, Opthof 2000, D'Souza 2014, Lakatta 2010.
+5. **The state of the art in 2024 to 2026**: Sassi 2015, Catai 2020,
+   Shaffer 2017, Karemaker 2020 and 2022, Ajijola 2025, and from 2026 itself
+   Banerjee, Ghazzal, Sinichi and Grossman, and Bigalke.
+
+### The two findings worth separating out
+
+**Hopf, Skyschally, Heusch and Peters 1995** (*Anesthesiology* 82:609-619,
+doi 10.1097/00000542-199503000-00002). Ten subjects, preganglionic cardiac
+sympathetic blockade by segmental thoracic epidural anaesthesia, sensory block
+C6-T6. **Supine, LF and HF power were unchanged.** During tilt the blockade
+attenuated the heart rate rise and lowered LF/HF. A human sympathetic blockade
+that uses no receptor antagonist, so it closes the escape route that a drug may
+act somewhere other than the effector. Read in abstract; the pre/post table was
+not extracted, so it enters as prose and not as data.
+
+**Martelli, Silvani, McAllen, May and Ramchandra 2014** (*Am J Physiol Heart
+Circ Physiol* 307:H1005-H1012, doi 10.1152/ajpheart.00361.2014). Conscious
+sheep, **direct recording of cardiac sympathetic nerve activity** by the
+preparation of Jardine et al. 2002, in health and in pacing-induced heart
+failure. LF power of HRV correlated with neither the cardiac sympathetic traffic
+nor baroreflex sensitivity, and **the heart period itself outperformed it in
+tracking the sympathetic traffic**. This is the thesis of the review obtained
+independently, ten years earlier, with the nerve in hand: the first moment
+carries the signal and the second does not. The published exchange that followed
+(Pellegrino and Schiller 2015, and the authors' reply) is cited with it, so a
+reader meets the objection inside the article. Species limits are declared, as
+for the rat.
+
+### A numerical inconsistency found in the kinetic parameters
+
+Preparing the bandwidth figure exposed a contradiction between two rows of
+`sa_node_kinetics.csv` that both come from the same secondary source: a vagal
+corner of 0.12 to 0.15 Hz and a vagal gain of 80 % of direct current retained at
+0.5 Hz. Under the first-order low-pass form the same literature assigns to the
+vagal branch, that corner implies 23 % to 29 % at 0.5 Hz, not 80 %. Both rows
+are kept with their `secondary` status, the figure plots the corners and omits
+the 80 %, and the inconsistency is now declared as a third traceability warning
+in the main text and in the supplement. It does not touch the argument, which
+rests on the separation between the two corners, and that separation is
+confirmed in the abstract of the primary source.
+
+### Still open
+
+The three full texts that could change a verdict are unchanged: Tygesen 2001 and
+Kienzle 1992 for the correlation arm, and Zaza and Lombardi 2001, which now has
+a verified DOI (`10.1016/s0008-6363(01)00240-1`) and is cited as the nearest
+statement of this review's position from inside the opposing tradition, still at
+`[S]`. Berntson et al. 1997 likewise now has a verified DOI and remains unread
+in full. Hopf 1995 and Martelli 2014 were read in abstract only; neither
+contributes a row to the extraction tables.
