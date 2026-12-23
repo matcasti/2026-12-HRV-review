@@ -165,3 +165,14 @@ Estructura, referencias cruzadas y requisitos de la revista, en el artículo y e
 - README del paquete: el resumen son 249 palabras, no 250, y el cuerpo unas 20.000, no 17.500.
 
 Verificado en los archivos construidos: el artículo con siete tablas y la proposición en negrita, el suplemento con las llamadas numeradas, `make check` sin fallos.
+
+## Ronda cuádruple 3 de 3, 23 de diciembre de 2026
+
+Lenguaje y verificación final.
+
+- Resumen: la conclusión decía "non-identifiability ... from location invariant statistics". Ahora dice "No statistic computed about the mean can identify the sympathetic parameter", que es la misma frase que usa el objetivo y se entiende fuera del área. Para pagar las palabras: "so none can see it" y "one in a meta-analysis". Quedó en 249.
+- Carta: "post-blockade" pasa a "post blockade", como en los dos documentos.
+- Suplemento: afinada la frase de las filas sin coeficiente.
+- Comprobado y sin cambios: ningún guion largo, ninguna palabra repetida, ninguna comilla tipográfica, sin frases vetadas en lo que va a nombre tuyo, "beta adrenergic", "low frequency", "high frequency", "RR interval" y "pre-ejection period" uniformes en los tres archivos. Los seis superíndices Unicode del suplemento se quedan: en typst se ven igual que ms^2^ y el documento es coherente consigo mismo.
+
+Verificación final sobre los archivos construidos: `make check` sin fallos (119 filas de bloqueo, 21 estudios; 59 correlaciones, 14 estudios, 12 conglomerados; 129 referencias, todas citadas; sin datos personales); resumen de 249 palabras; 17 secciones numeradas y Referencias sin numerar, con los agradecimientos justo antes; cinco puntos destacados, el más largo de 82 caracteres; seis palabras clave; siete tablas en el Word, ninguna de datos; las figuras llamadas en el orden del mapeo Figure_1 a Figure_5; 17 archivos en el paquete.

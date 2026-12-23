@@ -22,15 +22,15 @@ keywords:
   - sinoatrial node
   - construct validity
 abstract: |
-  **Background.** Three decades of criticism established that resting spectral indices of heart rate variability do not index cardiac sympathetic activity, yet the assumption returns with each new index. In 2026 a guideline declared the ratio of low to high frequency power invalid while two reviews from the year before used it, one as a meta-analysis outcome.
+  **Background.** Three decades of criticism established that resting spectral indices of heart rate variability do not index cardiac sympathetic activity, yet the assumption returns with each new index. In 2026 a guideline declared the ratio of low to high frequency power invalid while two reviews from the year before used it, one in a meta-analysis.
 
-  **Objective.** To reframe that criticism as a specification problem. At rest the sympathetic influence resides in the first moment of the RR interval series, its level, and every variability index is computed about the mean, so none of them can see it.
+  **Objective.** To reframe that criticism as a specification problem. At rest the sympathetic influence resides in the first moment of the RR interval series, its level, and every variability index is computed about the mean, so none can see it.
 
   **Methods.** A structured search with prespecified criteria across four streams, plus a check designed to refute its novelty. This is not a systematic review: one reviewer screened, several databases were unreachable, and no number was read off a figure. The syntheses are exploratory.
 
   **Results.** Muscarinic blockade suppresses 77.6 % to 99.9 % of resting low and high frequency power, while beta adrenergic blockade *raises* it, by up to 194 % in the low frequency band. Interrupting the cardiac sympathetic supply leaves resting power unchanged, under thoracic epidural anaesthesia and in chronic cervical cord injury. In healthy participants the indices show no association with recorded sympathetic discharge, and sympathetic transfer to the RR interval is negligible beyond 0.15 Hz. The practice is not declining.
 
-  **Conclusion.** Non-identifiability of the sympathetic parameter from location invariant statistics explains why the failure returns with each index, and predicts that identification requires perturbation, not better resting analysis.
+  **Conclusion.** No statistic computed about the mean can identify the sympathetic parameter, which explains why the failure returns with each index, and predicts that identification requires perturbation, not better resting analysis.
 ---
 
 ```{r}

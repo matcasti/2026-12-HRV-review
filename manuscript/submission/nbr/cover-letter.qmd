@@ -33,7 +33,7 @@ activity, the transfer kinetics of the sinoatrial node, and a count of how
 current the practice remains. The extracted comparisons are brought together
 quantitatively where that is informative, and the article says plainly where
 pooling would not be: the outcomes of the blockade studies are reported in units
-that cannot be reconciled and most post-blockade means approach zero, so no
+that cannot be reconciled and most post blockade means approach zero, so no
 pooled estimate is offered. The synthesis is in the service of the conceptual
 argument rather than the other way round.
 

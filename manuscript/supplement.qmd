@@ -271,7 +271,7 @@ corr_eff[meets_rest_criterion == TRUE,
 
 ## Rows with no coefficient
 
-These are kept in the source table and reported narratively, in @tbl-no-r. They are never imputed.
+These are kept in the source table, listed in @tbl-no-r and reported narratively. They are never imputed.
 
 ```{r}
 #| label: tbl-no-r
