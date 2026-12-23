@@ -126,3 +126,14 @@ Lectura de un científico de otra área, para que el argumento se entienda sin t
 3. Se añadió una traducción en palabras del modelo generativo, inmediatamente después de la ecuación.
 4. La primera frase del cuerpo ya no abre con LF/HF a secas, y la lista de los cuatro métodos de referencia del mapa de ruta se acortó, porque su glosa vive ahora en la sección de validez.
 5. Los *highlights* perdieron "location invariant" y "muscarinic blockade": quedan en palabras llanas y los cinco siguen bajo 85 caracteres.
+
+## Revisión cuádruple final, 23 de diciembre de 2026
+
+1. **Revisor.** El resumen decía que el bloqueo beta sube la potencia "hasta un 194 %", y el máximo humano de los datos es 269,6 % (Taylor 2001, banda respiratoria con volumen corriente creciente). Ahora el resumen atribuye el 194 % a la banda LF, que es donde ese valor vive y es la condición de reposo limpia.
+2. **Revisor.** La frase de apertura de la sección 4 daba el rango muscarinico de LF y HF y después "y entre X y Y una vez incluida la VLF" con los mismos dos números, porque las filas de VLF caen dentro del rango. Ahora nombra las dos filas de VLF (94,7 % y 96,6 %) y dice que caen dentro.
+3. **Editor.** La carta de presentación decía "I am happy to suggest reviewers"; quedó "I can suggest reviewers".
+4. **Lector de la revista.** El resumen decía "Interrupting that supply" sin que "supply" apareciera antes; ahora dice "the cardiac sympathetic supply". La regla de extracción se leía "no figure was ever read for a number, estimated from, or deduced from"; ahora es una frase en orden.
+5. **Lector de otra área.** Glosas nuevas: el canal HCN4 y la corriente de marcapasos, pNN50 y el coeficiente de variación, la tomografía por emisión de positrones, la isocapnia y el volumen corriente fijo de DeBeck, y la dimensión de correlación.
+6. **Tipografía.** Los ms² sueltos pasaron a ms^2^ como el resto del artículo, y los intervalos RR de Koh llevan separador de miles. R-R pasó a RR.
+
+El resumen sigue en 250 palabras exactas y los cinco highlights bajo 85 caracteres.
