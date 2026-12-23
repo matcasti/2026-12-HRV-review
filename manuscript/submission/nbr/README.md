@@ -68,21 +68,19 @@ description, so they travel with it.
   against Crossref. The journal applies its own reference style at proof stage,
   so the Vancouver style the document carries does not have to change.
 - Data availability: the repository address, in `declarations.md`.
+- A declaration of generative AI use in the acknowledgements: written in your
+  words and already in the manuscript, as `declarations.md` section 4 records.
+  Read it once before you submit, because it speaks in your name.
 
 ## What is yours before you submit
 
-1. **The generative AI declaration.** The journal requires a statement in the
-   acknowledgements and warns that a use it does not know about may lead to
-   editorial withdrawal. The wording is yours to write; `declarations.md`
-   section 4 says why and what the policy asks for. Nothing else in this
-   package waits on anything.
-2. **The competing interests file**, made at declarations.elsevier.com and
+1. **The competing interests file**, made at declarations.elsevier.com and
    uploaded as .doc or .docx. See `declarations.md` section 1.
-3. **The funding sentence.** The package carries the journal's "no specific
+2. **The funding sentence.** The package carries the journal's "no specific
    grant" sentence; confirm it or name the funder. See `declarations.md`
    section 2.
-4. **Suggested reviewers**, if you want to name any. Editorial Manager asks.
-5. **Open access or subscription.** The journal is hybrid and the subscription
+3. **Suggested reviewers**, if you want to name any. Editorial Manager asks.
+4. **Open access or subscription.** The journal is hybrid and the subscription
    route costs nothing. Only the corresponding author's affiliation counts
    toward any agreement or discount.
 
