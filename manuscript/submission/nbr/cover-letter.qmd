@@ -18,7 +18,7 @@ of heart rate variability recorded at rest do not index cardiac sympathetic
 activity. The assumption nonetheless returns with each new index: in 2026 a
 methodological guideline declared the ratio of low to high frequency power
 invalid while two reviews from the previous year were still using it, one of
-them as the primary outcome of a meta-analysis. This article does not restate
+them as the sympathovagal balance outcome of a meta-analysis. This article does not restate
 that criticism. It reframes it as a specification problem: at rest the
 sympathetic influence resides in the level of the RR interval series, and every
 variability index is invariant to the level, so no refinement of resting

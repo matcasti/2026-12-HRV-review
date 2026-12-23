@@ -7,6 +7,6 @@ format:
 
 - Resting HRV indices are blind to the mean interval, where sympathetic change shows
 - Blocking the vagus removes up to 99.9 % of resting power; beta blockade raises it
-- Cutting the cardiac sympathetic supply leaves resting LF and HF power unchanged
-- Sympathetic transfer to the RR interval is negligible above 0.15 Hz
+- Cutting the cardiac sympathetic supply leaves resting spectral power unchanged
+- Sympathetic transfer to the heart period is negligible above 0.15 Hz
 - Identifying the sympathetic parameter needs perturbation, not a new resting index

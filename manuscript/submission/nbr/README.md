@@ -16,7 +16,7 @@ straight in. Peer review is single anonymised, with at least two reviewers.
 
 Article type: **Review Article**. The journal sets no word limit for that type
 and asks only that the review be in depth and comprehensive. The body runs to
-about 17,500 words with 129 references.
+about 20,000 words with 129 references.
 
 ## What goes up, and where each piece comes from
 
@@ -54,7 +54,7 @@ description, so they travel with it.
 
 ## What the journal requires that this package settles
 
-- Abstract of 250 words or fewer. It runs to 250, structured, with no citations
+- Abstract of 250 words or fewer. It runs to 249, structured, with no citations
   and every abbreviation defined at first use.
 - One to seven keywords: six, on the title page.
 - Three to five highlights, each at most 85 characters including spaces: five,

@@ -150,3 +150,18 @@ Cifras y afirmaciones del artículo y del suplemento contra las tablas de extrac
 - Suplemento: MSNA, MIBG y PET quedan explicadas en su primer uso, porque el PDF se lee suelto.
 
 Verificado en los archivos construidos: resumen de 249 palabras, las seis correcciones presentes, `make check` sin fallos.
+
+## Ronda cuádruple 2 de 3, 23 de diciembre de 2026
+
+Estructura, referencias cruzadas y requisitos de la revista, en el artículo y en el suplemento.
+
+- La proposición estaba en un bloque de nota, y Word la convertía en una tabla. El artículo no tiene ninguna tabla, así que esa habría sido la única y producción la habría contado como tal. Ahora es un párrafo que abre con **Proposition.** en negrita: el archivo pasó de ocho tablas a siete.
+- Sección 1: el artículo decía que la revisión de 2025 agrupaba LF/HF "as the primary outcome of a meta-analysis", y la fila de extracción dice que es el desenlace primario de balance simpático-vagal, uno de varios índices agrupados. Corregido en el artículo y en la carta de presentación.
+- Suplemento: su párrafo de apertura describía tres secciones y el documento tiene cuatro; ahora nombra la cuarta, como ya hacía el texto principal.
+- Suplemento: trece tablas y la figura no estaban llamadas desde el texto, y ahora cada párrafo que afirma algo que una tabla prueba la cita por número.
+- Suplemento: "one cell has a dispersion of exactly zero" no decía cuál, y hay dos ceros en los datos (uno quirúrgico). Ahora nombra la banda y la intervención.
+- Suplemento: el párrafo del modelo forzado daba como motivo "the row with zero dispersion", que no está en el subgrupo muscarínico. Los motivos reales son las filas con mediana e intervalo intercuartílico y las dos medias post por debajo de 0,14 (lat/min)².
+- Puntos destacados: fuera LF, HF y RR; quedan "resting spectral power" y "heart period", más claros para quien no es del área y dentro de los 85 caracteres.
+- README del paquete: el resumen son 249 palabras, no 250, y el cuerpo unas 20.000, no 17.500.
+
+Verificado en los archivos construidos: el artículo con siete tablas y la proposición en negrita, el suplemento con las llamadas numeradas, `make check` sin fallos.
