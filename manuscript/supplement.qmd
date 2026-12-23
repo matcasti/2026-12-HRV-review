@@ -54,6 +54,20 @@ bibliography <- read_bibliography()
 ## Every extracted row is joined to its bibliography entry through the DOI, so
 ## each line of the tables below carries the citation of the work it was read
 ## in. R/check-references.R verifies that the join leaves nothing unmatched.
+## Typst breaks a line only where the text gives it room, so a value such as
+## conscious_restrained runs into the next column instead of wrapping. Every
+## table below is printed through this wrapper, which spaces the underscores
+## out for the page and leaves the data itself untouched.
+kable <- function(x, ...) {
+  x <- copy(as.data.table(x))
+  chr <- names(x)[vapply(x, is.character, logical(1))]
+  if (length(chr)) {
+    x[, (chr) := lapply(.SD, gsub, pattern = "_", replacement = " "), .SDcols = chr]
+  }
+  setnames(x, gsub("_", " ", names(x)))
+  knitr::kable(x, ...)
+}
+
 study_label <- function(author, doi) {
   key <- bibliography$key[match(tolower(doi), tolower(bibliography$doi))]
   paste0(sub(" et al\\.", "", author), fifelse(is.na(key), "", paste0(" [@", key, "]")))
@@ -67,13 +81,14 @@ study_label <- function(author, doi) {
 ```{r}
 #| label: tbl-blockade-raw
 #| tbl-cap: "Extraction from the pharmacological blockade studies at steady resting state. Dispersion is reported exactly as each article publishes it."
+#| tbl-colwidths: [13, 3, 9, 11, 5, 9, 7, 7, 8, 28]
 extraction <- function(rows) {
   rows[, .(Study = study_label(author, doi), n, Posture = posture,
            Intervention = intervention, Band = band, Units = units,
            Pre = mean_pre, Post = mean_post, Dispersion = disp_type,
            Source = source_location)]
 }
-knitr::kable(extraction(effects[stratum == "pharmacological"]))
+kable(extraction(effects[stratum == "pharmacological"]))
 ```
 
 Three studies in the main text are recorded on a scale of their own, and the code handles each according to the scale stored in its row. Cacioppo et al. [-@cacioppo1994] tabulates power as the natural logarithm of the variance rather than in ms², so on that scale the effect size is a difference of means and not a ratio, its variance is exact, and there is no delta method to correct. Its figures were read from the text layer of the PDF and are flagged as awaiting comparison against the printed copy. Castiglioni et al. [-@castiglioni2011] and Cysarz et al. [-@cysarz2015] publish medians, so a ratio of medians is kept as description and no variance is computed from it.
@@ -83,7 +98,8 @@ Three studies in the main text are recorded on a scale of their own, and the cod
 ```{r}
 #| label: tbl-effects
 #| tbl-cap: "Ratio, lnRR, lnRR with the second order correction, and paired variance under two assumptions about the pre to post correlation."
-knitr::kable(
+#| tbl-colwidths: [14, 5, 16, 8, 7, 9, 9, 9, 8, 15]
+kable(
   effects[stratum == "pharmacological",
           .(study = study_label(author, doi), band, intervention,
             ratio       = round(ratio, 5),
@@ -104,7 +120,7 @@ In the rows from Cacioppo et al. [-@cacioppo1994] the lnRR and its corrected ver
 ```{r}
 #| label: tbl-k
 #| tbl-cap: "Rows against independent studies, by intervention and species."
-knitr::kable(read_output("study_counts"))
+kable(read_output("study_counts"))
 ```
 
 The prespecified threshold was five independent studies per subgroup. When this supplement was first written no subgroup reached it. After fifteen full texts were obtained on 23 December 2026, three subgroups do: muscarinic blockade in humans with eight independent studies, beta adrenergic blockade in humans with six, and double blockade in humans with five. The threshold is therefore met and the decision not to pool no longer rests on it. That change is stated here rather than quietly absorbed, because the earlier version of the main text argued from the count.
@@ -156,7 +172,8 @@ ggplot(long, aes(x = variance, y = label, colour = assumption)) +
 ```{r}
 #| label: tbl-blockade-flags
 #| tbl-cap: "Comparisons where the delta method is unreliable, either through zero dispersion or through a post blockade mean too close to zero."
-knitr::kable(
+#| tbl-colwidths: [13, 5, 12, 8, 8, 54]
+kable(
   effects[delta_unreliable == TRUE & stratum == "pharmacological",
           .(author, band, intervention, mean_post, disp_post, flag)]
 )
@@ -175,7 +192,8 @@ of both of its rows.
 ```{r}
 #| label: tbl-blockade-surgical
 #| tbl-cap: "Extraction from the denervation, ablation and transplantation studies. None enters the effect-size synthesis of the main text."
-knitr::kable(extraction(effects[stratum != "pharmacological"]))
+#| tbl-colwidths: [13, 3, 9, 11, 5, 9, 7, 7, 8, 28]
+kable(extraction(effects[stratum != "pharmacological"]))
 ```
 
 ## Risk of bias
@@ -183,7 +201,8 @@ knitr::kable(extraction(effects[stratum != "pharmacological"]))
 ```{r}
 #| label: tbl-rob
 #| tbl-cap: "Risk of bias across five prespecified domains."
-knitr::kable(read_data("risk_of_bias"))
+#| tbl-colwidths: [8, 4, 9, 8, 10, 10, 9, 42]
+kable(read_data("risk_of_bias"))
 ```
 
 The five domains were chosen because they can reverse the conclusion and not because a generic tool happens to list them. The main text states what the assessment found.
@@ -195,7 +214,7 @@ The five domains were chosen because they can reverse the conclusion and not bec
 ```{r}
 #| label: tbl-correlations
 #| tbl-cap: "Reported correlations between HRV indices and reference measures. The cluster column marks rows that are not independent of each other."
-knitr::kable(
+kable(
   corr_eff[, .(Study = study_label(study, doi), n, population, reference_class, hrv_index,
                r, p, meets_rest_criterion, cluster_id)]
 )
@@ -206,7 +225,7 @@ knitr::kable(
 ```{r}
 #| label: tbl-fisher
 #| tbl-cap: "Reported coefficients with their z transformation and exact variance."
-knitr::kable(
+kable(
   corr_eff[, .(Study = study_label(study, doi), hrv_index, reference_class, n,
                r, z = round(z, 3), var_z = round(var_z, 4),
                p_published = p, p_implied = signif(p_implied, 2))]
@@ -253,7 +272,7 @@ These are kept in the source table and reported narratively. They are never impu
 ```{r}
 #| label: tbl-no-r
 #| tbl-cap: "Documented dissociations with no computable coefficient."
-knitr::kable(corr[r_reported == FALSE,
+kable(corr[r_reported == FALSE,
                   .(Study = study_label(study, doi), population, reference_measure,
                     hrv_index, posture_condition)])
 ```
@@ -278,7 +297,8 @@ A fifth search was added to the four, an adversarial novelty check, designed exp
 ```{r}
 #| label: tbl-kinetics
 #| tbl-cap: "Parameters of the frequency response of the sinoatrial node, with the source in which each figure was verified and its verification status."
-knitr::kable(kinetics)
+#| tbl-colwidths: [10, 8, 8, 7, 17, 14, 22, 14]
+kable(kinetics)
 ```
 
 Three traceability warnings are needed. The first is that the figure of 0.15 Hz which circulates as the sympathetic corner is in fact the vagal corner, while the sympathetic one is an order of magnitude lower. The second is that the only numerical values of corner frequency, damping and delay published by the transfer function review belong to the peripheral arc in the rat and not to heart rate control, so they should not be cited as the sympathetic corner of the sinoatrial node.
@@ -299,7 +319,7 @@ All queries were run in the PubMed web interface. They are raw counts of search 
 ```{r}
 #| label: tbl-prevalence-counts
 #| tbl-cap: "Literal queries and annual counts."
-knitr::kable(counts[, .(query, filter, year, annual_count)])
+kable(counts[, .(query, filter, year, annual_count)])
 ```
 
 ```{r}
@@ -310,13 +330,13 @@ num <- counts[query %like% "sympathetic activity" & query %like% "heart rate var
 den <- counts[query == '"heart rate variability"[tiab]', .(year, denominator = annual_count)]
 frac <- merge(num, den, by = "year")
 frac[, percentage := round(100 * numerator / denominator, 1)]
-knitr::kable(frac)
+kable(frac)
 ```
 
 ```{r}
 #| label: tbl-prevalence-examples
 #| tbl-cap: "Verified articles whose digital object identifier was checked on the article page."
-knitr::kable(examples[, .(Study = study_label(study, doi), year, journal, field,
+kable(examples[, .(Study = study_label(study, doi), year, journal, field,
                           index, recording_condition)])
 ```
 
@@ -327,7 +347,8 @@ Each row is a missing cell of the dataset. A reader with institutional access ca
 ```{r}
 #| label: tbl-unretrieved
 #| tbl-cap: "Unretrieved studies, their digital object identifier, what is missing and the priority."
-knitr::kable(
+#| tbl-colwidths: [9, 4, 11, 24, 30, 7, 15]
+kable(
   unretrieved[order(factor(priority, levels = c("highest", "high", "medium", "low"))),
               .(study, year, journal, doi_or_id, what_is_missing, priority, blocked_by)]
 )
@@ -350,7 +371,7 @@ is the one element of each entry written by a person rather than generated.
 ```{r}
 #| label: tbl-markers
 #| tbl-cap: "What was read of each cited work, and what remains unread."
-knitr::kable(
+kable(
   bibliography[, .(works = .N), keyby = .(marker = fcase(
     marker == "TC", "Full text read",
     marker == "R",  "Abstract only",
@@ -371,7 +392,7 @@ know which claims rest on a full text and which do not.
 ```{r}
 #| label: tbl-unread
 #| tbl-cap: "Works not read in full, with what is known of each."
-knitr::kable(
+kable(
   bibliography[marker != "TC"][order(marker, key), .(key, year, marker, note)]
 )
 ```
