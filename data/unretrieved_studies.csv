@@ -2,18 +2,18 @@ study,year,journal,doi_or_id,what_is_missing,priority,blocked_by
 "Jokkel, Bonyhay and Kollai",1995,J Auton Nerv Syst 51:85,10.1016/0165-1838(95)80010-8,all data; residual variability after complete blockade,highest,ScienceDirect
 Tygesen et al.,2001,Am J Cardiol 87:1308,10.1016/s0002-9149(01)01529-6,all data; title claims correlation with cardiac NE spillover; no abstract,highest,Elsevier
 Zaza and Lombardi,2001,Cardiovasc Res 50:434,10.1016/S0008-6363(01)00240-1,full text; closest precedent on the node as transducer,highest,Oxford University Press
-Berntson et al.,1997,Psychophysiology 34:623,PMID 9401419,full text; possible extension of autonomic space to HRV indices,high,publisher
-"Myers, Taylor, Carr and Eckberg",1998,Circulation 98:547,NA,band powers by condition; abstract gives percentages only,high,AHA Journals
-Kienzle et al.,1992,Am J Cardiol 69:761,10.1016/0002-9149(92)90502-p,all data; MSNA and HRV in heart failure,high,Elsevier
+Berntson et al.,1997,Psychophysiology 34:623,10.1111/j.1469-8986.1997.tb02140.x,full text; possible extension of autonomic space to HRV indices,high,publisher
+"Taylor, Carr, Myers and Eckberg",1998,Circulation 98:547,10.1161/01.cir.98.6.547,band powers by condition; abstract gives percentages only,high,AHA Journals
+Kienzle et al.,1992,Am J Cardiol 69:761,10.1016/0002-9149(92)90502-p,coefficients; the abstract reports a negative relation of HRV with MSNA in 23 patients,high,Elsevier
 Baumert et al.,2009,Am J Physiol Heart Circ Physiol 297:H674,10.1152/ajpheart.00236.2009,full text only; the abstract was read and reports the null for standard indices,high,APS
 "Berger, Saul and Cohen",1989,Am J Physiol 256:H142,10.1152/ajpheart.1989.256.1.H142,numeric cutoff frequencies in Hz; the abstract confirms the direction and the 1.7 s delay but the full text is paywalled,high,APS
 Koh et al.,1994,J Physiol 474:483,10.1113/jphysiol.1994.sp020039,pre and post atropine powers; PMC serves abstract only,medium,Wiley
-Pomeranz et al.,1985,Am J Physiol 248:H151,PMID 3970172,"means, dispersion and n",medium,APS
+Pomeranz et al.,1985,Am J Physiol 248:H151,10.1152/ajpheart.1985.248.1.h151,"means, dispersion and n",medium,APS
 Randall et al.,1991,Am J Physiol 260:H985,10.1152/ajpheart.1991.260.3.H985,dispersion and n for the LF/HF 1.1 to 8.4 figure,medium,APS
 Kingwell et al.,1994,Circulation 90:234,10.1161/01.cir.90.1.234,correlation coefficients,medium,AHA Journals
 Pagani et al.,1997,Circulation 95:1441,10.1161/01.CIR.95.6.1441,correlation coefficients; abstract gives p values only,medium,AHA Journals
 Bari et al.,2021,IEEE EMBC 5411,10.1109/EMBC46164.2021.9630873,SAI versus MSNA coefficients,medium,IEEE
-Taylor et al.,2001,Am J Physiol Heart Circ Physiol 280:H2804,10.1152/ajpheart.2001.280.6.H2804,double blockade data at rest,medium,APS
+Taylor et al.,2001,Am J Physiol Heart Circ Physiol 280:H2804,10.1152/ajpheart.2001.280.6.H2804,"double blockade values at rest; the abstract was read and reports that beta blockade enhances respiratory sinus arrhythmia at every frequency",medium,APS
 Craft and Schwartz,1995,Am J Physiol,PMID 7733345,all data; age and intrinsic heart rate,low,APS
 Warren et al.,1997,Am J Physiol,PMID 9277531,all data,low,APS
 Bernardi et al.,1990,Cardiovasc Res,PMID 2097063,all data,low,Oxford University Press

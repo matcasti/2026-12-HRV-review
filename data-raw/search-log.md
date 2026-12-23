@@ -557,3 +557,82 @@ statement of this review's position from inside the opposing tradition, still at
 `[S]`. Berntson et al. 1997 likewise now has a verified DOI and remains unread
 in full. Hopf 1995 and Martelli 2014 were read in abstract only; neither
 contributes a row to the extraction tables.
+
+## 22 December 2026, second round: auditing what the markers claimed
+
+**Why:** the bibliography had been regenerated from Crossref earlier the same
+day, and regenerating it dropped the `note` field of every entry, so the
+verification markers `[TC]`, `[R]` and `[S]` that the article's integrity claim
+rests on had silently disappeared from all 111 entries. Restoring them meant
+deciding, entry by entry, what had actually been read. That audit is recorded
+here because several markers turned out to be wrong in the version before the
+regeneration, in the direction that flatters the review.
+
+### Markers corrected downward
+
+Restoring the markers meant deciding each one again from what is on record,
+and **37 entries that had claimed `[TC]`, full text read, could not support
+it**. Twenty-six are now `[R]`, abstract read, and eleven are now `[S]`, not
+read at all. The final counts are **[TC] 55, [R] 50, [S] 20** across 125
+entries, every one of them marked.
+
+The drift is almost entirely the expansion of the same morning rather than the
+original corpus: of the 37, only Berger 1989 and Baumert 2009 belonged to the
+53 entries the review began the day with, and both had already described
+themselves as abstract-only in the body of their note while carrying `[TC]` at
+the front of it. The other 35 were added that morning from abstracts, and 21
+of them carried the self-contradictory marker `[TC resumen]`, full text and
+abstract at once, which is how the inconsistency went unnoticed.
+
+The eleven demoted to `[S]` are the ones where no abstract exists to read:
+Skyschally 1996, the Pellegrino letter and the Martelli reply, the 1996 Task
+Force standard, the Eckberg critique and the Malliani reply to it, Julien 2019,
+van Roon 2016, Opthof 2000, Parati 2006 and Banerjee 2026. Each is now cited
+for what its record and its title establish, and for nothing more.
+
+### Fourteen works cited in prose or in data with no entry at all
+
+`R/check-data.R` was extended to require that every entry be cited and every
+citation have an entry, and it immediately found fourteen works that the
+article named in prose, or whose rows sat in an extraction table, with no
+bibliography entry of their own: Kviesulaitis 2017, Alcayaga 2018, Asghar 2017,
+Marchi 2016, Pagani 1997, Bari 2021, Kingwell 1994, Valenza 2020, Tygesen 2001,
+Kienzle 1992, Taylor 1998, Eckberg and Kuusela 2005, Piccirillo 2009 and
+Bootsma 2003. All fourteen were resolved through Crossref and added, and the
+supplement now prints each extraction row beside the citation of the work it
+was read in, joined through the DOI stored in the row.
+
+### Three claims the audit changed
+
+1. **Two wrong DOIs were still in the extraction tables.** The audit of the
+   bibliography earlier in the day had corrected `cacioppo1994` and `zhang2002`
+   in `references.bib` but not in `blockade_extraction.csv`, which still
+   pointed at the N1-wave paper and at the L-type calcium channel paper. Seven
+   rows were corrected.
+2. **A reference that does not exist.** The limitations section counted "three
+   full texts" not obtained and listed Zaza and Lombardi 2001 twice, once in
+   *Cardiovascular Research* and once in *Europace*. There is no Europace paper
+   by those authors in that year; the count is two.
+3. **Two abstracts that were obtainable after all.** Kienzle 1992, previously
+   recorded as having no abstract, reports HRV related negatively to muscle
+   sympathetic nerve activity in 23 patients with heart failure. Taylor 2001
+   reports that beta blockade enhances respiratory sinus arrhythmia at every
+   frequency, which is the mechanism behind the direction the blockade section
+   reports. Both are now used in the text, and both full texts remain
+   unretrieved.
+
+Two sample sizes were checked against the coefficients their own articles
+publish. Asghar 2017 states 15 participants in the abstract and 14 in the
+results, while its four pairs of r and p agree only with 11 observations.
+Marchi 2016 has seven subjects, and its coefficient agrees with about 35
+observations, which is the five tilt angles pooled. Both are recorded in the
+note of their entries rather than silently used.
+
+### The check that replaces the audit
+
+The audit itself is now a script, `R/check-references.R`, which resolves all
+123 identifiers against Crossref again and compares the stored first author,
+year and title with the deposited record. It reports 123 of 123 matching. A
+second script, `R/check-functions.R`, tests the effect-size functions on
+simulated data whose answer is known in advance and reads no extraction table,
+so the computations can be audited by a reader who does not have the data.

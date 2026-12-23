@@ -8,12 +8,12 @@ SAY17-MSNA-FREQ,Sayegh et al.,2017,10,restrictive cardiomyopathy,MSNA burst freq
 SAY17-MSNA-INC,Sayegh et al.,2017,10,restrictive cardiomyopathy,MSNA burst incidence,sympathetic_direct,LF/HF,0.522,0.04,TRUE,supine rest,TRUE,sayegh,Table 3,10.1002/ehf2.12142
 ASG17-HMR-EARLY,Asghar et al.,2017,14,healthy,MIBG HMR early,sympathetic_direct,LFa/RFa,0.711,0.014,TRUE,posture not declared,UNCLEAR,asghar,Results,10.1097/MNM.0000000000000608
 ASG17-HMR-LATE,Asghar et al.,2017,14,healthy,MIBG HMR late,sympathetic_direct,LFa/RFa,0.784,0.004,TRUE,posture not declared,UNCLEAR,asghar,Results,10.1097/MNM.0000000000000608
-VAL20-LF,Valenza et al.,2020,12,hypertensive,MSNA,sympathetic_direct,LF,-0.09,NA,TRUE,supine rest pooled with nitroprusside,FALSE,valenza,Results,NA
-VAL20-SAI,Valenza et al.,2020,12,hypertensive,MSNA,sympathetic_direct,SAI,0.475,0.02,TRUE,supine rest pooled with nitroprusside,FALSE,valenza,Results,NA
-MAR16-LFNU,Marchi et al.,2016,12,healthy,calibrated MSNA LF,sympathetic_direct,LFnu,0.417,0.014,TRUE,pooled 0-60 deg head-up tilt,FALSE,porta_milan,Results,10.1152/ajpregu.00541.2015
-MOA07-DNE,Moak et al.,2007,12,autonomic failure and controls,cardiac NE spillover change,sympathetic_direct,delta LF,-0.09,NA,TRUE,yohimbine change score,FALSE,nih_goldstein,Results,NA
-MOA07-BRS-LF,Moak et al.,2007,98,seven diagnostic groups,baroreflex slope Valsalva phase II,baroreflex,log LF,0.72,0.0001,TRUE,supine,TRUE,nih_goldstein,Results,NA
-MOA07-BRS-HF,Moak et al.,2007,98,seven diagnostic groups,baroreflex slope Valsalva phase II,baroreflex,log HF,0.60,0.0001,TRUE,supine,TRUE,nih_goldstein,Results,NA
+VAL20-LF,Valenza et al.,2020,12,hypertensive,MSNA,sympathetic_direct,LF,-0.09,NA,TRUE,supine rest pooled with nitroprusside,FALSE,valenza,Results,10.22489/cinc.2020.365
+VAL20-SAI,Valenza et al.,2020,12,hypertensive,MSNA,sympathetic_direct,SAI,0.475,0.02,TRUE,supine rest pooled with nitroprusside,FALSE,valenza,Results,10.22489/cinc.2020.365
+MAR16-LFNU,Marchi et al.,2016,7,healthy,calibrated MSNA LF,sympathetic_direct,LFnu,0.417,0.014,TRUE,pooled 0-60 deg head-up tilt,FALSE,porta_milan,Results,10.1152/ajpregu.00541.2015
+MOA07-DNE,Moak et al.,2007,12,autonomic failure and controls,cardiac NE spillover change,sympathetic_direct,delta LF,-0.09,NA,TRUE,yohimbine change score,FALSE,nih_goldstein,Results,10.1016/j.hrthm.2007.07.019
+MOA07-BRS-LF,Moak et al.,2007,98,seven diagnostic groups,baroreflex slope Valsalva phase II,baroreflex,log LF,0.72,0.0001,TRUE,supine,TRUE,nih_goldstein,Results,10.1016/j.hrthm.2007.07.019
+MOA07-BRS-HF,Moak et al.,2007,98,seven diagnostic groups,baroreflex slope Valsalva phase II,baroreflex,log HF,0.60,0.0001,TRUE,supine,TRUE,nih_goldstein,Results,10.1016/j.hrthm.2007.07.019
 RAH11-BRS-LF,Rahman et al.,2011,33,chronic autonomic failure,baroreflex slope Valsalva phase II,baroreflex,log LF,0.61,0.0005,TRUE,seated rest,TRUE,nih_goldstein,Results,10.1007/s10286-010-0098-y
 RAH11-BRS-LFA,Rahman et al.,2011,33,chronic autonomic failure,baroreflex slope Valsalva phase II,baroreflex,log LFa,0.47,0.009,TRUE,seated rest,TRUE,nih_goldstein,Results,10.1007/s10286-010-0098-y
 RAH11-BRS-LF-VAL,Rahman et al.,2011,33,chronic autonomic failure,baroreflex slope Valsalva phase II,baroreflex,log LF,0.69,0.0001,TRUE,during Valsalva,FALSE,nih_goldstein,Results,10.1007/s10286-010-0098-y
