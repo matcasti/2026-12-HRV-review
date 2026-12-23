@@ -13,10 +13,10 @@ Randall et al.,1991,Am J Physiol 260:H985,10.1152/ajpheart.1991.260.3.H985,dispe
 Kingwell et al.,1994,Circulation 90:234,10.1161/01.cir.90.1.234,correlation coefficients,medium,AHA Journals
 Pagani et al.,1997,Circulation 95:1441,10.1161/01.CIR.95.6.1441,correlation coefficients; abstract gives p values only,medium,AHA Journals
 Bari et al.,2021,IEEE EMBC 5411,10.1109/EMBC46164.2021.9630873,SAI versus MSNA coefficients,medium,IEEE
-Taylor et al.,2001,Am J Physiol Heart Circ Physiol 280:H2804,10.1152/ajpheart.2001.280.6.H2804,"double blockade values at rest; the abstract was read and reports that beta blockade enhances respiratory sinus arrhythmia at every frequency",medium,APS
-Craft and Schwartz,1995,Am J Physiol,PMID 7733345,all data; age and intrinsic heart rate,low,APS
-Warren et al.,1997,Am J Physiol,PMID 9277531,all data,low,APS
-Bernardi et al.,1990,Cardiovasc Res,PMID 2097063,all data,low,Oxford University Press
+Taylor et al.,2001,Am J Physiol Heart Circ Physiol 280:H2804,10.1152/ajpheart.2001.280.6.H2804,double blockade values at rest; the abstract was read and reports that beta blockade enhances respiratory sinus arrhythmia at every frequency,medium,APS
+Craft and Schwartz,1995,Am J Physiol,10.1152/ajpheart.1995.268.4.h1441,all data; age and intrinsic heart rate; Europe PMC records no open version,low,APS
+Warren et al.,1997,Am J Physiol,10.1152/ajpregu.1997.273.2.r495,"all data; the published title places the recording during exercise, so eligibility at rest has to be checked against the full text",low,APS
+Bernardi et al.,1990,Cardiovasc Res,10.1093/cvr/24.12.969,"all data; the published title places the recording during submaximal dynamic exercise in transplanted and intact hearts, so eligibility at rest has to be checked against the full text",low,Oxford University Press
 Bolea et al.,2014,Annu Int Conf IEEE Eng Med Biol Soc 2014:3252,10.1109/embc.2014.6944316,"resting LF and HF power under blockade; the paper was read in full and its only table compares pure parasympathetic against pure sympathetic conditions, while the control versus blockade values appear in a figure only",closed,figures only; the paper was read
 Elstad et al.,2011,J Hypertens 29:1327,10.1097/HJH.0b013e328347a17a,"read in full: Table 2 publishes LF power of RR as Wilcoxon medians with 96% confidence interval, and every blockade value rounds to zero, so no ratio is defined; the control value and the design are usable in prose",closed,resolved
 Karmakar et al.,2011,Biomed Eng Online 10:17,10.1186/1475-925x-10-17,resting Poincare SD1 and SD2 under atropine infusion in humans; no spectral power reported,medium,not blocked; open access but reports no spectral power

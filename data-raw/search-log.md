@@ -686,3 +686,21 @@ Tygesen 2001 deserves a note of its own. PubMed record 11377364 confirms that
 no abstract was published, so nothing of its result is known beyond the title,
 and the correlational arm cannot use it even descriptively. It stays at the
 top of the priority list.
+
+### The sweep that closes the question for now
+
+The sixteen entries still open were put to Europe PMC in two queries, by digital
+object identifier and, for the three that had none recorded, by PubMed
+identifier. Europe PMC indexes PubMed Central and the open repositories
+together, so one answer settles whether a legal full text exists. All sixteen
+come back with `isOpenAccess` N, `inPMC` N and `hasPDF` N. There is no open
+version of any of them, and the remaining routes are the library and the
+authors.
+
+Three records were corrected in passing. Craft and Schwartz 1995 has the
+identifier 10.1152/ajpheart.1995.268.4.h1441. Warren and colleagues 1997 has
+10.1152/ajpregu.1997.273.2.r495, and its published title places the recording
+during exercise. Bernardi and colleagues 1990 has 10.1093/cvr/24.12.969, and
+its title places the recording during submaximal dynamic exercise in
+transplanted and intact hearts. The last two therefore need their eligibility
+at rest checked against the full text before anything is extracted from them.
