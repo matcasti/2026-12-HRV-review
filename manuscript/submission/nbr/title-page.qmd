@@ -1,0 +1,24 @@
+---
+format:
+  docx:
+    reference-doc: ../../ref.docx
+---
+
+**Sympathetic influence does not live in the variance: a specification error in
+resting heart rate variability**
+
+Matías Castillo-Aguilar ^a,^\*
+
+ORCID 0000-0001-7291-247X
+
+^a^ Escuela de Medicina, Universidad de Magallanes, Avenida Bulnes 01855,
+Punta Arenas, Chile
+
+\* Corresponding author. Matías Castillo-Aguilar, Escuela de Medicina,
+Universidad de Magallanes, Avenida Bulnes 01855, Punta Arenas, Chile.
+E-mail address: matias.castillo@umag.cl
+
+**Article type.** Review Article
+
+**Keywords.** heart rate variability; autonomic nervous system;
+identifiability; sinoatrial node; construct validity

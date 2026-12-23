@@ -2,7 +2,8 @@
 # Figures of the main text ------------------------------------------------
 #
 # The documents call the builders directly at render time; this script saves the
-# same five figures as PNG for anyone who wants them outside the manuscript.
+# same five figures outside the manuscript: a vector PDF, which is what a
+# journal asks for, and a PNG at 320 dpi for anyone who needs a bitmap.
 
 source(here::here("R", "_functions.R"))
 source(here::here("R", "_figures.R"))
@@ -47,5 +48,12 @@ for (name in names(figures)) {
     dpi    = 320,
     device = ragg::agg_png
   )
-  cat("figures/", name, ".png\n", sep = "")
+  ggsave(
+    here::here("figures", paste0(name, ".pdf")),
+    figure$plot,
+    width  = figure$width,
+    height = figure$height,
+    device = grDevices::cairo_pdf
+  )
+  cat("figures/", name, ".png and .pdf\n", sep = "")
 }

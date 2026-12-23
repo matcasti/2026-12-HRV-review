@@ -1,0 +1,63 @@
+---
+title: "Cover letter"
+format:
+  docx:
+    reference-doc: ../../ref.docx
+---
+
+To: The Editors, Neuroscience & Biobehavioral Reviews
+
+Dear Editors,
+
+I am submitting the review article "Sympathetic influence does not live in the
+variance: a specification error in resting heart rate variability" for
+consideration as a Review Article.
+
+Three decades of work have established, index by index, that spectral measures
+of heart rate variability recorded at rest do not index cardiac sympathetic
+activity. The assumption nonetheless returns with each new index: in 2026 a
+methodological guideline declared the ratio of low to high frequency power
+invalid while two reviews from the previous year were still using it, one of
+them as the primary outcome of a meta-analysis. This article does not restate
+that criticism. It reframes it as a specification problem: at rest the
+sympathetic influence resides in the level of the RR interval series, and every
+variability index is invariant to the level, so no refinement of resting
+analysis can recover the parameter. Stated that way, the criticism predicts
+where the next failure will appear instead of recording the last one, and it
+yields a concrete agenda, since identification then requires perturbation.
+
+The argument is assembled from four streams of already published evidence:
+autonomic blockade and surgical or traumatic interruption of the cardiac
+sympathetic supply, concurrent validity against directly measured sympathetic
+activity, the transfer kinetics of the sinoatrial node, and a count of how
+current the practice remains. The extracted comparisons are brought together
+quantitatively where that is informative, and the article says plainly where
+pooling would not be: the outcomes of the blockade studies are reported in units
+that cannot be reconciled and most post-blockade means approach zero, so no
+pooled estimate is offered. The synthesis is in the service of the conceptual
+argument rather than the other way round.
+
+The article reports no new data. Every number comes from a published source,
+every extracted row carries its page or table of origin and the DOI of the
+article it came from, and no value was read off a figure. The extraction tables,
+the analysis code and the figures are public, so a reader can rebuild each
+number. The manuscript is not under consideration anywhere else, and no part of
+it has been published before except for the preprint cited in the text, which is
+my own earlier theoretical work and is declared as such.
+
+Two things the article says about itself should be visible to you from the
+start. Screening was carried out by one reviewer, which is the review's heaviest
+limitation and is stated in the abstract, the methods and the limitations.
+And the conclusion points toward the class of models I develop, which is a risk
+of confirmation bias; the manuscript carries a declaration of that intellectual
+interest.
+
+I have no competing financial interests. I am happy to suggest reviewers if
+that would help.
+
+Yours sincerely,
+
+Matías Castillo-Aguilar
+Escuela de Medicina, Universidad de Magallanes
+Punta Arenas, Chile
+matias.castillo@umag.cl

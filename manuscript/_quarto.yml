@@ -20,6 +20,7 @@ format:
     df-print: kable
   docx:
     reference-doc: ref.docx
+    number-sections: true
     echo: false
 
 execute:

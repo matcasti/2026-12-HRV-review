@@ -1,0 +1,12 @@
+---
+title: "Highlights"
+format:
+  docx:
+    reference-doc: ../../ref.docx
+---
+
+- Resting HRV indices are location invariant, so sympathetic change cannot move them
+- Muscarinic blockade removes up to 99.9 % of resting power; metoprolol raises it
+- Cutting the cardiac sympathetic supply leaves resting LF and HF power unchanged
+- Sympathetic transfer to the RR interval is negligible above 0.15 Hz
+- Identifying the sympathetic parameter needs perturbation, not a new resting index

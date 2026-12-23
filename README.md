@@ -14,8 +14,8 @@ The article is written in English and lives in full in `manuscript/manuscript.qm
 | `data-raw/` | How those rows were obtained: search protocol, literal queries, search log. No data |
 | `R/` | Shared functions and figure builders, two numbered scripts and four checks |
 | `output/` | Effect sizes and the count of independent studies (CSV). Regenerated |
-| `figures/` | The five figures of the main text (PNG). Regenerated |
-| `manuscript/` | `manuscript.qmd`, `supplement.qmd`, `misc/` (bibliography and citation style) and the Word template |
+| `figures/` | The five figures of the main text, as vector PDF and as PNG. Regenerated |
+| `manuscript/` | `manuscript.qmd`, `supplement.qmd`, `misc/` (bibliography and citation style), `submission/` (the sources of each journal package) and the Word template |
 | `docs/` | Rendered documents, one directory per format. Regenerated |
 
 The flow runs one way, `data/` → `R/` → `output/` and `figures/` → `manuscript/` → `docs/`. What gets edited lives in `data/`, `R/` and `manuscript/`; everything else is regenerated and is not versioned.
@@ -57,6 +57,7 @@ make all
 | Article in HTML, with code and tables | `make report` | `docs/html/manuscript.html` |
 | Article in Word for the journal | `make manuscript` | `docs/word/` |
 | Supplementary material, one PDF | `make supplement` | `docs/pdf/supplement.pdf` |
+| Everything the journal asks to upload | `make submission` | `docs/submission/nbr/` |
 | Delete everything regenerable | `make clean` | |
 
 Without `make`, run the scripts in `R/` in the order its README gives, then `quarto render manuscript` and `quarto render manuscript/supplement.qmd`. Seeds are fixed, so the figures come out identical on each run with the same versions.
@@ -89,6 +90,8 @@ quarto preview manuscript
 Before opening a pull request, run `make check`. If you correct a figure in an extraction table, say so in the commit message with the digital object identifier and the table of the original article. That traceability is the asset of this project.
 
 ## Status
+
+Being prepared for Neuroscience & Biobehavioral Reviews, as a Review Article. The package is built by `make submission` from the sources in `manuscript/submission/nbr/`, whose `README.md` says what goes where and what is still the author's to write.
 
 Working draft. Fifteen full texts were obtained on 23 December 2026 and are extracted, so the three articles that could have changed a conclusion have all been read. What is still missing is listed in `data/unretrieved_studies.csv`: nine entries read in full that contribute no extractable row, each with the reason, and four not read, of which only Bari et al. 2021 belongs to a live stream. The supplement lists every work read in abstract only or not read at all. Two decisions are now open for the author rather than for the data: whether to pool, since the prespecified threshold of five independent studies is met in three subgroups, and how far to press the claim to novelty, since the 1997 committee report states the negative verdict directly.
 

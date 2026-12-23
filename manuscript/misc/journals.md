@@ -53,3 +53,14 @@ marker of cardiac sympathetic outflow, so the argument of this review is live
 in that journal. But its Review, Mini-Review and Systematic Review types are
 by invitation only. Perspectives is not marked that way, and is short. The way
 in is a proposal to the editor, not a submission.
+
+## Chosen, 23 December 2026
+
+Neuroscience & Biobehavioral Reviews, as a Review Article. The submission
+package is built by `make submission` from the sources in
+`manuscript/submission/nbr/`, and its README lists every requirement of the
+journal and what the author still has to supply. Three things about the writing
+changed for it: the abstract came down to 249 words, the Word output now
+numbers its sections, and the figures are also saved as vector PDFs. The
+earlier 488-word structured abstract is in the history of
+`manuscript/manuscript.qmd`.
