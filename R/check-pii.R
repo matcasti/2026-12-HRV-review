@@ -1,7 +1,9 @@
 #!/usr/bin/env Rscript
-# 05-check-pii.R -- looks for personal data in the files git would version
+# Personal data in the versioned files ------------------------------------
+#
+# Looks for personal data in the files git would version
 # (Chilean national ID numbers, emails, phone numbers). Exits with a non-zero
-# status if it finds any, so it can run before every push (`make check`).
+# status if it finds any, so it runs before every push (`make check`).
 # The corresponding author's institutional email is public and is allowed.
 
 PATTERNS <- c(

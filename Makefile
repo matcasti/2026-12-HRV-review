@@ -1,66 +1,71 @@
-# ==============================================================================
-# Sympathetic influence does not live in the variance -- rebuilds all that can be
-# rebuilt.  `make help`.
+# Sympathetic influence does not live in the variance. Run `make help`.
 #
-#   data-raw/    extraction tables, edited by hand (never written by the code)
-#   docs/html/   <- make html        article in HTML (text, tables, figures, code)
-#   docs/word/   <- make docx        article in Word for the journal
-#   docs/pdf/    <- make supplement  supplementary material in one PDF, via Typst
-#                <- make pdf         article in PDF, via LaTeX
-# Each format goes to its own output directory.
-#
-# Figures and the derivatives in data/ are computed inside the documents at
-# render time. Works with GNU Make 3.81 (the macOS version) and later.
-# ==============================================================================
+# Only the steps whose code or inputs changed are run again.
+# Works with GNU Make 3.81 (the version macOS ships) and later.
 
 RSCRIPT ?= Rscript
 QUARTO  ?= quarto
-SRC     := manuscript
+
+LIB := R/_functions.R
+
+RESULTS := output/blockade_effects.csv output/correlation_effects.csv \
+           output/study_counts.csv
+
+FIGURES := figures/fig1-argument.png
 
 .DEFAULT_GOAL := help
-.PHONY: help all tools check html docx supplement pdf preview clean
+.PHONY: help all check check-references results figures report manuscript supplement clean
 
-help:  ## list the targets
-	@echo "Critical review of HRV and sympathetic activity -- targets:"
-	@echo "  make all         checks, article in HTML and in Word, supplement in PDF"
-	@echo "  make check       integrity of the extraction tables and search for personal data"
-	@echo "  make html        article in HTML                  -> docs/html/paper.html"
-	@echo "  make docx        article in Word (template in manuscript/templates/ref.docx) -> docs/word/"
-	@echo "  make supplement  supplementary material, one PDF  -> docs/pdf/supplement.pdf"
-	@echo "  make pdf         article in PDF via LaTeX (needs TinyTeX: quarto install tinytex) -> docs/pdf/"
-	@echo "  make preview     live preview while editing"
-	@echo "  make clean       delete the rendered output and the regenerable derivatives"
-	@echo "  make tools       check that R, Quarto and the R packages are installed"
+help:
+	@echo "make check            tables, citations and personal data, and the functions on simulated data"
+	@echo "make check-references resolve every DOI against Crossref again (needs the network)"
+	@echo "make results          effect sizes, in output/ (seconds)"
+	@echo "make figures          the five figures, in figures/"
+	@echo "make report           article in HTML, in docs/html/"
+	@echo "make manuscript       article in Word for the journal, in docs/word/"
+	@echo "make supplement       supplementary material in PDF, in docs/pdf/"
+	@echo "make all              check, results, figures, report, manuscript and supplement"
+	@echo "make clean            delete everything that can be regenerated"
 
-all: tools check html docx supplement  ## everything that does not need LaTeX
+all: check results figures report manuscript supplement
 
-tools:  ## R, Quarto and the R packages
-	@command -v $(RSCRIPT) >/dev/null || { echo "Rscript not found (R >= 4.3 required)"; exit 1; }
-	@command -v $(QUARTO)  >/dev/null || { echo "quarto not found"; exit 1; }
-	@$(RSCRIPT) -e 'miss <- setdiff(c("data.table","ggplot2","patchwork","ragg","here","knitr","rmarkdown"), rownames(installed.packages())); if (length(miss)) { cat("Missing R packages:", miss, "\n"); quit(status = 1) }'
+# The functions are tested on simulated data and need no extraction table, so
+# the first of these runs for a reader who only wants to audit the code
+check:
+	$(RSCRIPT) R/check-functions.R
+	$(RSCRIPT) R/check-data.R
+	$(RSCRIPT) R/check-pii.R
 
-check:  ## every datum with a source and a DOI, no broken keys, no personal data in versioned files
-	$(RSCRIPT) R/04-check-data.R
-	$(RSCRIPT) R/05-check-pii.R
+check-references:
+	$(RSCRIPT) R/check-references.R
 
-html: check  ## article in HTML
-	$(QUARTO) render $(SRC) --to html
+results: $(RESULTS)
 
-docx: check  ## article in Word for the journal
-	$(QUARTO) render $(SRC) --to docx --output-dir ../docs/word
+figures: $(FIGURES)
 
-supplement: check  ## supplementary material in one PDF, typeset with Typst
-	$(QUARTO) render $(SRC)/supplement.qmd
+report: docs/html/manuscript.html
+
+manuscript: docs/word/manuscript.docx
+
+supplement: docs/pdf/supplement.pdf
+
+$(RESULTS): R/1-effect-sizes.R $(LIB) data/blockade_extraction.csv data/correlations_extraction.csv
+	$(RSCRIPT) R/1-effect-sizes.R
+
+$(FIGURES): R/2-figures.R R/_figures.R $(LIB) $(RESULTS) data/sa_node_kinetics.csv data/prevalence_counts.csv
+	$(RSCRIPT) R/2-figures.R
+
+docs/html/manuscript.html: manuscript/manuscript.qmd manuscript/misc/ref.bib R/_figures.R $(LIB) $(RESULTS)
+	$(QUARTO) render manuscript --to html
+
+docs/word/manuscript.docx: manuscript/manuscript.qmd manuscript/misc/ref.bib R/_figures.R $(LIB) $(RESULTS)
+	$(QUARTO) render manuscript --to docx --output-dir ../docs/word
+
+# Typeset with the Typst engine Quarto bundles, so it needs no LaTeX
+docs/pdf/supplement.pdf: manuscript/supplement.qmd manuscript/misc/ref.bib $(LIB) $(RESULTS)
+	$(QUARTO) render manuscript/supplement.qmd
 	@mkdir -p docs/pdf
-	@mv $(SRC)/supplement.pdf docs/pdf/supplement.pdf
-	@echo "docs/pdf/supplement.pdf"
+	@mv manuscript/supplement.pdf $@
 
-pdf: check  ## article in PDF via LaTeX
-	$(QUARTO) render $(SRC) --to pdf --output-dir ../docs/pdf
-
-preview:
-	$(QUARTO) preview $(SRC) --to html
-
-clean:  ## none of this is versioned
-	rm -rf docs/html docs/word docs/pdf $(SRC)/_freeze $(SRC)/.quarto $(SRC)/supplement.pdf
-	find data -type f ! -name README.md -delete
+clean:
+	rm -rf docs output figures manuscript/_freeze manuscript/.quarto manuscript/supplement.pdf

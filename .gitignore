@@ -11,11 +11,9 @@ _freeze/
 **/*.quarto_ipynb
 *_files/
 
-# Quarto renders here (html, docx, pdf); regenerated with `make`
-docs/html/
-docs/word/
-docs/pdf/
-
-# generated outputs: regenerated from data-raw/ by the code
-data/*
-!data/README.md
+# Everything the code regenerates from data/: effect sizes, figures and the
+# rendered documents. The extraction tables in data/ are edited by hand and
+# ARE versioned, because they are the asset of this project.
+output/
+figures/
+docs/

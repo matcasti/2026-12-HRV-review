@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this material, please cite it as below."
+type: software
+title: "Sympathetic influence does not live in the variance: data and code"
+abstract: >-
+  Extraction tables, quantitative synthesis code and the Quarto manuscript of a
+  critical review of the sympathetic interpretation of heart rate variability
+  measured at rest.
+authors:
+  - family-names: Castillo-Aguilar
+    given-names: Matías
+    orcid: "https://orcid.org/0000-0001-7291-247X"
+    affiliation: "Escuela de Medicina, Universidad de Magallanes, Punta Arenas, Chile"
+repository-code: "https://github.com/matcasti/2026-12-HRV-review"
+license: MIT
+keywords:
+  - heart rate variability
+  - autonomic nervous system
+  - identifiability
+  - sinoatrial node
+  - construct validity

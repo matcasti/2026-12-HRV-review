@@ -4,73 +4,77 @@ A critical review of the sympathetic interpretation of heart rate variability me
 
 **Thesis.** At rest the sympathetic influence on the RR interval resides in the first moment of the series, its level, and not in the second, its dispersion. Since every HRV index is location invariant, the error is not one of band interpretation but one of model specification.
 
-The article is written in English and lives in full in `manuscript/paper.qmd`.
+The article is written in English and lives in full in `manuscript/manuscript.qmd`.
 
-## Requirements
+## Repository structure
 
-- R ≥ 4.3 with `data.table`, `ggplot2`, `patchwork`, `ragg`, `here`, `knitr` and `rmarkdown`. Optional: `metafor`.
-- [Quarto](https://quarto.org) ≥ 1.4 (tested with 1.7).
-- GNU Make (the version shipped with macOS is enough). Optional, since everything also runs without it.
-- For the article in PDF only: LaTeX (`quarto install tinytex`). HTML, Word and the supplementary PDF do not need it, because the supplement is typeset with the Typst engine that Quarto already bundles.
+| Path | Contents |
+|:-----|:---------|
+| `data/` | The extraction tables, edited by hand. They are the dataset and the asset of the project, and the `README.md` there is their dictionary |
+| `data-raw/` | How those rows were obtained: search protocol, literal queries, search log. No data |
+| `R/` | Shared functions and figure builders, two numbered scripts and four checks |
+| `output/` | Effect sizes and the count of independent studies (CSV). Regenerated |
+| `figures/` | The five figures of the main text (PNG). Regenerated |
+| `manuscript/` | `manuscript.qmd`, `supplement.qmd`, `misc/` (bibliography and citation style) and the Word template |
+| `docs/` | Rendered documents, one directory per format. Regenerated |
 
-`make tools` checks that everything is installed.
+The flow runs one way, `data/` → `R/` → `output/` and `figures/` → `manuscript/` → `docs/`. What gets edited lives in `data/`, `R/` and `manuscript/`; everything else is regenerated and is not versioned.
 
-```r
-install.packages(c("data.table", "ggplot2", "patchwork", "ragg", "here", "knitr", "rmarkdown"))
+## What makes it verifiable
+
+Five rules, each enforced by a check rather than by discipline.
+
+1. **No figure is ever read for a number.** A study whose values exist only in a plot goes to `data/unretrieved_studies.csv` with the datum it is missing, not into the dataset.
+2. **Every row declares where it was read.** `source_location` gives the table or section, `doi` gives the article, and `R/check-data.R` fails if either is absent. The supplement prints each row with the citation of its source, joined through that same identifier.
+3. **Every reference says what was read of it.** `[TC]` full text, `[R]` abstract only, `[S]` neither. Everything else in an entry is generated from Crossref metadata, and `R/check-references.R` resolves all 123 identifiers again and compares. That check is what found two identifiers pointing at a different article altogether.
+4. **Flags are columns, not filters.** A problematic row is marked and kept, so a reader sees what was excluded and why.
+5. **No pooled estimate below five independent studies.** The threshold was fixed in the protocol before searching, and no subgroup reaches it, which `output/study_counts.csv` states.
+
+Percentages quoted in the article are computed from the tables at render time, never typed, so a correction to a row reaches the prose.
+
+## How to reproduce
+
+Everything runs from the root of the repository. The checks need nothing beyond what is versioned here:
+
+```bash
+make check
 ```
 
-## Reproducing it
-
-Everything runs from the root of the repository.
+That tests the functions on simulated data, verifies the tables, the citations and the verification markers, and looks for personal data in the versioned files. To rebuild everything, which takes under a minute:
 
 ```bash
 make all
 ```
 
-That verifies the data, looks for personal data in the versioned files, and renders the article in HTML and in Word, plus the supplementary material in PDF. `make help` lists every target.
+`make help` lists every target. `make check-references` is the only one that needs the network, because it queries Crossref.
 
 | To do this | Run | Output |
-|---|---|---|
-| Check the extraction tables, the citations and personal data | `make check` | |
-| Article in HTML (text, tables, figures and code) | `make html` | `docs/html/paper.html` |
-| Article in Word for the journal | `make docx` | `docs/word/` |
+|:---|:---|:---|
+| Checks that need no network | `make check` | |
+| Resolve every DOI against Crossref again | `make check-references` | `output/reference-check.csv` |
+| Effect sizes | `make results` | `output/` |
+| The five figures | `make figures` | `figures/` |
+| Article in HTML, with code and tables | `make report` | `docs/html/manuscript.html` |
+| Article in Word for the journal | `make manuscript` | `docs/word/` |
 | Supplementary material, one PDF | `make supplement` | `docs/pdf/supplement.pdf` |
-| Article in PDF through LaTeX | `make pdf` | `docs/pdf/` |
-| Live preview while editing | `make preview` | |
-| Delete everything that can be regenerated | `make clean` | |
+| Delete everything regenerable | `make clean` | |
 
-Without `make`: `Rscript R/04-check-data.R`, `Rscript R/05-check-pii.R`, `quarto render manuscript --to html` and `quarto render manuscript/supplement.qmd`. Figures and the derivatives in `data/` are computed inside the documents at render time, and `freeze: auto` reuses the chunks that did not change.
+Without `make`, run the scripts in `R/` in the order its README gives, then `quarto render manuscript` and `quarto render manuscript/supplement.qmd`. Seeds are fixed, so the figures come out identical on each run with the same versions.
 
-## Layout
+## Requirements
 
-The root holds five directories, and each one carries a README of its own.
+R 4.6.1, [Quarto](https://quarto.org) 1.11.9 and GNU Make (the version macOS ships is enough). No LaTeX: the supplement is typeset with the Typst engine Quarto already bundles. Versions of the R packages used:
 
+| Package | Version | Package | Version |
+|:--------|:--------|:--------|:--------|
+| data.table | 1.18.6.1 | here | 1.0.2 |
+| ggplot2 | 4.0.5 | knitr | 1.52 |
+| patchwork | 1.3.2 | rmarkdown | 2.32 |
+| ragg | 1.6.0 | jsonlite | 2.0.0 |
+
+```r
+install.packages(c("data.table", "ggplot2", "patchwork", "ragg", "here", "knitr", "rmarkdown", "jsonlite"))
 ```
-├── README.md  LICENSE  Makefile  DESCRIPTION
-│
-├── R/                       Numbered code: setup, loading, effect sizes,
-│                            figures and the two checks
-├── manuscript/              The article and everything it needs to render
-│   ├── paper.qmd            The full text, in English, in one file
-│   ├── supplement.qmd       The supplementary material, in one file, to one PDF
-│   ├── references.bib       Bibliography with a verification marker
-│   ├── templates/           Word template and citation style
-│   └── _quarto.yml          Render configuration
-├── data-raw/                Extraction tables. Read only
-│   └── search/              Protocol, literal queries, search log
-├── data/                    Computed output. Regenerable, not versioned
-└── docs/                    Rendered output, one directory per format
-```
-
-The flow runs one way, `data-raw/` → `R/` → `manuscript/` → `docs/`. What gets edited lives in `data-raw/`, `R/` and `manuscript/`, while `docs/` and `data/` are regenerated.
-
-## The rules that keep it reproducible
-
-1. **`data-raw/` is read only.** No script writes there. A correction is made by editing the CSV by hand, with the source recorded in `source_location`.
-2. **No figure is ever read for a number.** A study whose values exist only in graphs goes to `unretrieved_studies.csv`.
-3. **Percentages are computed in the code**, never copied from an article that does not state them.
-4. **Flags are columns, not filters.** A problematic row is marked and kept.
-5. **No pooled estimate below five independent studies.** The threshold was fixed in the protocol before searching.
 
 ## For coauthors
 
@@ -78,22 +82,19 @@ Work in branches, one per section or per task.
 
 ```bash
 git checkout -b section/discussion
-# edit the corresponding section of manuscript/paper.qmd
-make preview
-git commit -am "Discussion: confront Castiglioni 2025"
+# edit the corresponding section of manuscript/manuscript.qmd
+quarto preview manuscript
 ```
 
-Before opening a pull request, run `make check`. It validates that every extraction row has a source, that every citation in the text exists in `manuscript/references.bib`, and that no versioned file carries personal data.
-
-If you correct a figure in an extraction table, say so in the commit message with the digital object identifier and the table of the original article. That traceability is the asset of this project.
+Before opening a pull request, run `make check`. If you correct a figure in an extraction table, say so in the commit message with the digital object identifier and the table of the original article. That traceability is the asset of this project.
 
 ## Status
 
-Working draft. What is still missing before submission is listed in `data-raw/unretrieved_studies.csv`, ordered by priority, and the first four could change the conclusions.
+Working draft. What is still missing before submission is listed in `data/unretrieved_studies.csv`, ordered by priority, and the first three could change a conclusion. The supplement lists every work read in abstract only or not read at all.
 
-## Licence
+## Licence and citation
 
-Two licences, one for each kind of material.
+Two licences, one for each kind of material. To cite the code and the data, see `CITATION.cff`.
 
-- **Manuscript, figures and extraction tables**, which is to say `manuscript/`, `data-raw/` and `docs/`: Creative Commons Attribution 4.0 International. See `LICENSE-CC-BY-4.0.md`.
+- **Manuscript, figures and extraction tables**, which is to say `manuscript/`, `data/` and `docs/`: Creative Commons Attribution 4.0 International. See `LICENSE-CC-BY-4.0.md`.
 - **Code**, which is to say `R/`, the `Makefile` and the render configuration: MIT. See `LICENSE`.

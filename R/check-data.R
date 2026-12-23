@@ -1,0 +1,141 @@
+#!/usr/bin/env Rscript
+# Integrity of the extraction tables and of the citations -----------------
+#
+# Every check here can be run without the network and fails loudly, so it can
+# run before a commit. What it protects is the traceability of the data: that
+# every row declares where its figures came from, that no vocabulary drifts,
+# and that no citation in the text is missing from the bibliography.
+
+source(here::here("R", "_functions.R"))
+
+problems <- character()
+
+check <- function(condition, message) {
+  if (!isTRUE(condition)) problems <<- c(problems, message)
+}
+
+blockade     <- read_data("blockade_extraction")
+correlations <- read_data("correlations_extraction")
+kinetics     <- read_data("sa_node_kinetics")
+unretrieved  <- read_data("unretrieved_studies")
+bibliography <- read_bibliography()
+
+# Provenance --------------------------------------------------------------
+
+## Every extracted figure declares the table or section it was read in
+check(all(nzchar(blockade$source_location)), "blockade: rows with no source_location")
+check(all(nzchar(correlations$source_location)), "correlations: rows with no source_location")
+
+## And the work it was read in, which is what lets a reader check it
+check(all(grepl("^10\\.", blockade$doi)), "blockade: rows with no DOI")
+check(all(nzchar(kinetics$verified_in)), "kinetics: parameters with no source")
+
+# Vocabularies ------------------------------------------------------------
+
+## A column outside its vocabulary would be treated as its default downstream,
+## so each is required explicitly rather than inferred
+check(all(blockade$disp_type %in% c("SD", "SEM", "SE_median", "IQR", "undeclared")),
+      "blockade: disp_type outside the vocabulary")
+check(all(blockade$scale %in% c("identity", "log")), "blockade: scale outside the vocabulary")
+check(all(blockade$center %in% c("mean", "median")), "blockade: center outside the vocabulary")
+check(all(correlations$reference_class %in% c("sympathetic_direct", "baroreflex")),
+      "correlations: reference_class outside the vocabulary")
+check(all(correlations$meets_rest_criterion %in% c("TRUE", "FALSE", "UNCLEAR")),
+      "correlations: meets_rest_criterion outside the vocabulary")
+check(all(kinetics$verification_status %in% c("primary", "secondary")),
+      "kinetics: verification_status outside the vocabulary")
+
+## A median does not come with an SD around a mean, and the other way round
+check(all(blockade[center == "median", disp_type] %in% c("SE_median", "IQR")),
+      "blockade: a median row declaring SD or SEM")
+check(all(blockade[disp_type %in% c("SE_median", "IQR"), center] == "median"),
+      "blockade: a dispersion of a median in a row whose centre is a mean")
+
+# Ranges ------------------------------------------------------------------
+
+## Power and variance are positive on the original scale, while a mean of
+## logarithms may be negative
+check(all(blockade[scale == "identity", mean_pre] > 0) &&
+        all(blockade[scale == "identity", mean_post] >= 0),
+      "blockade: a non-positive mean on the identity scale")
+
+check(all(is.na(correlations$r) | abs(correlations$r) <= 1),
+      "correlations: an r outside [-1, 1]")
+
+## A row with no coefficient must be flagged as such, and the other way round
+check(all(correlations[is.na(r), r_reported == FALSE]),
+      "correlations: a row with no r flagged as reported")
+
+## Fisher z needs n > 3
+check(all(correlations[r_reported == TRUE & !is.na(n), n > 3]),
+      "correlations: n <= 3 in a row with an r")
+
+# Consistency between tables ----------------------------------------------
+
+## No study is both extracted and declared unretrieved. The key is author and
+## year, because there are two different Paganis and a surname alone would
+## report a study as extracted that is not.
+study_key <- function(author, year) paste(tolower(trimws(author)), year)
+both <- intersect(study_key(blockade$author, blockade$year),
+                  study_key(unretrieved$study, unretrieved$year))
+check(length(both) == 0,
+      paste("study both extracted and unretrieved:", paste(both, collapse = ", ")))
+
+# Citations ---------------------------------------------------------------
+
+## Every citation in the text has an entry, and every entry is cited. Quarto
+## cross-references (@sec-, @fig-, @tbl-) are not citations.
+documents <- list.files(here::here("manuscript"), pattern = "\\.qmd$", full.names = TRUE)
+text <- unlist(lapply(documents, readLines, encoding = "UTF-8", warn = FALSE))
+
+citations <- unlist(regmatches(
+  text,
+  gregexpr("(?<![[:alnum:]._])@[[:alpha:]][[:alnum:]_:-]*", text, perl = TRUE)
+))
+citations <- unique(sub("^@", "", citations))
+citations <- citations[!grepl("^(sec|fig|tbl|eq|lst|thm|lem|cor|prp|cnj|def|exm|exr|sol|rem)-", citations)]
+
+## The supplement cites each extracted work from inside its tables, through
+## the DOI, so those citations exist in the rendered document and not in the
+## source. They are added here rather than left to read as uncited.
+cited_in_tables <- unlist(lapply(
+  c("blockade_extraction", "correlations_extraction", "prevalence_examples"),
+  function(name) {
+    table <- read_data(name)
+    bibliography$key[match(tolower(table$doi), tolower(bibliography$doi))]
+  }
+))
+citations <- union(citations, cited_in_tables[!is.na(cited_in_tables)])
+
+broken <- setdiff(citations, bibliography$key)
+check(length(broken) == 0,
+      paste("citations with no entry:", paste(broken, collapse = ", ")))
+
+uncited <- setdiff(bibliography$key, citations)
+check(length(uncited) == 0,
+      paste("entries never cited:", paste(uncited, collapse = ", ")))
+
+## Every entry says what was read of it, because the claim the review makes
+## about its own sources rests on that marker
+check(all(!is.na(bibliography$marker)),
+      paste("entries with no verification marker:",
+            paste(bibliography[is.na(marker), key], collapse = ", ")))
+
+# Report ------------------------------------------------------------------
+
+if (length(problems)) {
+  cat("FAILURES:\n")
+  cat(paste0("  - ", problems, collapse = "\n"), "\n")
+  quit(status = 1)
+}
+
+cat("Data: every check passed.\n")
+cat(sprintf("  blockade: %d rows, %d studies\n", nrow(blockade), uniqueN(blockade$author)))
+cat(sprintf("  correlations: %d rows, %d studies, %d clusters\n",
+            nrow(correlations), uniqueN(correlations$study), uniqueN(correlations$cluster_id)))
+cat(sprintf("  unretrieved: %d\n", nrow(unretrieved)))
+cat(sprintf("  references: %d entries, all cited; markers [TC] %d, [R] %d, [S] %d\n",
+            nrow(bibliography),
+            sum(bibliography$marker == "TC"),
+            sum(bibliography$marker == "R"),
+            sum(bibliography$marker == "S")))
