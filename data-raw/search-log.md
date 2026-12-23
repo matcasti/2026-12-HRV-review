@@ -636,3 +636,53 @@ year and title with the deposited record. It reports 123 of 123 matching. A
 second script, `R/check-functions.R`, tests the effect-size functions on
 simulated data whose answer is known in advance and reads no extraction table,
 so the computations can be audited by a reader who does not have the data.
+
+## 23 December 2026, hunting the full texts that were still missing
+
+Every entry in `data/unretrieved_studies.csv` was taken through the legal open
+access routes in turn: Unpaywall and OpenAlex location records, PubMed Central,
+Europe PMC, publisher free versions, and institutional or author repositories.
+No source outside those routes was used.
+
+### Two full texts obtained
+
+1. **Zaza and Lombardi 2001**, the closest precedent on the node as a
+   transducer, was found as an author copy mirrored on Zenodo (record
+   14481831) and read in full. Oxford University Press offers it to
+   subscribers only. It is an editorial built on a numerical model of the
+   pacemaker potential, so it publishes no table from which a row could be
+   taken, and its entry is now closed on that ground rather than on
+   inaccessibility. Three claims from it are now used in the text: the
+   intrinsic rate dependence of SDNN, CVNN, pNN50, total variance and the
+   absolute power of both bands, against the rate independence of the
+   normalised indices and of the LF to HF ratio; the agreement between the
+   slope the model predicts, 0.16 ms of SDNN per 10 beats per minute, and the
+   0.17 ms per 10 beats per minute that Tsuji and colleagues measured in the
+   Framingham cohort; and the zatebradine example, in which a blocker of the
+   funny current raised SDNN and baroreflex sensitivity with the LF to HF
+   ratio unchanged. The paper reaches the opposite practical conclusion from
+   this review, recommending the normalised indices precisely because they are
+   free of the rate dependence, and the discussion now states that inversion.
+2. **Koh et al. 1994** was read in full from the scanned PDF in PubMed Central
+   (PMC1160339), which the earlier log recorded as serving the abstract only.
+   The pre and post atropine powers are published only in three dimensional
+   figures, so the study still yields no extraction row and its entry is closed
+   for the reason Bolea, Miyabara and Silva were closed, namely figures only.
+   What the running text does publish is usable in prose.
+
+### What the publishers' own domains did
+
+The American Physiological Society, Wiley, the American Heart Association and
+Elsevier all served a bot verification page to the browser used here rather
+than the article, so Baumert 2009, Berntson 1997, Taylor 1998, Kingwell 1994,
+Pagani 1997, Berger 1989, Pomeranz 1985, Randall 1991, Jokkel 1995, Kienzle
+1992 and Tygesen 2001 remain unretrieved. OpenAlex reports no open location
+for any of them. The institutional repositories that hold the Melbourne and
+Bologna records of Martelli 2014 expose metadata without a file, the Adelaide
+repository that holds Baumert 2009 was returning a server error, and the
+Amsterdam record of Berntson 1997 links only to the publisher.
+
+Tygesen 2001 deserves a note of its own. PubMed record 11377364 confirms that
+no abstract was published, so nothing of its result is known beyond the title,
+and the correlational arm cannot use it even descriptively. It stays at the
+top of the priority list.

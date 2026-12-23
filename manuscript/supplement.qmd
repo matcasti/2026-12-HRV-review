@@ -332,6 +332,8 @@ knitr::kable(
 
 Blocked by the search environment were the programmatic interfaces of Europe PMC, NCBI E-utilities, Semantic Scholar and arXiv, together with the domains of the American Physiological Society, the American Heart Association journals, ScienceDirect, part of Wiley and Oxford University Press. Blocked by the site itself were the search interfaces of Semantic Scholar, CORE, Europe PMC and bioRxiv, and the individual article pages of PubMed.
 
+A second attempt on 23 December reached the record pages of PubMed, the scanned full texts in PubMed Central and the author copies deposited in Zenodo, which is where the two full texts recovered that day came from. The article domains of the American Physiological Society, the American Heart Association, Wiley and Elsevier answered the browser with a bot verification page rather than with the article, and the institutional repositories that hold the Melbourne and Bologna records of Martelli 2014 publish metadata without a file, so the remaining entries of @tbl-unretrieved stand as they were.
+
 # Verification of the bibliography
 
 Every work cited in this review carries a marker in the note field of its
