@@ -704,3 +704,75 @@ during exercise. Bernardi and colleagues 1990 has 10.1093/cvr/24.12.969, and
 its title places the recording during submaximal dynamic exercise in
 transplanted and intact hearts. The last two therefore need their eligibility
 at rest checked against the full text before anything is extracted from them.
+
+## 23 December 2026: fifteen full texts supplied
+
+Mati obtained fifteen of the sixteen remaining full texts through a university
+library and supplied them directly. They are Jokkel 1995, Pomeranz 1985, Randall
+1991, Berger 1989, Berntson 1997, Taylor 1998, Taylor 2001, Craft 1995, Warren
+1997, Bernardi 1990, Kingwell 1994, Kienzle 1992, Tygesen 2001, Baumert 2009 and
+Martelli 2014. Each was read in full. Every figure quoted in the manuscript was
+read from the text layer of the article or, where the scan carried no text
+layer, from the rendered page, and no number was read off a graph. Berntson 1997
+is an image-only scan and was read page by page.
+
+What each one yielded:
+
+- Jokkel 1995: supine LF 1,458 ± 960 to 86 ± 122 ms² under atropine, n = 16.
+  Extracted.
+- Taylor 1998: Tables 2, 3 and 4 give VLF, LF and respiratory band power under
+  atropine, atenolol and double blockade, each session against its own saline
+  control, n = 10. Nine rows extracted.
+- Taylor 2001: Table 2 gives respiratory band power under atenolol and double
+  blockade at increasing and at constant tidal volume, n = 10. Four rows.
+- Craft 1995: the Results give atropine alone on supine HF during metronome
+  breathing, n = 11 young and 10 old, and Table 3 gives double blockade in both
+  age groups and both breathing conditions. Twelve rows. The older group's
+  77.6 % fall is a floor effect, its baseline being 0.584 (beats/min)². Table 2's
+  footnote gives n = 9 for the older atropine subgroup against ten in the text;
+  the text was followed and the discrepancy noted.
+- Warren 1997: the exercise protocol carries a Rest column, so the resting rows
+  are eligible. Three rows, in undeclared units, with the placebo day as the
+  comparator. Esmolol lowers resting respiratory band power, which is the one
+  newly extracted result that runs against the asymmetry.
+- Randall 1991: six conscious dogs, means with standard deviations, so the
+  dispersion and the n that the secondary citation lacked are now on record.
+  Three rows. Its LF band is 0.003 to 0.09 Hz and is not the human band.
+- Bernardi 1990: eligible at rest from the seated baseline. No measurable LF
+  component in six transplant recipients against 56 ± 4 % of the shared power in
+  nine sedentary controls, and RR variance 15.0 ± 2.3 against 4,132 ± 1,371 ms².
+  Two rows in the surgical stratum, flagged as an unpaired control group.
+- Pomeranz 1985: publishes percentage change with the standard error of the mean
+  and no post blockade means, so it cannot be extracted. Its Table 1 and its
+  prose disagree on the standing atropine fall, 79 % against 72 %. Prose only.
+- Berger 1989: the sympathetic corner frequency of 0.01 to 0.02 Hz, the 1.7 s
+  delay, the phase slope near 600 degrees per Hz and the 0.15 Hz limit are on
+  page H147 and are now primary in the kinetics table. The vagal corner is given
+  only as a family of curves and stays attributed to the secondary source.
+- Berntson 1997: a committee report with no primary data, and the most important
+  of the fifteen. It already states that LF power and the LF to HF ratio cannot
+  be used as indices of cardiac sympathetic control, on pages 637, 640 and 641,
+  citing the same evidence this review assembles. The claim to novelty was
+  narrowed accordingly.
+- Kingwell 1994: no relation between LF power and cardiac noradrenaline
+  spillover in sixteen subjects, stated in the Results and drawn in Figure 5
+  with no coefficient published. Two rows carrying a null and no value.
+- Kienzle 1992: coefficients against muscle sympathetic nerve activity and
+  noradrenaline, all negative. Eight rows. The recording is 24 to 48 h
+  ambulatory, so they fail the resting criterion.
+- Tygesen 2001: of sixteen coefficients, only the standing LF to HF ratio is
+  significant, at r = 0.81 and p = 0.0003. Eight rows.
+- Baumert 2009: Table 3 gives fourteen coefficients against cardiac noradrenaline
+  spillover in 27 subjects, none significant, after twenty minutes of supine
+  rest. Fourteen rows.
+- Martelli 2014: full text confirms the prose already written. Sheep, so it
+  enters no correlational row.
+
+Still unread: Bari and colleagues 2021, 10.1109/embc46164.2021.9630873, a
+conference communication reached only in abstract. A head-up tilt protocol does
+not meet the resting criterion, so it is not expected to bear on the conclusion.
+
+One metadata note. The Crossref record for Bernardi 1990 could not be fetched
+while this entry was written, so its bibliographic fields were taken from the
+article's own first page. `make check-references` should be run with network
+access to confirm them.

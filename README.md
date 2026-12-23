@@ -90,7 +90,7 @@ Before opening a pull request, run `make check`. If you correct a figure in an e
 
 ## Status
 
-Working draft. What is still missing before submission is listed in `data/unretrieved_studies.csv`, ordered by priority, and the first three could change a conclusion. The supplement lists every work read in abstract only or not read at all.
+Working draft. Fifteen full texts were obtained on 23 December 2026 and are extracted, so the three articles that could have changed a conclusion have all been read. What is still missing is listed in `data/unretrieved_studies.csv`: nine entries read in full that contribute no extractable row, each with the reason, and four not read, of which only Bari et al. 2021 belongs to a live stream. The supplement lists every work read in abstract only or not read at all. Two decisions are now open for the author rather than for the data: whether to pool, since the prespecified threshold of five independent studies is met in three subgroups, and how far to press the claim to novelty, since the 1997 committee report states the negative verdict directly.
 
 ## Licence and citation
 

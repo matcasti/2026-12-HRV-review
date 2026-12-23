@@ -17,7 +17,7 @@ One row per pre/post comparison within a study.
 | `study_id` | Unique key: study, band and intervention |
 | `author`, `year`, `n`, `species`, `posture` | Identification and design |
 | `stratum` | `pharmacological`, `surgical_denervation` or `denervated_then_blocked`. Only the first enters the main synthesis |
-| `intervention` | `muscarinic`, `beta`, `double`, `ganglionic`, `bilateral_vagotomy`, `ganglionated_plexi_ablation`, `placebo`, `central_sympatholytic` (clonidine lowers sympathetic outflow upstream rather than blocking the effector, so it is not a comparable blockade and is described separately) |
+| `intervention` | `muscarinic`, `beta`, `double`, `ganglionic`, `bilateral_vagotomy`, `ganglionated_plexi_ablation`, `cardiac_transplantation`, `placebo`, `central_sympatholytic` (clonidine lowers sympathetic outflow upstream rather than blocking the effector, so it is not a comparable blockade and is described separately) |
 | `drug_dose` | Drug and dose exactly as the article reports them |
 | `outcome`, `band`, `units` | Outcome, spectral band and units. `undeclared` where the article does not state them. `ln_ms2` marks power published as the natural logarithm of the variance |
 | `scale` | The scale `mean_*` and `disp_*` are on: `identity` (the figure is the power) or `log` (the figure is already its logarithm). It decides how the effect size is computed; see `R/_functions.R` |
@@ -44,7 +44,7 @@ One row per reported correlation. Rows without a coefficient are kept with `r_re
 | --- | --- |
 | `verified_in` | Source the figure was read in |
 | `primary_source_attributed` | Source that source attributes it to |
-| `verification_status` | `primary` or `secondary`. The filter cut-off figures are `secondary`: the original article was not accessible |
+| `verification_status` | `primary` or `secondary`. The sympathetic figures are `primary`: they are read from the original article (Berger, Saul and Cohen 1989, p. H147). The vagal cut-off stays `secondary`, because the article gives it only in a figure and states that it depends on the operating point |
 
 ## Files
 
