@@ -35,19 +35,18 @@ abstract: |
 ```{r}
 #| label: setup
 #| include: false
-here::i_am("manuscript/paper.qmd")
-source(here::here("R", "00-setup.R"))
-source(here::here("R", "utils.R"))
-source(here::here("R", "01-load-data.R"))
-source(here::here("R", "02-effect-sizes.R"))
-source(here::here("R", "03-figures.R"))
+here::i_am("manuscript/manuscript.qmd")
+source(here::here("R", "_functions.R"))
+source(here::here("R", "_figures.R"))
 
+## Effect sizes come from output/, written by R/1-effect-sizes.R, so the text
+## and the saved figures cannot quote different numbers
 blockade <- load_blockade()
-effects  <- compute_blockade_effects(blockade)
-corr     <- load_correlations()
-corr_eff <- compute_correlation_effects(corr)
-counts   <- load_prevalence_counts()
-rob      <- load_risk_of_bias()
+effects  <- read_output("blockade_effects")
+corr_eff <- read_output("correlation_effects")
+counts   <- read_data("prevalence_counts")
+kinetics <- read_data("sa_node_kinetics")
+rob      <- read_data("risk_of_bias")
 
 # Ranges quoted in the text are computed from the data so that they cannot fall
 # out of step when a figure is corrected or a study is added. Only the
@@ -60,8 +59,9 @@ musc <- effects[intervention == "muscarinic" & stratum == "pharmacological" &
 musc_lfhf <- musc[band %in% c("LF", "HF"), -100 * (ratio - 1)]
 musc_all  <- musc[outcome == "spectral_power", -100 * (ratio - 1)]
 musc_k    <- uniqueN(musc[, paste(author, year)])
-fmt1 <- function(x) formatC(x, format = "f", digits = 1, decimal.mark = ".")
-fmt0 <- function(x) formatC(round(x), format = "d", big.mark = ",")
+
+## Every figure quoted in the text is looked up by its study_id, so a
+## correction to an extraction row reaches the prose as well
 div_by <- function(id) fmt0(1 / effects[study_id == id, ratio])
 pc <- function(id) fmt1(abs(effects[study_id == id, pct_change]))
 
@@ -159,7 +159,7 @@ Muscarinic blockade suppresses between `r fmt1(min(musc_lfhf))` % and `r fmt1(ma
 
 ## What blockade was originally asked to establish
 
-Pharmacological blockade is not a late check on the sympathetic reading but the experiment that founded it, which is why its results carry the weight they do here. Akselrod and colleagues [-@akselrod1981] introduced the spectral decomposition of heart rate fluctuation in the dog and assigned the slower components to combined sympathetic and parasympathetic mediation, and Pomeranz and colleagues [-@pomeranz1985] carried the design into humans. Pagani and colleagues [-@pagani1986] then proposed that the LF component, in normalised units, marks sympathetic modulation and that the ratio of the two bands indexes the balance between branches, a reading developed into a general framework for exploring neural regulation in the frequency domain [@malliani1991] and codified for the field by the 1996 Task Force standard [@taskforce1996]. The practice criticised in this article is the direct inheritance of that codification.
+Pharmacological blockade is not a late check on the sympathetic reading but the experiment that founded it, which is why its results carry the weight they do here. Akselrod and colleagues [-@akselrod1981] introduced the spectral decomposition of heart rate fluctuation in the dog and assigned the slower components to combined sympathetic and parasympathetic mediation, and Pomeranz and colleagues [-@pomeranz1985] carried the design into humans. What that human study concluded is worth recording, because the field remembers the method and not the result: supine, the fluctuations below 0.12 Hz were mediated **entirely by the parasympathetic nervous system**, and the two branches shared them only on standing. Pagani and colleagues [-@pagani1986] then proposed that the LF component, in normalised units, marks sympathetic modulation and that the ratio of the two bands indexes the balance between branches, a reading developed into a general framework for exploring neural regulation in the frequency domain [@malliani1991] and codified for the field by the 1996 Task Force standard [@taskforce1996]. The practice criticised in this article is the direct inheritance of that codification.
 
 The founding claim was contested almost immediately by the same method. Jokkel, Bonyhay and Kollai [-@jokkel1995] applied complete autonomic blockade and concluded that in supine subjects the components around 0.1 Hz are mediated mainly by cholinergic mechanisms, so that the use of LF as a sympathetic index is questionable. Houle and Billman [-@houle1999] reached the same verdict in the dog. Goldberger and colleagues established the complementary half, that HRV dissociates from parasympathetic tone when tone is varied in graded fashion [@goldberger1994; @goldberger2001], and that adrenergic stimulation does not move the indices as the sympathetic reading requires [@ahmed1994]; the same group asked directly how sympathovagal balance ought to be measured and found no index that survives the question [@goldberger1999]. What follows is not a new line of criticism but the quantitative form of that one.
 
@@ -225,11 +225,11 @@ The third is the single most uncomfortable datum in the review, and it is human.
 
 The suppression figure close to 99 % circulates in reviews whose sources do not state it. Tracing it back uncovered three errors that propagate.
 
-The figure from Eckberg and Kuusela (2005) is not RR power. Their Table 2 is titled as one of baroreflex sensitivities, and the column usually cited as VLF power carries units of gain, (ms/mmHg)²/Hz, rather than units of interval variance. The page is internally inconsistent and cannot be resolved without the original PDF. That study is excluded from the dataset.
+The figure from Eckberg and Kuusela [-@eckberg2005] is not RR power. Their Table 2 is titled as one of baroreflex sensitivities, and the column usually cited as VLF power carries units of gain, (ms/mmHg)²/Hz, rather than units of interval variance. The page is internally inconsistent and cannot be resolved without the original PDF. That study is excluded from the dataset.
 
 There are two Billman articles from 2013 in the same journal, and the literature merges them. The LF/HF figure that moves from 1.1 to 8.4 under parasympathectomy plus beta blockade belongs to *Frontiers in Physiology*, volume 4, article 26 [@billman2013lfhf], which takes it second hand from the selective sinoatrial parasympathectomy of Randall and colleagues [-@randall1991] with neither dispersion nor n. The other, *Frontiers in Physiology*, volume 4, article 222 [@billman2013hr], reports neither LF nor LF/HF anywhere.
 
-The 1998 study on very low frequency oscillations is usually cited with its authors in the wrong order. It is Myers, Taylor, Carr and Eckberg, *Circulation*, volume 98, page 547, and its beta blocker was atenolol rather than propranolol.
+The 1998 study on very low frequency oscillations is usually cited with its authors in the wrong order. It is Taylor, Carr, Myers and Eckberg [-@taylor1998], and its beta blocker was atenolol rather than propranolol. Its own result belongs in this section: beta adrenergic blockade left very low and low frequency power unchanged and **doubled** respiratory frequency power, and the authors conclude that all three bands depend primarily on parasympathetic outflow.
 
 ## Risk of bias
 
@@ -295,7 +295,7 @@ Three articles remained behind inaccessible domains. Of the three, one is no lon
 
 Baumert et al. [-@baumert2009] was located in abstract and supports the conclusion rather than threatening it. In 27 subjects, eight healthy, twelve with depression and seven with panic disorder, there are no between group differences in either HRV or cardiac noradrenaline spillover, and the standard indices do not correlate with spillover. Only two symbolic dynamics measures show an association, and at the edge of significance, with $r = -0.37$ at $p = 0.05$ and $r = 0.34$ at $p = 0.06$. The authors themselves conclude that most HRV indices reflect vagal and not sympathetic activity. The full text remains behind a paywall, so the recording posture is unknown, as is whether the correlations were computed across all 27 subjects or within groups.
 
-The two still pending are Tygesen et al. (2001), the more serious of the two because its title asserts that HRV does correlate with cardiac noradrenaline spillover and no abstract is available, and Kienzle et al. (1992), for which there is no abstract either. No conclusion in this section should be published without those two having been read. A third, Taylor and colleagues [-@taylor2001], bears on the blockade section rather than this one and is still unretrieved; its subject is the sympathetic restraint of respiratory sinus arrhythmia, which if anything predicts the direction @sec-blockade reports for beta blockade.
+The two still pending are Tygesen et al. [-@tygesen2001], the more serious of the two because its title asserts that HRV does correlate with cardiac noradrenaline spillover and no abstract is available, and Kienzle et al. [-@kienzle1992], whose abstract was located after the first version of this review and reports the association in the direction this section predicts, with HRV related negatively to muscle sympathetic nerve activity and to noradrenaline in 23 patients with heart failure, and unrelated to ejection fraction or functional class. Its coefficients are still unread. No conclusion in this section should be published without those two having been read. A third, Taylor and colleagues [-@taylor2001], bears on the blockade section rather than this one, and its abstract was obtained while the present version was prepared. In ten volunteers breathing at thirteen controlled frequencies, beta adrenergic blockade **enhanced** respiratory sinus arrhythmia at every frequency, fourfold at some, and the authors conclude that cardiac sympathetic outflow reduces heart period oscillations across the band. That is the direction @sec-blockade reports for beta blockade, obtained by a different design, and it supplies the mechanism: withdrawing the sympathetic branch removes a restraint rather than removing a source. The full text, which carries the double blockade values at rest, is still unretrieved.
 
 # Sinoatrial node kinetics and band dependent observability {#sec-kinetics}
 
@@ -314,7 +314,7 @@ That asymmetry appears again in the frequency domain. Sympathetic transfer to th
 #| fig-cap: "Why the LF band cannot carry a sympathetic signal. Gain of each branch against frequency, as a fraction of its direct current gain. **These are the canonical filter forms of the transfer function literature evaluated at the corner frequencies tabulated in the supplementary material, not a fit to data**, and the shaded ribbon spans the published interval of each corner rather than an uncertainty. Across the LF band, where the sympathetic claim is made, the vagal branch transmits almost unattenuated while the sympathetic branch has already fallen close to zero. Where the sympathetic branch does transmit, below roughly 0.04 Hz, it shares the band with every other slow regulator."
 #| fig-width: 6.0
 #| fig-height: 3.2
-plot_kinetics()
+plot_kinetics(kinetics)
 ```
 
 The parameters, with the source in which each was verified and its verification status, accompany this work as supplementary material, and three traceability warnings are needed. The first is that the figure of 0.15 Hz which circulates as the sympathetic corner is in fact the vagal corner, while the sympathetic one is an order of magnitude lower. The second is that the only numerical values of corner frequency, damping and delay published by the transfer function review belong to the peripheral arc in the rat and not to heart rate control, so they should not be cited as the sympathetic corner of the sinoatrial node. The third was found while preparing @fig-kinetics and is new to this review. The secondary source tabulates both a vagal corner of 0.12 to 0.15 Hz and a vagal gain of 80 % of direct current retained at 0.5 Hz, and those two figures are not mutually consistent: a first order low pass with a corner in that interval retains between 23 % and 29 % at 0.5 Hz, not 80 %. One of the two is wrong, or the vagal branch is not first order in the regime where the 80 % was measured. The figure therefore plots the corner frequencies and omits the 80 %, and the argument is built on the separation between the two corners, which is the quantity the primary source confirms.
@@ -501,7 +501,7 @@ The non separability of the two branches from RR data under simple linear dynami
 
 A critique owes its strongest opponents their best argument, and the sympathetic reading has one that is rarely stated plainly by its critics. It does not rest on the claim that LF power equals sympathetic traffic. It rests on the claim that under a graded provocation the normalised indices move in the direction the autonomic physiology predicts, repeatedly and across laboratories, as in the graded head-up tilt experiments [@montano1994] and in the symbolic analyses that followed them [@porta2007]; and the tradition maintains that this coherence is evidence that the indices track something real about sympathetic modulation [@larovere2020].
 
-The present argument concedes the observation and declines the inference, for a reason @sec-blockade and @sec-kinetics have already supplied. Tilt is a perturbation, not a resting state, and under a perturbation the level moves too. An index that is a ratio of two invariant quantities can move under tilt through its denominator alone, which is exactly what the tolterodine result shows happening with no adrenergic involvement whatever. The coherence across laboratories is therefore real and is evidence of something; it is not evidence that the quantity recovered is sympathetic, and it says nothing at all about the resting recording, which is where the practice criticised here is applied. Zaza and Lombardi [@zaza2001] put the matter from the side of the effector two decades ago, asking what the sinus node does to any autonomic index built on top of it, and that paper remains the nearest statement of the present position from within the tradition; it is also one of the three full texts this review could not obtain, which @sec-limitations records.
+The present argument concedes the observation and declines the inference, for a reason @sec-blockade and @sec-kinetics have already supplied. Tilt is a perturbation, not a resting state, and under a perturbation the level moves too. An index that is a ratio of two invariant quantities can move under tilt through its denominator alone, which is exactly what the tolterodine result shows happening with no adrenergic involvement whatever. The coherence across laboratories is therefore real and is evidence of something; it is not evidence that the quantity recovered is sympathetic, and it says nothing at all about the resting recording, which is where the practice criticised here is applied. Zaza and Lombardi [@zaza2001] put the matter from the side of the effector two decades ago, asking what the sinus node does to any autonomic index built on top of it, and that paper remains the nearest statement of the present position from within the tradition; it is also one of the full texts this review could not obtain, which @sec-limitations records.
 
 ## Two technical opponents to be refuted rather than avoided
 
@@ -513,7 +513,7 @@ Candia-Rivera, de Vico Fallani and Chavez [@candiarivera2025] construct time res
 
 The sympathetic and parasympathetic activity indices of Valenza and colleagues [@valenza2018] model interbeat times as a point process with inverse Gaussian waiting and build two indices as linear combinations of Laguerre coefficients, with weights obtained by regression on autonomic blockade data from seven subjects. Two observations follow. Their calibration strategy is in principle the right one, since using blockade as an external constraint is what our proposition demands. And the method models the mean of the RR series rather than its variance, which places its sympathetic signal precisely where this work holds that it resides. It is not a counterexample but a confirmation of the framing.
 
-What does remain in question is its reach. The kernels come from seven subjects and are applied as fixed. The scales are arbitrary. The validation is against manoeuvres, which is to say against non stationary perturbations, exactly the regime in which our argument predicts the information is available. And their resting values were never contrasted against an independent sympathetic measure. A second group reported that the same index does not correlate with any marker of MSNA.
+What does remain in question is its reach. The kernels come from seven subjects and are applied as fixed. The scales are arbitrary. The validation is against manoeuvres, which is to say against non stationary perturbations, exactly the regime in which our argument predicts the information is available. And their resting values were never contrasted against an independent sympathetic measure. A second group applied the same expansion in twelve subjects under graded tilt and reported that the index was not correlated with any marker of muscle sympathetic nerve activity [@bari2021].
 
 The state space model of Yuda [@yuda2026] is the closest antecedent to a latent two branch estimate. Its own authors acknowledge that the conceptual system of equations was not fitted to data, that the regime labels are posterior to the analysis, and that the verification that $SDNN^2$ approximates the stationary variance of the Ornstein-Uhlenbeck process is tautological by construction. That admission is the argument of this work written by a third party without noticing it, because verifying that a location invariant statistic reproduces the diffusion parameter confirms the variance channel and says nothing whatever about the level.
 
@@ -562,7 +562,7 @@ One central figure is only partly verified. The primary source confirms in its a
 
 The proposition is stated rather than proved.
 
-The claim to novelty is bounded by the reach of the search. The adversarial check could not search full text in the blocked databases nor perform forward citation searching, which is exactly where a prior formalisation would appear. Three full texts that could change the verdict were not obtained, namely Zaza and Lombardi (2001) in *Cardiovascular Research* and in *Europace*, and Berntson et al. (1997) in *Psychophysiology*.
+The claim to novelty is bounded by the reach of the search. The adversarial check could not search full text in the blocked databases nor perform forward citation searching, which is exactly where a prior formalisation would appear. Two full texts that could change the verdict were not obtained, namely Zaza and Lombardi [-@zaza2001] and Berntson and colleagues [-@berntson1997]. An earlier version of this section counted three, by listing the first of them twice; there is one such paper and it is in *Cardiovascular Research*.
 
 The prevalence figures are a floor, and the examples are not a random sample. Searches were restricted to English and Spanish.
 
@@ -577,11 +577,21 @@ Two results in the rat remain bounded rather than explained, and both are set ou
 
 # Supplementary material {#sec-supplement}
 
-All searches were run on 7 December 2026. A single supplementary document accompanies this work, in three parts. The first gives the extraction from the blockade studies, the full computation of the effect sizes with their sensitivity to the assumed pre to post correlation, the count of independent studies that decides against pooling, and the risk of bias assessment. The second does the same for the correlational evidence, with the Fisher transformation and the clustering of rows that share a laboratory or a cohort. The third holds the search protocol with its criteria by stream, the literal queries of the prevalence audit and of the adversarial novelty check, the kinetic parameters with their verification status, the verified example articles, the studies that could not be retrieved with their digital object identifiers and the datum each is missing, and the domains the search environment could not reach.
+All searches were run on 7 December 2026. A single supplementary document accompanies this work, in four parts. The first gives the extraction from the blockade studies, the full computation of the effect sizes with their sensitivity to the assumed pre to post correlation, the count of independent studies that decides against pooling, and the risk of bias assessment. The second does the same for the correlational evidence, with the Fisher transformation and the clustering of rows that share a laboratory or a cohort. The third holds the search protocol with its criteria by stream, the literal queries of the prevalence audit and of the adversarial novelty check, the kinetic parameters with their verification status, the verified example articles, the studies that could not be retrieved with their digital object identifiers and the datum each is missing, and the domains the search environment could not reach. The fourth states what was read of every work cited here, and lists by name those read in abstract only and those not read at all.
 
-Three studies were definitively excluded after being retrieved. Bootsma et al. (2003) reports no post blockade HRV, so the datum does not exist. Ng and colleagues [-@ng2009] gave the drugs during exercise and their recordings are of recovery rather than of steady rest. And Jardine (2002) and Piccirillo (2009), routinely cited as human evidence, are in sheep and dogs respectively.
+Three studies were definitively excluded after being retrieved. Bootsma and colleagues [-@bootsma2003] publish no post blockade spectrum, so the row does not exist, although their conclusion is the one defended here: in 44 men they validated twelve indices against sympathetic and vagal tone determined by complete blockade and found every correlation with sympathetic tone below 0.31, while mean heart rate performed as well as the best index. Ng and colleagues [-@ng2009] gave the drugs during exercise and their recordings are of recovery rather than of steady rest. And Jardine and colleagues [-@jardine2002] and Piccirillo and colleagues [-@piccirillo2009], routinely cited as human evidence, are in sheep and dogs respectively.
 
 The most serious consequence of the unreachable domains is that forward citation searching from the precursor works was not possible.
+
+# Data and code availability {#sec-availability}
+
+Everything behind this article is public at <https://github.com/matcasti/2026-12-HRV-review>, under a Creative Commons Attribution licence for the text, the figures and the extraction tables, and an MIT licence for the code.
+
+The extraction tables are the dataset. Each row carries the exact table or section it was read in and the digital object identifier of the article it was read from, and the supplementary tables print each row beside the citation of that article, so a reader goes from a number to its source without leaving the document. Every percentage quoted in this article is computed from those tables when the document is rendered, never typed, so a correction to a row reaches the prose.
+
+Four checks run against the material rather than alongside it, and each fails loudly. The first tests the effect size functions on simulated data whose answer is known in advance, and reads no extraction table at all, so a reader who has only the code can confirm that the computations are what this article says they are. The second verifies that no extraction row lacks a source, that no column drifts outside its declared vocabulary, that every citation in the text has an entry and every entry is cited, and that every entry declares what was read of it. The third resolves all `r nrow(read_bibliography()[!is.na(doi)])` digital object identifiers in the bibliography against Crossref again and compares the stored author, year and title with what the publisher deposits; it is the check that found two identifiers in an earlier version of this bibliography pointing at an entirely different article. The fourth looks for personal data in every versioned file.
+
+Author, title, journal, volume, pages and year of every reference with an identifier are generated from the deposited metadata rather than typed. What is written by hand is the verification marker of each entry, and nothing else.
 
 # References {.unnumbered}
 

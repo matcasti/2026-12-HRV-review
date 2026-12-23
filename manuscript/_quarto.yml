@@ -3,11 +3,11 @@ project:
   output-dir: ../docs/html
   execute-dir: project
   render:
-    - paper.qmd
+    - manuscript.qmd
 
 lang: en
-bibliography: references.bib
-csl: templates/vancouver.csl
+bibliography: misc/ref.bib
+csl: misc/vancouver.csl
 
 format:
   html:
@@ -19,13 +19,7 @@ format:
     code-tools: true
     df-print: kable
   docx:
-    reference-doc: templates/ref.docx
-    echo: false
-  pdf:
-    documentclass: scrartcl
-    papersize: a4
-    number-sections: true
-    keep-tex: true
+    reference-doc: ref.docx
     echo: false
 
 execute:
