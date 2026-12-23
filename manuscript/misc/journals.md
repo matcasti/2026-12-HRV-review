@@ -64,3 +64,55 @@ changed for it: the abstract came down to 249 words, the Word output now
 numbers its sections, and the figures are also saved as vector PDFs. The
 earlier 488-word structured abstract is in the history of
 `manuscript/manuscript.qmd`.
+
+## Triple review, 23 December 2026
+
+Read whole, three times, before submission: as the journal's editor, as a
+reviewer and as a reader of the journal. Eleven changes, all in
+`manuscript/manuscript.qmd` unless said otherwise.
+
+As editor, on fit and on what Elsevier asks for in the manuscript itself:
+
+- A paragraph in section 1 saying where the practice actually lives, which is
+  psychophysiology, affective and cognitive neuroscience, stress, sleep and
+  exercise research and the wearables, and what a behavioural finding inherits
+  from the index.
+- A new discussion subsection, "What follows for the literatures that use the
+  index", with the three consequences for that work.
+- A paragraph in the cover letter on why this journal rather than a cardiology
+  one.
+- Funding (section 15) and Declaration of competing interest (section 16) now
+  stand in the manuscript, before the acknowledgements. The funding sentence is
+  the journal's "no specific grant" wording and is yours to confirm.
+
+As reviewer, on what could be attacked:
+
+- Pagani et al. 1986, the article that proposed the sympathetic reading of LF,
+  tabulates supine RR variance of 4,097 at baseline against 8,255 under acute
+  propranolol and 7,180 after six days of the oral drug. Those rows were in the
+  data and not in the prose. They are now the opening of the asymmetry
+  subsection, with the caveat that the baseline is the whole group of thirty.
+- The prose list of studies that find power rising under beta blockade did not
+  match the count of five, because Castiglioni publishes medians and Pagani was
+  missing. The five are now named and Castiglioni is marked as medians.
+- Taylor 1998's rise under atenolol is now a computed percentage, 193.5, so the
+  abstract can quote the largest rise rather than the smallest.
+- The methods now declare that not pooling is a departure from the protocol: the
+  prespecified threshold of five studies was reached once the December full
+  texts were in, and pooling is still refused, on commensurability.
+- Section 8 now says that writing the diffusion as a function of the vagal input
+  alone follows from the kinetics rather than standing as a free assumption, and
+  what would falsify it.
+- The clonidine result, the least favourable datum in the review, is no longer
+  left unexplained. The limitations now give the one explanation the argument
+  itself offers, that LF of the interval is the vagal transduction of a pressure
+  oscillation and a central sympatholytic removes the oscillation, and name the
+  test: the LF power of arterial pressure in that same recording.
+
+As reader of the journal:
+
+- The abstract drops "location invariant" for "computed about the mean"; 250
+  words.
+- A sixth keyword, sympathetic nervous system, in the manuscript and on the
+  title page.
+- A section that referred to itself now refers to the comparison it means.

@@ -54,9 +54,9 @@ description, so they travel with it.
 
 ## What the journal requires that this package settles
 
-- Abstract of 250 words or fewer. It now runs to 249, structured, with no
-  citations and every abbreviation defined at first use.
-- One to seven keywords: five, on the title page.
+- Abstract of 250 words or fewer. It runs to 250, structured, with no citations
+  and every abbreviation defined at first use.
+- One to seven keywords: six, on the title page.
 - Three to five highlights, each at most 85 characters including spaces: five,
   the longest 82.
 - Numbered sections, 1, 1.1, 1.1.1: the Word output numbers them.
@@ -67,7 +67,11 @@ description, so they travel with it.
   `make check` confirms 129 entries, all cited, each with a DOI resolved
   against Crossref. The journal applies its own reference style at proof stage,
   so the Vancouver style the document carries does not have to change.
-- Data availability: the repository address, in `declarations.md`.
+- Data availability: the repository address, in `declarations.md`, and the
+  manuscript's own section 14.
+- A funding statement and a declaration of competing interest in the manuscript:
+  sections 15 and 16. The funding sentence is the journal's own "no specific
+  grant" wording and is yours to confirm.
 - A declaration of generative AI use in the acknowledgements: written in your
   words and already in the manuscript, as `declarations.md` section 4 records.
   Read it once before you submit, because it speaks in your name.
@@ -76,8 +80,9 @@ description, so they travel with it.
 
 1. **The competing interests file**, made at declarations.elsevier.com and
    uploaded as .doc or .docx. See `declarations.md` section 1.
-2. **The funding sentence.** The package carries the journal's "no specific
-   grant" sentence; confirm it or name the funder. See `declarations.md`
+2. **The funding sentence.** Section 15 of the manuscript now carries the
+   journal's "no specific grant" sentence; confirm it or name the funder, in
+   which case `manuscript/manuscript.qmd` changes too. See `declarations.md`
    section 2.
 3. **Suggested reviewers**, if you want to name any. Editorial Manager asks.
 4. **Open access or subscription.** The journal is hybrid and the subscription

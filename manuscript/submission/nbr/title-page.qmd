@@ -20,5 +20,5 @@ E-mail address: matias.castillo@umag.cl
 
 **Article type.** Review Article
 
-**Keywords.** heart rate variability; autonomic nervous system;
-identifiability; sinoatrial node; construct validity
+**Keywords.** heart rate variability; autonomic nervous system; sympathetic
+nervous system; identifiability; sinoatrial node; construct validity

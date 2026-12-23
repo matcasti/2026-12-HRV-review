@@ -15,6 +15,10 @@ With no employment, consultancy, stock, honoraria, expert testimony, patent,
 grant or editorial affiliation to report, the option in the tool is "I have
 nothing to declare".
 
+The manuscript now carries the statement as a section of its own, section 16,
+worded the way Elsevier words it. The file the tool produces is still uploaded
+separately, and the two have to say the same thing.
+
 The intellectual interest is a different thing from a financial one, and the
 manuscript already carries it in its own declaration, directly before the
 references: the conclusion of the review points toward the class of models its
@@ -28,9 +32,11 @@ The journal gives the sentence to use when there was no specific grant:
 > This research did not receive any specific grant from funding agencies in the
 > public, commercial, or not-for-profit sectors.
 
-Check that against your own position before you submit it. If UMAG or a
-FONDECYT grant paid for any part of this work, the journal wants the funder
-named in the standard form instead, with the grant number:
+That sentence now stands in the manuscript as section 15. Check it against your
+own position before you submit, because it is a statement about your funding and
+it is in your name. If UMAG or a FONDECYT grant paid for any part of this work,
+the journal wants the funder named in the standard form instead, with the grant
+number, and the section in `manuscript/manuscript.qmd` has to be changed to match:
 
 > Funding: This work was supported by [funder, city] [grant number xxxx].
 
@@ -72,8 +78,9 @@ about your own work, in your name.
 
 ## Where they go in the manuscript
 
-The declaration of intellectual interest closes the limitations section. The
-acknowledgements, with the declaration of generative AI use, are the last
-section before the references, which is where the journal asks for them. The
-competing interests file and the funding sentence are entered in Editorial
-Manager, not in the manuscript.
+The declaration of intellectual interest closes the limitations section. Funding
+is section 15 and the declaration of competing interest section 16. The
+acknowledgements, with the declaration of generative AI use, are section 17 and
+the last section before the references, which is where the journal asks for them.
+The competing interests file from declarations.elsevier.com is uploaded
+separately in Editorial Manager as well.

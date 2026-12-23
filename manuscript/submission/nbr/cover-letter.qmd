@@ -37,6 +37,17 @@ that cannot be reconciled and most post-blockade means approach zero, so no
 pooled estimate is offered. The synthesis is in the service of the conceptual
 argument rather than the other way round.
 
+Why this journal. Resting heart rate variability is read as a sympathetic or
+stress index mostly outside cardiology, in psychophysiology, in affective and
+cognitive neuroscience, in stress, sleep and exercise research, and in the
+wearables that now supply much of that data, and the prevalence audit in the
+article locates the practice there. A behavioural finding anchored to a resting
+sympathetic index inherits whatever is wrong with the index, quietly, because
+the assumption travels inside the variable rather than in the hypothesis under
+test. The article closes with what follows for that work and what a design has
+to carry if the sympathetic term is the point of the study, which is why I am
+offering it to this readership rather than to a cardiology journal.
+
 The article reports no new data. Every number comes from a published source,
 every extracted row carries its page or table of origin and the DOI of the
 article it came from, and no value was read off a figure. The extraction tables,
