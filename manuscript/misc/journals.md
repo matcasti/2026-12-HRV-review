@@ -116,3 +116,13 @@ As reader of the journal:
 - A sixth keyword, sympathetic nervous system, in the manuscript and on the
   title page.
 - A section that referred to itself now refers to the comparison it means.
+
+## Cuarta lectura, 23 de diciembre de 2026
+
+Lectura de un científico de otra área, para que el argumento se entienda sin trabajar con estas medidas.
+
+1. El cuerpo del artículo nunca definía las bandas. Se añadieron dos párrafos al principio: qué es el intervalo RR y cómo se lee en el electrocardiograma, las dos familias de índices (SDNN y RMSSD por un lado, bandas HF 0,15 a 0,4 Hz, LF 0,04 a 0,15 Hz y VLF por debajo de 0,04 Hz por otro), las dos inervaciones del corazón, por qué *vagal* nombra a la parasimpática, y qué afirma el término balance simpático-vagal.
+2. Se glosaron en su primer uso, dentro de la frase: SD2/SD1 y el gráfico de Poincaré, PRISMA, log response ratio, z de Fisher, método delta, antagonismo acentuado, unidades normalizadas, bloqueo ganglionar y trimetafán, plexos ganglionados, maniobra de Valsalva, microneurografía peronea, MSNA, MIBG, periodo preeyectivo, canales GIRK, la cascada beta, filtro pasabajos y frecuencia de corte, nodo sinoauricular, baroreflejo, arritmia sinusal respiratoria, inclinación pasiva, identificabilidad, estacionariedad, proceso de Ornstein-Uhlenbeck, proceso puntual e invarianza de localización.
+3. Se añadió una traducción en palabras del modelo generativo, inmediatamente después de la ecuación.
+4. La primera frase del cuerpo ya no abre con LF/HF a secas, y la lista de los cuatro métodos de referencia del mapa de ruta se acortó, porque su glosa vive ahora en la sección de validez.
+5. Los *highlights* perdieron "location invariant" y "muscarinic blockade": quedan en palabras llanas y los cinco siguen bajo 85 caracteres.
