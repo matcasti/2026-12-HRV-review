@@ -773,6 +773,6 @@ conference communication reached only in abstract. A head-up tilt protocol does
 not meet the resting criterion, so it is not expected to bear on the conclusion.
 
 One metadata note. The Crossref record for Bernardi 1990 could not be fetched
-while this entry was written, so its bibliographic fields were taken from the
-article's own first page. `make check-references` should be run with network
-access to confirm them.
+while this entry was first written, so its bibliographic fields were taken from
+the article's own first page. They have since been checked against the Crossref
+record and match on author, year, journal, title, volume, issue and pages.
