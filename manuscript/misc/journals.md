@@ -137,3 +137,16 @@ Lectura de un científico de otra área, para que el argumento se entienda sin t
 6. **Tipografía.** Los ms² sueltos pasaron a ms^2^ como el resto del artículo, y los intervalos RR de Koh llevan separador de miles. R-R pasó a RR.
 
 El resumen sigue en 250 palabras exactas y los cinco highlights bajo 85 caracteres.
+
+## Ronda cuádruple 1 de 3, 23 de diciembre de 2026
+
+Cifras y afirmaciones del artículo y del suplemento contra las tablas de extracción.
+
+- Sección 5: la triple condición de las asociaciones publicadas estaba escrita como conjunción, y las filas de MIBG en sujetos sanos (Asghar, r = 0,711 y 0,784) la rompen. Ahora dice que toda asociación publicada tiene al menos una de las tres características.
+- Resumen: "direct sympathetic measures" pasa a "recorded sympathetic discharge", que es lo que la evidencia niega; MIBG y PET miden inervación, no descarga.
+- Sección 6: los órdenes de los filtros estaban invertidos respecto de `data/sa_node_kinetics.csv` y de `plot_kinetics()`. La rama simpática es el pasabajos de segundo orden con retardo puro y la vagal el de primer orden.
+- Suplemento, por qué no hay estimación agrupada: el recuento de unidades independientes mezclaba denominadores (nueve conglomerados con coeficiente, contando filas fuera de reposo) y contradecía el texto principal (siete estudios en reposo, tres con coeficiente). Ahora declara los tres recuentos y dice que el umbral se cumple en los términos del protocolo y no en los que necesitaría un modelo de efectos aleatorios.
+- Suplemento: el texto principal prometía las consultas literales de la comprobación adversarial como material suplementario y el suplemento las remitía a los datos. Ahora se imprimen las 51, una por línea.
+- Suplemento: MSNA, MIBG y PET quedan explicadas en su primer uso, porque el PDF se lee suelto.
+
+Verificado en los archivos construidos: resumen de 249 palabras, las seis correcciones presentes, `make check` sin fallos.
