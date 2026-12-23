@@ -515,7 +515,7 @@ The critique of DFA as an autonomic measure has been in print since 2011 [@lomba
 
 ## Self priority
 
-The non separability of the two branches from RR data under simple linear dynamics is already stated in a preprint of our own from November 2026 [@state2026]. To claim in this review that nobody has formulated it would be false even counting the author alone. The review must cite it and present itself as the formalisation and the empirical grounding of a result already announced.
+The non separability of the two branches from RR data under simple linear dynamics is already stated in a preprint of our own from November 2026 [@state2026]. To claim in this review that nobody has formulated it would be false even counting only our own earlier work. The review must cite it and present itself as the formalisation and the empirical grounding of a result already announced.
 
 ## The school that still reads the band as sympathetic
 
@@ -592,7 +592,7 @@ The single most unfavourable result remains unexplained. In Castiglioni et al. [
 
 Two results in the rat remain bounded rather than explained, and both are set out with their data in @sec-blockade. In Silva et al. [-@silva2009] absolute power did not fall under muscarinic blockade, so the empirical pillar of that section loses a case, and the small sample bounds the result without annulling it. In Beckers et al. [-@beckers2006] propranolol reduces LF power significantly, the reverse of the human pattern, and the bound offered there is one of band homology and residual anaesthesia, which is a reasonable hypothesis and not a refutation. Were future recordings in awake rats, without recent anaesthesia and with the band redefined according to the animal's respiratory frequency, to confirm that fall, the reading of the LF band proposed here would have to be restricted explicitly to the human species.
 
-**Declaration of intellectual interest.** The conclusion of this review points toward the class of models the author develops. That alignment between the critique and the author's own programme is a risk of confirmation bias and is declared explicitly. The criterion applied to contain it was to report the antecedents that compete with that programme, including their favourable results.
+**Declaration of intellectual interest.** The conclusion of this review points toward the class of models its corresponding author develops. That alignment between the critique and that author's own modelling programme is a risk of confirmation bias and is declared explicitly. The criterion applied to contain it was to report the antecedents that compete with that programme, including their favourable results.
 
 
 # Supplementary material {#sec-supplement}
