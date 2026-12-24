@@ -517,3 +517,9 @@ Barrido de las cifras escritas a mano en el suplementario.
 Recuentos cotejados con los datos: 121 filas de bloqueo en 22 artículos de 21 primeros autores, 59 filas de correlación en 14 estudios y 12 conglomerados.
 
 Cambio: el manuscrito decía que tres estudios independientes quedan en el grupo barorreflejo con el criterio de reposo aplicado. Son tres artículos, pero dos vienen del mismo grupo y la misma cohorte, así que son dos laboratorios independientes, que es justo lo que ya tabulaba el suplementario. La frase ahora cuenta artículos y laboratorios por separado en los dos grupos, con una función nueva en el preámbulo, de modo que la palabra "independiente" diga la verdad y los dos documentos concuerden.
+
+### Ronda BE
+
+Cambio: los métodos fijaban el umbral de agrupamiento en cinco estudios independientes sin decir nunca qué hace independiente a un estudio, y la ronda anterior mostró que la definición cambia la cuenta. Ahora los métodos dicen que la unidad es el laboratorio y la cohorte, no el artículo, y remiten a la tabla del suplementario que separa filas, artículos y conglomerados.
+
+Revisado sin cambio: las cuentas del flujo de bloqueo ya usan el primer autor como unidad (22 artículos, 21 unidades), y el texto ya advierte en la sección de límites que Moak y Rahman vienen del mismo grupo.
