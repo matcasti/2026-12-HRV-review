@@ -503,3 +503,11 @@ Sin cambios. Cotejo de tamaños muestrales de toda la extracción contra los PDF
 - Los coeficientes escritos en la prosa cotejados con la extracción de correlaciones: todos corresponden a una fila, salvo el 0,57 de Kingwell, que relaciona dos medidas directas entre sí y por eso no tiene fila; se verificó contra el artículo en la ronda AM.
 - Randall et al. (1991) cotejado con el artículo: 2,68 ± 1,54 a 0,07 ± 0,06 en alta frecuencia, 2,45 ± 1,18 a 1,25 ± 0,92 en baja y 0,59 ± 0,52 tras propranolol, en seis perros. Coincide, y el párrafo dice con todas sus letras que en el perro el propranolol sí baja la banda baja.
 - Cambio: el suplementario escribía a mano "dos de las cuales caen por debajo de 0,14", una afirmación que depende de los datos y que ningún guardián vigila, porque los dos guardianes leen el manuscrito. Ahora la frase calcula los dos valores (0,094 y 0,131) desde la tabla de efectos, así que no puede quedar obsoleta.
+
+### Ronda BC
+
+Barrido de las cifras escritas a mano en el suplementario.
+
+- Los parámetros cinéticos que menciona el texto (1.200 y 600 grados por hercio, 1,7 s, 0,12 a 0,15 Hz, 80 %) son los de la tabla que va al lado y el párrafo existe justamente para decir de dónde viene cada uno. Sin cambio.
+- Cambio 1: decía que una sola celda, la banda baja bajo bloqueo ganglionar, tiene dispersión exactamente cero. Hay una segunda, la banda baja de los corazones trasplantados de Bernardi, que vive en las filas de denervación. Ahora la frase acota la afirmación a las filas farmacológicas y nombra la segunda.
+- Cambio 2: la potencia basal de 0,584 del grupo mayor de Craft estaba escrita a mano. Ahora se calcula desde la tabla de efectos.
