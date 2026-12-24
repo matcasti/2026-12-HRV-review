@@ -321,3 +321,10 @@ Verificación final sobre los archivos construidos: `make check` sin fallos (119
 - La sección de la transformación de Fisher era la única del suplemento sin una sola línea de texto: iba del título a la tabla. Ahora dice para qué sirve y qué son sus dos columnas de p.
 - Al escribirlo comparé las p publicadas con las que implican el coeficiente y el n, y en tres estudios la publicada es bastante menor. Marchi junta cinco ángulos de siete sujetos, y eso ya estaba anotado en su ficha; Valenza junta dos condiciones; en Sayegh no se puede reconciliar con lo extraído. El suplemento lo dice ahora, y ninguna p entra en cálculo alguno.
 - "Delta method" explicado donde aparece por primera vez. Barrido de los 24 pies de tabla y figura de los dos documentos: los demás se sostienen solos.
+
+## Ronda cuádruple X (24 dic 2026)
+
+- Corregida una frase que yo mismo había escrito en la ronda anterior: dije que la p publicada siempre era la menor, y al contarlas en los 43 casos con p publicada resultó al revés en la mayoría (redondeo o umbrales tipo p < 0,05). Ahora el texto dice lo que muestran los datos y deja claro cuáles importan.
+- Pomeranz 1985 comprobado en su PDF: su Tabla 1 es de cambio porcentual con error estándar y el texto solo da las áreas basales, así que no hay media post que extraer. La ficha del estudio lo dice ahora con esa precisión.
+- Revisadas todas las secciones de los dos documentos en busca de alguna sin una sola línea de texto: solo quedaba el entorno de cómputo, que ahora dice de dónde salen las versiones.
+- Las tablas del Word son texto editable, sin líneas verticales; las cinco imágenes son las figuras.

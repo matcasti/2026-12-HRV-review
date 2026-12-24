@@ -261,7 +261,7 @@ kable(
 )
 ```
 
-The two p values do not always agree, and where they differ the published one is the smaller. The widest case is Marchi et al. [-@marchi2016], whose coefficient pools the five tilt angles of seven subjects, so that its p value agrees with about thirty five observations rather than seven independent ones. The coefficient of Valenza et al. [-@valenza2018] likewise pools two conditions, which is why its row does not meet the resting criterion. In Sayegh et al. [-@sayegh2017] the gap cannot be reconciled from what the extraction records, which may be a one sided or a rank test. The extraction keeps both figures and rests on neither, and no p value from this table enters any computation.
+The two p values do not always agree. In most of the rows where they differ the published figure is the larger, which is the conservative direction and is what rounding or a reported threshold such as p below 0.05 produces. A handful go the other way, and those are the ones that matter. The widest case is Marchi et al. [-@marchi2016], whose coefficient pools the five tilt angles of seven subjects, so that its p value agrees with about thirty five observations rather than seven independent ones. The coefficient of Valenza et al. [-@valenza2018] likewise pools two conditions, which is why its row does not meet the resting criterion. In Sayegh et al. [-@sayegh2017] the gap cannot be reconciled from what the extraction records, which may be a one sided or a rank test. The extraction keeps both figures and rests on neither, and no p value from this table enters any computation.
 
 ## Counting independent units
 
@@ -444,6 +444,8 @@ kable(
 ```
 
 ## Computing environment
+
+Every figure and table in this supplement was produced by the scripts in the repository, and the versions below are those under which the submitted version was built.
 
 ```{r}
 #| label: session-info
