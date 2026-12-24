@@ -539,3 +539,9 @@ Revisado sin cambio: las tres cifras del resumen (77,6, 99,9 y 193,5) ya estaban
 Cambio: el repositorio llamaba "estudios no recuperados" a una tabla en la que nueve de las trece entradas sí se leyeron completas y no aportan filas porque publican medianas, direcciones de cambio o tablas como imagen. El resumen de los chequeos y la guía de datos ahora dicen lo que la tabla es: trabajos que cumplen los criterios y no aportan ninguna fila extraída, con cuántos se leyeron completos. El suplementario ya lo explicaba bien, así que el texto no cambió.
 
 Revisado sin cambio: el riesgo de sesgo. Las dos cifras del párrafo se calculan desde los datos, los dos estudios con respiración pautada en todo el registro siguen siendo los de Taylor, y ninguna fila de la tabla reúne los tres controles que importan, como afirma el texto.
+
+### Ronda BI
+
+Dos cambios de claridad, vistos con el ojo del lector de otra área y del revisor del área. El texto hablaba de "esta coherencia" y de "la coherencia entre laboratorios" para decir que los hallazgos concuerdan, y en un artículo de variabilidad la coherencia es una cantidad espectral concreta, así que en ambos lugares dice ahora "concordancia"; la única coherencia que queda está dentro del título de un artículo citado. Y la función de transferencia aparecía por primera vez sin explicación: ahora se dice en la misma frase que mide cuánto de una entrada a cada frecuencia llega a la frecuencia cardíaca.
+
+Revisado sin cambio: los demás términos del oficio se explican donde aparecen por primera vez, entre ellos la maniobra de Valsalva, la microneurografía, el desborde de noradrenalina y el primer momento de la serie.
