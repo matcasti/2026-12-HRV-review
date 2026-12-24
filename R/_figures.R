@@ -146,18 +146,39 @@ plot_blockade_ratios <- function(effects) {
     fifelse(species == "human", "", paste0(" (", species, ")"))
   )]
 
-  ## Two studies contribute two doses each to the same intervention, and those
-  ## arms share an author, a band and a centre. Without the dose they would
-  ## collapse onto one row and two comparisons would be drawn on top of each
-  ## other, so the dose is appended where, and only where, it tells rows apart.
+  ## One laboratory can contribute several comparisons to the same intervention
+  ## and the same band: two doses, two articles, two age groups or two breathing
+  ## conditions. Left alone they collapse onto one line and are drawn, with
+  ## their labels, on top of each other. Each row that shares a name therefore
+  ## takes a qualifier built from whatever actually tells those rows apart: the
+  ## dose, the year, the arm named in the source location, and last the sample
+  ## size. Only the fields that differ are appended, so a unique row keeps its
+  ## short name.
   dose <- regexpr("[0-9.]+ ?(mg|ug|\u00b5g)(/kg)?", ratios$drug_dose)
   ratios[, dose_tag := fifelse(
     dose > 0,
     substring(drug_dose, dose, dose + attr(dose, "match.length") - 1L),
     drug_dose
   )]
-  ratios[, needs_dose := .N > 1, by = .(group_label, row_label)]
-  ratios[needs_dose == TRUE, row_label := paste0(row_label, ", ", dose_tag)]
+  ## The arm is the last clause of the source location, which is where the
+  ## extraction records what separates two rows of one table. A clause that
+  ## only repeats the posture of the whole review says nothing and is dropped
+  ratios[, arm_tag := trimws(sub(".*,", "", source_location))]
+  ratios[, arm_tag := fifelse(arm_tag %in% c("supine", "seated", "standing"), "",
+                              sub("^(supine|seated|standing) ", "", arm_tag))]
+  ratios[, n_tag := paste0("n = ", n)]
+  ratios[, row_label := {
+    tags <- character(.N)
+    for (field in c("dose_tag", "year", "arm_tag", "n_tag")) {
+      if (uniqueN(paste(row_label, tags)) == .N) break
+      value <- as.character(get(field))
+      if (uniqueN(value) > 1L) {
+        tags <- fifelse(!nzchar(value), tags,
+                        fifelse(nzchar(tags), paste0(tags, ", ", value), value))
+      }
+    }
+    fifelse(nzchar(tags), paste0(row_label, ", ", tags), row_label)
+  }, by = .(group_label, row_label)]
 
   ratios <- ratios[order(group_label, -ratio)]
   ratios[, row_label := factor(row_label, levels = unique(row_label))]
@@ -200,7 +221,12 @@ plot_blockade_ratios <- function(effects) {
     labs(x = "Ratio of RR spectral power, after blockade over before") +
     theme_review() +
     theme(axis.text.y = element_text(size = rel(0.78)),
-          strip.text.y.left = element_text(angle = 0, hjust = 0))
+          strip.text.y.left = element_text(angle = 0, hjust = 0),
+          ## Side by side the two legends run past the right edge of the page
+          ## and the last one is cut, so they stack
+          legend.box = "vertical",
+          legend.box.just = "left",
+          legend.spacing.y = unit(1, "pt"))
 }
 
 # Figure 3: effector bandwidth ---------------------------------------------
@@ -262,7 +288,7 @@ plot_kinetics <- function(kinetics) {
                                    Sympathetic = PAL[["secondary"]]), guide = "none") +
     scale_fill_manual(values = c(Vagal = PAL[["primary"]],
                                  Sympathetic = PAL[["secondary"]]), guide = "none") +
-    labs(x = "Frequency (Hz)", y = "Gain (fraction of gain at 0 Hz)") +
+    labs(x = "Frequency (Hz)", y = "Gain\n(fraction of\nthe gain at 0 Hz)") +
     theme_review_y() +
     theme(panel.grid.major.x = element_line(colour = INK[["grid"]], linewidth = 0.25))
 }
@@ -278,6 +304,22 @@ plot_correlations <- function(effects) {
   correlations[, ref_label := fifelse(reference_class == "baroreflex",
                                       "Baroreflex gain", "Direct sympathetic measure")]
   correlations[, row_label := paste0(sub(" et al\\.", "", study), " \u00b7 ", hrv_index)]
+  ## One study often correlates the same index against two references, or in
+  ## two conditions. Those rows share a name, and drawn on one line one circle
+  ## hides the other, so each row that shares a name takes the reference or the
+  ## condition that tells it apart, and only when it is needed
+  correlations[, n_tag := paste0("n = ", n)]
+  correlations[, row_label := {
+    tags <- character(.N)
+    for (field in c("reference_measure", "posture_condition", "n_tag")) {
+      if (uniqueN(paste(row_label, tags)) == .N) break
+      value <- as.character(get(field))
+      if (uniqueN(value) > 1L) {
+        tags <- fifelse(nzchar(tags), paste0(tags, ", ", value), value)
+      }
+    }
+    fifelse(nzchar(tags), paste0(row_label, ", ", tags), row_label)
+  }, by = .(ref_label, row_label)]
   correlations[, resting := meets_rest_criterion == "TRUE"]
   correlations <- correlations[order(ref_label, r)]
   correlations[, row_label := factor(row_label, levels = unique(row_label))]
@@ -293,7 +335,10 @@ plot_correlations <- function(effects) {
     scale_fill_manual(values = c(`TRUE` = PAL[["primary"]], `FALSE` = "white"),
                       labels = c(`TRUE` = "Meets the resting criterion",
                                  `FALSE` = "Does not, or unclear"), name = NULL) +
-    guides(fill = guide_legend(order = 1, override.aes = list(size = 2.6)),
+    ## The two fill keys side by side are wider than the panel and the second
+    ## label is cut, so they take a line each
+    guides(fill = guide_legend(order = 1, nrow = 2,
+                               override.aes = list(size = 2.6)),
            size = guide_legend(order = 2)) +
     facet_grid(ref_label ~ ., scales = "free_y", space = "free_y", switch = "y") +
     labs(x = "Reported correlation coefficient") +
