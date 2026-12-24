@@ -64,8 +64,10 @@ description, so they travel with it.
 - Tables as editable text, captioned, with no vertical rules or shading: the
   code writes the tables into the document, they are not pasted as images.
 - Every reference cited in the text and the other way round, with DOIs:
-  `make check` confirms 129 entries, all cited, each with a DOI resolved
-  against Crossref. The journal applies its own reference style at proof stage,
+  `make check` confirms 129 entries, all cited, and `make check-references`
+  resolves against Crossref the 127 that carry a DOI. The two that do not are
+  an unindexed journal article and one the publisher never registered, and both
+  say so in their bibliography entry. The journal applies its own reference style at proof stage,
   so the Vancouver style the document carries does not have to change.
 - Data availability: the repository address, in `declarations.md`, and the
   manuscript's own section 14.

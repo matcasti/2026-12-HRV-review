@@ -1,7 +1,8 @@
 # Creative Commons Attribution 4.0 International
 
-The manuscript, the figures and the extraction tables of this repository, which
-is to say everything under `manuscript/`, `data-raw/` and `docs/`, are licensed
+The manuscript, the figures, the extraction tables and the search material of
+this repository, which is to say everything under `manuscript/`, `data/`,
+`data-raw/` and `docs/`, are licensed
 under the Creative Commons Attribution 4.0 International License (CC BY 4.0).
 
 You are free to share and adapt this material for any purpose, including

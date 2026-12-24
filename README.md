@@ -12,7 +12,7 @@ The article is written in English and lives in full in `manuscript/manuscript.qm
 |:-----|:---------|
 | `data/` | The extraction tables, edited by hand. They are the dataset and the asset of the project, and the `README.md` there is their dictionary |
 | `data-raw/` | How those rows were obtained: search protocol, literal queries, search log. No data |
-| `R/` | Shared functions and figure builders, two numbered scripts and four checks |
+| `R/` | Shared functions and figure builders, three numbered scripts and four checks |
 | `output/` | Effect sizes and the count of independent studies (CSV). Regenerated |
 | `figures/` | The five figures of the main text, as vector PDF and as PNG. Regenerated |
 | `manuscript/` | `manuscript.qmd`, `supplement.qmd`, `misc/` (bibliography and citation style), `submission/` (the sources of each journal package) and the Word template |
@@ -26,9 +26,9 @@ Five rules, each enforced by a check rather than by discipline.
 
 1. **No figure is ever read for a number.** A study whose values exist only in a plot goes to `data/unretrieved_studies.csv` with the datum it is missing, not into the dataset.
 2. **Every row declares where it was read.** `source_location` gives the table or section, `doi` gives the article, and `R/check-data.R` fails if either is absent. The supplement prints each row with the citation of its source, joined through that same identifier.
-3. **Every reference says what was read of it.** `[TC]` full text, `[R]` abstract only, `[S]` neither. Everything else in an entry is generated from Crossref metadata, and `R/check-references.R` resolves all 123 identifiers again and compares. That check is what found two identifiers pointing at a different article altogether.
+3. **Every reference says what was read of it.** `[TC]` full text, `[R]` abstract only, `[S]` neither. Everything else in an entry is generated from Crossref metadata, and `R/check-references.R` resolves every identifier in the bibliography again and compares. That check is what found two identifiers pointing at a different article altogether.
 4. **Flags are columns, not filters.** A problematic row is marked and kept, so a reader sees what was excluded and why.
-5. **No pooled estimate below five independent studies.** The threshold was fixed in the protocol before searching, and no subgroup reaches it, which `output/study_counts.csv` states.
+5. **No pooled estimate across outcomes that are not the same quantity.** A threshold of five independent studies per subgroup was fixed in the protocol before searching, and `output/study_counts.csv` states which subgroups reach it. Three of them do, and no pooled estimate is published all the same, because the outcomes mix units, band limits and centres that cannot be averaged. The departure is declared in the article.
 
 Percentages quoted in the article are computed from the tables at render time, never typed, so a correction to a row reaches the prose.
 
@@ -64,7 +64,7 @@ Without `make`, run the scripts in `R/` in the order its README gives, then `qua
 
 ## Requirements
 
-R 4.6.1, [Quarto](https://quarto.org) 1.11.9 and GNU Make (the version macOS ships is enough). No LaTeX: the supplement is typeset with the Typst engine Quarto already bundles. Versions of the R packages used:
+R, [Quarto](https://quarto.org) 1.11 or newer and GNU Make (the version macOS ships is enough). No LaTeX: the supplement is typeset with the Typst engine Quarto already bundles. The versions the article was built with:
 
 | Package | Version | Package | Version |
 |:--------|:--------|:--------|:--------|
@@ -77,6 +77,8 @@ R 4.6.1, [Quarto](https://quarto.org) 1.11.9 and GNU Make (the version macOS shi
 install.packages(c("data.table", "ggplot2", "patchwork", "ragg", "here", "knitr", "rmarkdown", "jsonlite"))
 ```
 
+Nothing depends on those exact versions. The whole pipeline, checks and renders included, also builds on R 4.3.3 with data.table 1.14, ggplot2 3.4 and knitr 1.45.
+
 ## For coauthors
 
 Work in branches, one per section or per task.
@@ -87,17 +89,17 @@ git checkout -b section/discussion
 quarto preview manuscript
 ```
 
-Before opening a pull request, run `make check`. If you correct a figure in an extraction table, say so in the commit message with the digital object identifier and the table of the original article. That traceability is the asset of this project.
+Before pushing, and before opening a pull request, run `make check`. If you correct a figure in an extraction table, say so in the commit message with the digital object identifier and the table of the original article. That traceability is the asset of this project.
 
 ## Status
 
 Being prepared for Neuroscience & Biobehavioral Reviews, as a Review Article. The package is built by `make submission` from the sources in `manuscript/submission/nbr/`, whose `README.md` says what goes where and what is still the author's to write.
 
-Working draft. Fifteen full texts were obtained on 23 December 2026 and are extracted, so the three articles that could have changed a conclusion have all been read. What is still missing is listed in `data/unretrieved_studies.csv`: nine entries read in full that contribute no extractable row, each with the reason, and four not read, of which only Bari et al. 2021 belongs to a live stream. The supplement lists every work read in abstract only or not read at all. Two decisions are now open for the author rather than for the data: whether to pool, since the prespecified threshold of five independent studies is met in three subgroups, and how far to press the claim to novelty, since the 1997 committee report states the negative verdict directly.
+The manuscript and the submission package are complete and await submission. Fifteen full texts were obtained on 23 December 2026 and are extracted, so the three articles that could have changed a conclusion have all been read. What is still missing is listed in `data/unretrieved_studies.csv`: nine entries read in full that contribute no extractable row, each with the reason, and four not read, of which only Bari et al. 2021 belongs to a live stream. The supplement lists every work read in abstract only or not read at all. Both decisions that were open to the author rather than to the data are settled in the article: no pooled estimate is published, declared as a departure from the protocol, and the claim to novelty is narrowed by the precedents the discussion lists, the 1997 committee report among them.
 
 ## Licence and citation
 
 Two licences, one for each kind of material. To cite the code and the data, see `CITATION.cff`.
 
-- **Manuscript, figures and extraction tables**, which is to say `manuscript/`, `data/` and `docs/`: Creative Commons Attribution 4.0 International. See `LICENSE-CC-BY-4.0.md`.
+- **Manuscript, figures, extraction tables and search material**, which is to say `manuscript/`, `data/`, `data-raw/` and `docs/`: Creative Commons Attribution 4.0 International. See `LICENSE-CC-BY-4.0.md`.
 - **Code**, which is to say `R/`, the `Makefile` and the render configuration: MIT. See `LICENSE`.

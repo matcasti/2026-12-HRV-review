@@ -12,10 +12,13 @@ authors:
     orcid: "https://orcid.org/0000-0001-7291-247X"
     affiliation: "Escuela de Medicina, Universidad de Magallanes, Punta Arenas, Chile"
 repository-code: "https://github.com/matcasti/2026-12-HRV-review"
-license: MIT
+license:
+  - MIT
+  - CC-BY-4.0
 keywords:
   - heart rate variability
   - autonomic nervous system
+  - sympathetic nervous system
   - identifiability
   - sinoatrial node
   - construct validity

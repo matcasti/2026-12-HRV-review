@@ -46,4 +46,18 @@ Prespecified: a random-effects model only if **five independent studies** are re
 
 ## Protocol deviations
 
-None to date. Future deviations are recorded here with their date and reason.
+- **2026-12-23. No pooled estimate, although the threshold was reached.** The
+  rule above made a random-effects model conditional on five independent
+  studies per subgroup, and three subgroups reach it: muscarinic blockade in
+  humans, beta-adrenergic blockade in humans and double blockade in humans. No
+  pooled estimate is published all the same, because the outcomes of those
+  studies are not the same quantity. They mix spectral density in ms²/Hz,
+  integrated power in ms², power in (beats/min)², undeclared units scaled by a
+  power of ten, normalised percentages and the natural logarithm of the
+  variance, over band limits that differ from article to article, and several
+  post-blockade means sit at or near zero. The count was written down as the
+  condition that would allow pooling and it turned out to be necessary rather
+  than sufficient. The reasons are set out in the manuscript and, study by
+  study, in the supplement.
+
+Future deviations are recorded here with their date and reason.

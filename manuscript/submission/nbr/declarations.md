@@ -1,8 +1,10 @@
 # Declarations
 
-The journal asks for four of these. Three are written out below. The fourth,
-the declaration of generative AI use, is yours to write, and the reason is in
-its own section. This file is copied into the built package by
+The journal asks for four of these, and the manuscript now carries all four.
+Two still want something from you before you submit: the competing interests
+file, which Elsevier wants made with its own tool, and one reading of the
+declaration of generative AI use, which stands in your name. This file is
+copied into the built package by
 `R/3-submission.R`, so edit it here, in `manuscript/submission/nbr/`.
 
 ## 1. Declaration of competing interests

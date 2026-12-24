@@ -8,6 +8,18 @@ Every figure traces back to the table or section of an article through `source_l
 
 A correction is made by editing the CSV, never by a script, and its commit message states the digital object identifier and the table of the original article.
 
+## Files
+
+| File | One row is |
+| --- | --- |
+| `blockade_extraction.csv` | One pre/post comparison within a blockade or denervation study |
+| `correlations_extraction.csv` | One reported correlation between an HRV index and a reference measure |
+| `sa_node_kinetics.csv` | One published parameter of the frequency response of the sinoatrial node |
+| `prevalence_counts.csv` | One year of one literal PubMed query |
+| `prevalence_examples.csv` | One audited article that reads a resting index as sympathetic |
+| `risk_of_bias.csv` | One blockade study, across the five prespecified domains |
+| `unretrieved_studies.csv` | One study that meets the criteria and whose data could not be obtained |
+
 ## blockade_extraction.csv
 
 One row per pre/post comparison within a study.
@@ -46,21 +58,20 @@ One row per reported correlation. Rows without a coefficient are kept with `r_re
 | `primary_source_attributed` | Source that source attributes it to |
 | `verification_status` | `primary` or `secondary`. The sympathetic figures are `primary`: they are read from the original article (Berger, Saul and Cohen 1989, p. H147). The vagal cut-off stays `secondary`, because the article gives it only in a figure and states that it depends on the operating point |
 
-## Files
-
-| File | One row is |
-| --- | --- |
-| `blockade_extraction.csv` | One pre/post comparison within a blockade or denervation study |
-| `correlations_extraction.csv` | One reported correlation between an HRV index and a reference measure |
-| `sa_node_kinetics.csv` | One published parameter of the frequency response of the sinoatrial node |
-| `prevalence_counts.csv` | One year of one literal PubMed query |
-| `prevalence_examples.csv` | One audited article that reads a resting index as sympathetic |
-| `risk_of_bias.csv` | One blockade study, across the five prespecified domains |
-| `unretrieved_studies.csv` | One study that meets the criteria and whose data could not be obtained |
-
 ## prevalence_counts.csv and prevalence_examples.csv
 
 Raw search-result counts with the literal query and the date, and the verified articles with the DOI checked on the article page. The counts are **not** screened records.
+
+| Column | What it holds |
+| --- | --- |
+| `query` | The query as it was typed into PubMed, quotation marks and field tags included |
+| `filter` | The date filter applied to it, or `none` |
+| `total_shown` | Records the interface reported for the query as a whole |
+| `year`, `annual_count` | One year of that query and its count for that year |
+| `database`, `consulted_on` | Where and when it was run |
+| `field` | Field of the example article, as its journal places it |
+| `index`, `interpretation` | The index the example reports and the sympathetic reading given to it |
+| `recording_condition` | Recording condition stated by the example article |
 
 ## risk_of_bias.csv
 

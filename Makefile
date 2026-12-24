@@ -15,6 +15,10 @@ RESULTS := output/blockade_effects.csv output/correlation_effects.csv \
 # of every figure in the same pass
 FIGURES := figures/fig1-argument.png
 
+# The documents read several extraction tables directly, so a corrected row has
+# to rebuild them even when the effect sizes do not change
+DATA := $(wildcard data/*.csv)
+
 SUBMISSION_SRC := manuscript/submission/nbr/title-page.qmd \
                   manuscript/submission/nbr/highlights.qmd \
                   manuscript/submission/nbr/cover-letter.qmd \
@@ -66,14 +70,14 @@ $(RESULTS): R/1-effect-sizes.R $(LIB) data/blockade_extraction.csv data/correlat
 $(FIGURES): R/2-figures.R R/_figures.R $(LIB) $(RESULTS) data/sa_node_kinetics.csv data/prevalence_counts.csv
 	$(RSCRIPT) R/2-figures.R
 
-docs/html/manuscript.html: manuscript/manuscript.qmd manuscript/misc/ref.bib R/_figures.R $(LIB) $(RESULTS)
+docs/html/manuscript.html: manuscript/manuscript.qmd manuscript/misc/ref.bib R/_figures.R $(LIB) $(RESULTS) $(DATA)
 	$(QUARTO) render manuscript --to html
 
-docs/word/manuscript.docx: manuscript/manuscript.qmd manuscript/misc/ref.bib R/_figures.R $(LIB) $(RESULTS)
+docs/word/manuscript.docx: manuscript/manuscript.qmd manuscript/misc/ref.bib R/_figures.R $(LIB) $(RESULTS) $(DATA)
 	$(QUARTO) render manuscript --to docx --output-dir ../docs/word
 
 # Typeset with the Typst engine Quarto bundles, so it needs no LaTeX
-docs/pdf/supplement.pdf: manuscript/supplement.qmd manuscript/misc/ref.bib $(LIB) $(RESULTS)
+docs/pdf/supplement.pdf: manuscript/supplement.qmd manuscript/misc/ref.bib $(LIB) $(RESULTS) $(DATA)
 	$(QUARTO) render manuscript/supplement.qmd
 	@mkdir -p docs/pdf
 	@mv manuscript/supplement.pdf $@

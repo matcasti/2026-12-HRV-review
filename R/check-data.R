@@ -18,6 +18,7 @@ blockade     <- read_data("blockade_extraction")
 correlations <- read_data("correlations_extraction")
 kinetics     <- read_data("sa_node_kinetics")
 unretrieved  <- read_data("unretrieved_studies")
+risk_of_bias <- read_data("risk_of_bias")
 bibliography <- read_bibliography()
 
 # Provenance --------------------------------------------------------------
@@ -81,6 +82,20 @@ both <- intersect(study_key(blockade$author, blockade$year),
 check(length(both) == 0,
       paste("study both extracted and unretrieved:", paste(both, collapse = ", ")))
 
+## Every extracted blockade study is assessed in the five risk of bias domains,
+## and nothing is assessed that was never extracted. Without this check a study
+## added later is reported in the synthesis and missing from the assessment
+assessed  <- study_key(risk_of_bias$study, risk_of_bias$year)
+extracted <- unique(study_key(blockade$author, blockade$year))
+missing   <- setdiff(extracted, assessed)
+orphan    <- setdiff(assessed, extracted)
+check(length(missing) == 0,
+      paste("blockade study with no risk of bias row:", paste(missing, collapse = ", ")))
+check(length(orphan) == 0,
+      paste("risk of bias row for a study that is not extracted:",
+            paste(orphan, collapse = ", ")))
+check(!any(duplicated(assessed)), "risk_of_bias: two rows for one study")
+
 # Citations ---------------------------------------------------------------
 
 ## Every citation in the text has an entry, and every entry is cited. Quarto
@@ -130,9 +145,11 @@ if (length(problems)) {
 }
 
 cat("Data: every check passed.\n")
-cat(sprintf("  blockade: %d rows, %d studies\n", nrow(blockade), uniqueN(blockade$author)))
+cat(sprintf("  blockade: %d rows, %d articles, %d independent units\n",
+            nrow(blockade), uniqueN(blockade$doi), uniqueN(blockade$author)))
 cat(sprintf("  correlations: %d rows, %d studies, %d clusters\n",
             nrow(correlations), uniqueN(correlations$study), uniqueN(correlations$cluster_id)))
+cat(sprintf("  risk of bias: %d studies assessed in five domains\n", nrow(risk_of_bias)))
 cat(sprintf("  unretrieved: %d\n", nrow(unretrieved)))
 cat(sprintf("  references: %d entries, all cited; markers [TC] %d, [R] %d, [S] %d\n",
             nrow(bibliography),

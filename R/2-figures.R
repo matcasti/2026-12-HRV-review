@@ -8,6 +8,10 @@
 source(here::here("R", "_functions.R"))
 source(here::here("R", "_figures.R"))
 
+## The number in each name is the order these figures were drafted in, which is
+## not the order the article calls them in. R/3-submission.R maps the names to
+## the figure numbers of the submitted text, and changing one name means
+## changing that mapping as well
 figures <- list(
   "fig1-argument" = list(
     plot   = plot_argument(),

@@ -2,10 +2,10 @@ MIT License
 
 Copyright (c) 2026 Matías Castillo-Aguilar
 
-Scope: this license covers the code of this repository (R/, scripts/, analysis/ code chunks,
-Makefile). The text of the manuscript (manuscript/, index.qmd, analysis/ prose), the extraction
-tables (data/raw/) and the search material (search/) are licensed under CC BY 4.0
-(https://creativecommons.org/licenses/by/4.0/).
+Scope: this license covers the code of this repository (R/, the Makefile and the code
+chunks inside the Quarto sources). The text of the manuscript and its figures (manuscript/,
+docs/), the extraction tables (data/) and the search material (data-raw/) are licensed under
+CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

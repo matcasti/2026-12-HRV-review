@@ -177,6 +177,9 @@ compute_blockade_effects <- function(blockade) {
 }
 
 ## Studies, not rows, decide whether a pooled estimate is defensible
+## The unit is the first author and not the article, so two articles from one
+## laboratory count once. It is the conservative count: independence between
+## two samples of the same size from the same laboratory cannot be assumed
 count_independent_studies <- function(effects) {
   effects[
     stratum == "pharmacological" & center == "mean",
