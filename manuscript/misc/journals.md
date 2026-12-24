@@ -418,3 +418,10 @@ Verificación final sobre los archivos construidos: `make check` sin fallos (119
 
 - DeBeck 2010 comprobado en su PDF, y aquí había un error de bulto. El texto decía que, bajo los tres estímulos, la LF normalizada bajaba con respiración espontánea y no se movía con respiración pautada. Eso solo vale para el presor frío. Con ejercicio la LF normalizada sube en las dos condiciones, que es justo el caso a favor de la lectura simpática, y con hipoxia sube solo con respiración pautada.
 - Corregido: el texto da ahora los tres estímulos por separado y las dos mitades de la conclusión de sus autores, la favorable incluida. La ficha también.
+
+## Ronda cuádruple AO (24 dic 2026)
+
+- Bolea 2014 comprobado: trece hombres, atropina y propranolol, y la frase sobre por qué sus autores leen la LF normalizada como marcador simpático está tal cual. Su Tabla I solo da dos condiciones de bloqueo, sin registro basal, así que sigue siendo cierto que se pudo leer pero no extraer.
+- Paquete de envío revisado entero: carta, portada, seis palabras clave, cinco viñetas. Sin cambios.
+- Corregido en el suplementario un error de la razón 3: decía que las correlaciones significativas eran casi todas con razones de bandas, y no es así. En el grupo simpático las únicas que suben con la medida directa son las dos razones LF/HF de Sayegh; los resultados significativos de Notarius en insuficiencia cardíaca van al revés, la potencia cae cuando sube la actividad simpática, que es lo que predice la retirada vagal.
+- Además, el agrupamiento contaba como razón al recíproco 1/log10 PL de Notarius, que es potencia de una sola banda. Corregido el criterio y dicho en el texto.

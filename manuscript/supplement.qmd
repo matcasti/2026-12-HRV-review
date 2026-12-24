@@ -283,7 +283,7 @@ Four reasons. The first no longer decides the matter; the other three are what t
 
 1. The number of independent units was the prespecified obstacle, and on the count the protocol used it is no longer one: `r n_symp_rest` independent studies in the sympathetic group meet the resting criterion, against `r n_baro_rest` in the baroreflex group, which fall into `r n_baro_clusters` clusters. The count that a model would actually need is smaller, because only `r n_symp_rest_r` of those `r n_symp_rest` publish a coefficient at rest, the other `r n_symp_rest_null` stating a null without one, and the `r n_symp_clusters` independent clusters of the sympathetic group are reached only once the rows recorded outside rest are counted in. The threshold is therefore met in the terms the protocol set and not in the terms a random effects model would need.
 2. The reference measures are not interchangeable. Muscle sympathetic nerve activity (MSNA), recorded with a microelectrode in a peripheral nerve, measures discharge rate in one muscle bed; the two nuclear imaging methods, scintigraphy with metaiodobenzylguanidine (MIBG) and positron emission tomography (PET), measure innervation density; and noradrenaline spillover measures transmitter release. Pooling them assumes they are the same construct, which is what this work questions.
-3. The indices are not interchangeable either. The cleanest null results come from LF alone, while the significant correlations are mostly with ratios, as @tbl-by-index shows. Averaging them destroys the informative distinction.
+3. The indices are not interchangeable either. In the sympathetic group the cleanest nulls come from low frequency power alone, and the only coefficients that rise with a direct measure of sympathetic activity at rest belong to a ratio of one band to another, the two rows of Sayegh et al. [-@sayegh2017]. Every significant single band result in that group comes from Notarius et al. [-@notarius1999] in heart failure and runs the other way: total power, fractal power and high frequency power all fall as burst frequency rises, and so does low frequency power, whose reciprocal is what that study reports. A fall in power as sympathetic activity rises is what vagal withdrawal predicts, not what indexing the sympathetic branch would predict. @tbl-by-index gives the medians and ranges on either side of the division, counting as a ratio only an index that divides one band by another, so that the reciprocal of a single band stays with the single bands. Averaging across the division destroys the distinction.
 4. The coefficients are not of one kind. Baumert et al. [-@baumert2009] publish Spearman rank coefficients, and Kienzle et al. [-@kienzle1992] the r of a linear regression fitted after log transforming the spectral measurements, and for the works whose full text could not be read the kind is not recorded in the extraction. A median taken across coefficients of monotonic and of linear association is an estimate of neither, which is a further reason to give the rows as they stand.
 
 ```{r}
@@ -294,7 +294,11 @@ corr_eff[meets_rest_criterion == TRUE,
            median_r = round(median(r), 3),
            min_r = round(min(r), 3),
            max_r = round(max(r), 3)),
-         by = .(reference_class, is_ratio = hrv_index %like% "/")]
+         by = .(reference_class,
+                ## A ratio of one band to another, which is what the paragraph above
+                ## divides on. The reciprocal of a single band carries a slash too and
+                ## is not one of these, so it is excluded by name.
+                is_ratio = hrv_index %like% "/" & !hrv_index %like% "^1/")]
 ```
 
 ## Rows with no coefficient
