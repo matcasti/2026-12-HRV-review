@@ -155,6 +155,26 @@ abstract_words <- length(strsplit(trimws(abstract_text), "[[:space:]]+")[[1]])
 check(abstract_words <= 250,
       paste("abstract:", abstract_words, "words against the limit of 250"))
 
+## Pre and post figures written out in the prose, rather than reached through
+## inline R, are checked against the extraction, so that a correction to a row
+## cannot leave a stale number in the text. Years and ratios below ten are
+## skipped, and the one pair that is right but has no extraction row of its own
+## is named here with its source.
+prose_pairs_without_a_row <- c("from 160 to 127")  # Beckers Table 2, mean RR under alpha blockade
+prose_pairs <- unlist(regmatches(
+  source_lines,
+  gregexpr("from ([0-9][0-9,]*[.]?[0-9]*) to ([0-9][0-9,]*[.]?[0-9]*)", source_lines)))
+for (pair in setdiff(prose_pairs, prose_pairs_without_a_row)) {
+  figures <- as.numeric(gsub(",", "", regmatches(
+    pair, gregexpr("[0-9][0-9,]*[.]?[0-9]*", pair))[[1]]))
+  if (length(figures) != 2) next
+  if (any(figures < 10)) next
+  if (all(figures >= 1900 & figures <= 2100 & figures == round(figures))) next
+  check(any(abs(blockade$mean_pre - figures[1]) < 0.5 &
+              abs(blockade$mean_post - figures[2]) < 0.5),
+        paste("manuscript:", pair, "matches no row of the blockade extraction"))
+}
+
 keyword_block <- source_lines[seq(grep("^keywords:$", source_lines) + 1, length(source_lines))]
 keyword_n <- sum(cumprod(grepl("^  - ", keyword_block)))
 check(keyword_n == 6, paste("keywords:", keyword_n, "against the six the journal asks for"))

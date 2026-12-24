@@ -368,3 +368,8 @@ Verificación final sobre los archivos construidos: `make check` sin fallos (119
 - Beckers 2006 comprobado en su PDF: las doce filas y los tres tamaños de muestra coinciden, y la dispersión es desviación estándar como dice la extracción.
 - Warren 1997 leído como imagen: su tabla publica dos bandas de alta frecuencia, 0,1 a 1,0 Hz y 0,15 a 1,0 Hz, y la extracción tomaba la ancha, que se mete en el rango de baja frecuencia. Ahora usa la convencional, de 0,15 a 1,0 Hz, y deja constancia de la otra. El dato que no encaja baja de 33,5 % a 35,9 %, misma dirección.
 - Los propios autores llaman inesperada esa caída y la atribuyen a la hipotensión del esmolol. El manuscrito ya lo dice.
+
+## Ronda cuádruple AF (24 dic 2026)
+
+- El cambio de banda de Warren dejó dos cifras sueltas en el texto, 3.953 y 2.627, que ya no correspondían. Corregidas a 1.447 y 927.
+- Para que eso no vuelva a pasar: los checks ahora comparan cada par "from A to B" escrito a mano en el manuscrito contra la tabla de extracción, y fallan si no coincide. Probado rompiendo una cifra a propósito.
