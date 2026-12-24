@@ -559,3 +559,15 @@ Cambio: ninguna de las seis figuras llevaba texto alternativo, y el archivo que 
 De paso apareció algo del repositorio: el chequeo del pie de la primera figura leía la línea siguiente a la etiqueta, así que cualquier opción nueva en ese bloque lo rompía, y de hecho lo rompió. Ahora busca la línea del pie por su propia clave.
 
 Revisado sin cambio: las demás tablas del suplementario sí tienen texto que las presenta y las nombra, después de la tabla, que es el estilo del documento.
+
+### Ronda BL
+
+Sin cambios. Las cuatro miradas recorrieron el manuscrito, el suplementario y el repositorio y no hallaron nada que corregir.
+
+Editor: el paquete tiene los diecisiete archivos, las figuras salen a 320 puntos por pulgada en PNG y además en PDF vectorial, y el orden del final cumple lo que pide la editorial, con la declaración sobre inteligencia artificial como última sección antes de las referencias. La numeración de líneas no la pide la guía y la revista arma su propio PDF de revisión, así que el .docx va sin ella.
+
+Revisor del área: la figura del bloqueo filtra lo que su pie declara, la de correlaciones dibuja huecas las filas que no cumplen el criterio de reposo en vez de descartarlas, y la varianza del lnRR está implementada en la forma pareada correcta, con rho como argumento y no como valor escondido.
+
+Lector de la revista: todas las tablas tienen ahora texto que las presenta, y las referencias cruzadas resuelven.
+
+Lector de otra área: la ecuación del modelo generativo se explica en palabras en la misma línea, y el lnRR se define donde aparece por primera vez.
