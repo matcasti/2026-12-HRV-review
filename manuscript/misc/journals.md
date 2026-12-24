@@ -448,3 +448,8 @@ Verificación final sobre los archivos construidos: `make check` sin fallos (119
 
 - Elstad 2011 comprobado: diez voluntarios sanos, cinco mujeres, y las medianas 21 (9 a 42) y 0 (0 a 0) están tal cual. Su intervalo es de Wilcoxon al 96 %, no al 95, y ahora se dice.
 - Martelli 2014 comprobado contra su resumen: la LF no se correlaciona ni con la actividad nerviosa cardíaca ni con la sensibilidad barorrefleja, y el período cardíaco la supera. El matiz de que esa correlación aparece al juntar los dos grupos ya estaba declarado como límite.
+
+## Ronda cuádruple AT (24 dic 2026)
+
+- Repasadas todas las obras marcadas como no conseguidas o leídas solo en resumen, buscando afirmaciones que fueran más allá de lo que esa lectura permite. Casi todas son citas de encuadre que el resumen o el título sostienen.
+- Tres sí pedían decir de dónde salen: la conclusión de Skyschally está en su título, los datos de Hopf vienen de su resumen, y los tres estudios excluidos lo fueron por lo que dice su resumen, no por haberlos conseguido enteros. El texto decía "tras conseguirlos", que no era exacto.
