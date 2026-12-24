@@ -497,3 +497,9 @@ Sin cambios. Cotejo de tamaños muestrales de toda la extracción contra los PDF
 
 - Revisadas las cuatro comprobaciones en busca de más saltos silenciosos como el de la ronda AZ: los que quedan (años, columnas de identificador, bandas en hercios) están justificados. El suplementario no escribe cifras de antes y después, así que no le falta guardián.
 - Cambio: las medias escritas en la prosa con su dispersión, veintitrés en total, no estaban vigiladas. Ahora cada una tiene que ser un valor de antes o de después de una fila de la extracción; veinte lo son, y las tres que no (dos intervalos RR de Bernardi y la LF de Craft tras propranolol solo, leída pero no extraída) quedan nombradas con su fuente. Probado al revés. El README se ajustó para decir exactamente lo que hacen los dos guardianes.
+
+### Ronda BB
+
+- Los coeficientes escritos en la prosa cotejados con la extracción de correlaciones: todos corresponden a una fila, salvo el 0,57 de Kingwell, que relaciona dos medidas directas entre sí y por eso no tiene fila; se verificó contra el artículo en la ronda AM.
+- Randall et al. (1991) cotejado con el artículo: 2,68 ± 1,54 a 0,07 ± 0,06 en alta frecuencia, 2,45 ± 1,18 a 1,25 ± 0,92 en baja y 0,59 ± 0,52 tras propranolol, en seis perros. Coincide, y el párrafo dice con todas sus letras que en el perro el propranolol sí baja la banda baja.
+- Cambio: el suplementario escribía a mano "dos de las cuales caen por debajo de 0,14", una afirmación que depende de los datos y que ningún guardián vigila, porque los dos guardianes leen el manuscrito. Ahora la frase calcula los dos valores (0,094 y 0,131) desde la tabla de efectos, así que no puede quedar obsoleta.

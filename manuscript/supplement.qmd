@@ -161,7 +161,7 @@ read_output("study_counts")[enough_for_random_effects == TRUE]
 
 ## What would happen if the model were forced
 
-This is deliberately left unrun. With metafor installed, fitting a random effects model to the muscarinic subgroup returns a number, but it would average ratios of quantities that are not the same quantity, the rows whose centre is a median with an interquartile range have to be excluded by hand, and the rows whose post blockade mean approaches zero, two of which fall below 0.14 (beats/min)², carry variances that the delta method does not approximate. That number would not be evidence. The chunk is kept so that a reader can see exactly what was declined.
+This is deliberately left unrun. With metafor installed, fitting a random effects model to the muscarinic subgroup returns a number, but it would average ratios of quantities that are not the same quantity, the rows whose centre is a median with an interquartile range have to be excluded by hand, and the rows whose post blockade mean approaches zero, two of which fall to `r paste(formatC(sort(effects[intervention == "muscarinic" & species == "human" & units == "beats_min2", mean_post]), format = "f", digits = 3), collapse = " and ")` (beats/min)², carry variances that the delta method does not approximate. That number would not be evidence. The chunk is kept so that a reader can see exactly what was declined.
 
 ```{r}
 #| label: forced-model
