@@ -469,3 +469,14 @@ Revisión cuádruple sobre el manuscrito, el suplementario y el repositorio.
 - Barrido tipográfico de los dos .qmd (palabras repetidas, espacio antes de puntuación, espacios dobles): nada en la prosa.
 - Las dos cifras del resumen contrastadas con los datos: el bloqueo beta llega a +193,5 % y el muscarínico suprime entre 77,6 % y 99,9 %. Las dieciséis filas muscarínicas humanas son todas reducciones, así que ni el resumen ni la frase del texto que habla de "reducciones" excluyen nada.
 - Error encontrado en la extracción: el subgrupo mayor de Craft et al. (1995) que recibió atropina sola es de nueve personas, no de diez. El pie de la tabla de bloqueo único dice "n = 11 and 9 for young and old". Corregido en `data/blockade_extraction.csv`, con una nota que dice de dónde sale ese n, porque el artículo no da un tamaño propio para el espectro. Cambia la varianza de esa fila y el n que aparece en la tabla de extracción del suplementario; los porcentajes no se mueven.
+
+### Ronda AW
+
+Sin cambios. Cotejo de tamaños muestrales de toda la extracción contra los PDF: Schiffers (treinta mujeres repartidas por igual en tres grupos de diez), Fazeli, Akbari, Warren, Bernardi, Beckers, Cysarz (el desafío extraído es el de diez; el de siete no se extrajo), Taylor 1998 y 2001, y Randall coinciden. Los números de cita del documento y del suplementario resuelven al artículo correcto. Las 123 entradas de la bibliografía del manuscrito tienen año y no hay duplicados. Recuentos de la prosa verificados contra los datos: ocho estudios musucarínicos independientes, cuatro laboratorios en que la potencia sube con bloqueo beta y dos en que baja. Reconstrucción completa desde cero en 53 s, con el árbol de trabajo limpio.
+
+### Ronda AX
+
+- Requisitos de la revista revisados en los archivos ya generados: resumen bajo el límite, seis palabras clave, cinco viñetas de 68 a 82 caracteres.
+- Abreviaturas: todas se definen en su primer uso.
+- Extracción de Baumert et al. (2009) cotejada con la Tabla 3: los catorce coeficientes coinciden y n = 27 (ocho sanos, doce con depresión, siete con trastorno de pánico). La nota bibliográfica ya registraba que el resumen y la discusión dan -0,37 y 0,34 donde la tabla da -0,38 y 0,37, y que se tomó la tabla.
+- Cambio: el párrafo decía que ninguno de los catorce coeficientes alcanza significación y daba los dos valores simbólicos con su p, pero callaba cómo leen eso los autores. Ahora dice que ellos los leen como una correlación moderada entre la complejidad del ritmo y el derrame de noradrenalina, y que su conclusión separa los dos tipos de medida. La distinción favorece al artículo y era suya, no nuestra.
