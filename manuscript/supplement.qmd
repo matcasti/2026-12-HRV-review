@@ -52,6 +52,8 @@ counts      <- read_data("prevalence_counts")
 counts[, query := gsub('""', '"', query, fixed = TRUE)]
 examples    <- read_data("prevalence_examples")
 unretrieved <- read_data("unretrieved_studies")
+n_unret_closed <- unretrieved[priority == "closed", .N]
+n_unret_open   <- nrow(unretrieved) - n_unret_closed
 bibliography <- read_bibliography()
 
 ## Every extracted row is joined to its bibliography entry through the DOI, so
@@ -362,13 +364,13 @@ kable(examples[, .(Study = study_label(study, doi), year, journal, field,
                           index, recording_condition)])
 ```
 
-## Unretrieved studies
+## Studies the synthesis could not use
 
-Each row is a missing cell of the dataset. A reader with institutional access can fill it and recompute the syntheses without redoing the search.
+Each row is a work that meets the criteria and contributes no extracted row, and the table gives the reason for each. `r n_unret_closed` of the `r nrow(unretrieved)` are closed, which means the full text was read and holds no datum this review can use: the values exist only inside a figure, the article publishes percentage change without post blockade means, or the work carries argument rather than data. The remaining `r n_unret_open` were not read, and they are the rows a reader with institutional access can fill and recompute the syntheses with, without redoing the search.
 
 ```{r}
 #| label: tbl-unretrieved
-#| tbl-cap: "Unretrieved studies, their digital object identifier, what is missing and the priority."
+#| tbl-cap: "Studies that contribute no extracted row, their digital object identifier, what is missing and the priority, where closed means the full text was read and holds no usable datum."
 #| tbl-colwidths: [9, 4, 11, 24, 30, 7, 15]
 kable(
   unretrieved[order(factor(priority, levels = c("highest", "high", "medium", "low"))),
@@ -380,7 +382,7 @@ kable(
 
 Blocked by the search environment were the programmatic interfaces of Europe PMC, NCBI E-utilities, Semantic Scholar and arXiv, together with the domains of the American Physiological Society, the American Heart Association journals, ScienceDirect, part of Wiley and Oxford University Press. Blocked by the site itself were the search interfaces of Semantic Scholar, CORE, Europe PMC and bioRxiv, and the individual article pages of PubMed.
 
-A second attempt on 23 December 2026 reached the record pages of PubMed, the scanned full texts in PubMed Central and the author copies deposited in Zenodo, which is where the two full texts recovered that day came from. The article domains of the American Physiological Society, the American Heart Association, Wiley and Elsevier answered the browser with a bot verification page rather than with the article, and the institutional repositories that hold the Melbourne and Bologna records of Martelli 2014 publish metadata without a file, so the remaining entries of @tbl-unretrieved stand as they were.
+A second attempt on 23 December 2026 reached the record pages of PubMed, the scanned full texts in PubMed Central and the author copies deposited in Zenodo, which is where the two full texts recovered that day came from. The article domains of the American Physiological Society, the American Heart Association, Wiley and Elsevier answered the browser with a bot verification page rather than with the article, and the institutional repositories that hold the Melbourne and Bologna records of Martelli 2014 publish metadata without a file. What those domains withheld arrived another way on the same day, when the author obtained fifteen full texts through a university library and supplied them directly, which is why most of the entries of @tbl-unretrieved are now closed rather than pending.
 
 # Verification of the bibliography
 

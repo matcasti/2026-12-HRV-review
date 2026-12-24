@@ -14,9 +14,11 @@ corresponds. The two bylines have to match.
 ## 2. The three single-reviewer sentences
 
 These describe the screening as it was carried out, so they stay true whatever
-the byline says. They are in the abstract, in @sec-methods and in
-@sec-limitations, all three in the form "screening was carried out by a single
-reviewer".
+the byline says. There is one in the abstract ("one reviewer screened"), one in
+@sec-methods ("Screening was carried out by a single reviewer, there was no
+independent double extraction") and one in @sec-limitations ("Screening and
+extraction were carried out by a single reviewer, without independent
+duplication"). The cover letter carries the same statement.
 
 They change only if the new people re-screen. If a co-author duplicates
 screening over a sample of the records, say how many records were screened twice
@@ -44,7 +46,8 @@ overlap changes, say whose preprint it is.
 
 ## 5. Author contributions
 
-Several of the journals being considered require a CRediT statement, and there is
-none here, because a contributions statement for one author says nothing. Add one
-as a short section just before the declaration of intellectual interest once the
-byline grows.
+There is none here, because a contributions statement for one author says
+nothing. Add one as a short section just before the declaration of intellectual
+interest once the byline grows, and read the chosen journal's own requirement for
+it at that point, since most publishers ask the corresponding author for the
+contributions of each co-author.

@@ -79,4 +79,4 @@ Five prespecified domains, chosen because each can reverse the conclusion: respi
 
 ## unretrieved_studies.csv
 
-Studies that meet the criteria but whose data could not be obtained, with the reason for the block and the priority. It is the worklist for anyone with institutional access.
+Studies that meet the criteria and contribute no extracted row, with the reason and the priority. A priority of `closed` means the full text was read and holds no datum this review can use, so the worklist for anyone with institutional access is the rest of the rows.

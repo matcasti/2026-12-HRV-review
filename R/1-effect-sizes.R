@@ -25,7 +25,7 @@ fwrite(blockade_effects, here::here("output", "blockade_effects.csv"))
 fwrite(correlation_effects, here::here("output", "correlation_effects.csv"))
 fwrite(study_counts, here::here("output", "study_counts.csv"))
 
-cat(sprintf("blockade_effects: %d rows, %d studies\n",
+cat(sprintf("blockade_effects: %d rows, %d independent units\n",
             nrow(blockade_effects), uniqueN(blockade_effects$author)))
 cat(sprintf("correlation_effects: %d rows, %d studies, %d clusters\n",
             nrow(correlation_effects), uniqueN(correlation_effects$study),

@@ -96,6 +96,28 @@ check(length(orphan) == 0,
             paste(orphan, collapse = ", ")))
 check(!any(duplicated(assessed)), "risk_of_bias: two rows for one study")
 
+# The abstract --------------------------------------------------------------
+
+## The abstract lives in the YAML header, which Quarto evaluates before any
+## chunk runs, so its figures cannot be computed inline as the body's are.
+## They are checked against the data here instead
+source_lines <- readLines(here::here("manuscript", "manuscript.qmd"),
+                          encoding = "UTF-8", warn = FALSE)
+yaml_end  <- which(source_lines == "---")[2]
+front_matter <- paste(source_lines[seq_len(yaml_end)], collapse = " ")
+
+effects <- compute_blockade_effects(load_blockade())
+human   <- effects[stratum == "pharmacological" & center == "mean" &
+                     species == "human" & outcome == "spectral_power"]
+musc_lfhf <- human[intervention == "muscarinic" & band %in% c("LF", "HF"),
+                   -100 * (ratio - 1)]
+beta_lf   <- human[intervention == "beta" & band == "LF", pct_change]
+
+for (figure in c(fmt1(min(musc_lfhf)), fmt1(max(musc_lfhf)), fmt1(max(beta_lf)))) {
+  check(grepl(figure, front_matter, fixed = TRUE),
+        paste("abstract: the figure", figure, "no longer matches the data"))
+}
+
 # Citations ---------------------------------------------------------------
 
 ## Every citation in the text has an entry, and every entry is cited. Quarto

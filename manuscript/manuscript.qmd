@@ -28,7 +28,7 @@ abstract: |
 
   **Methods.** A structured search with prespecified criteria across four streams, plus a check designed to refute its novelty. This is not a systematic review: one reviewer screened, several databases were unreachable, and no number was read off a figure. The syntheses are exploratory.
 
-  **Results.** Muscarinic blockade suppresses 77.6 % to 99.9 % of resting low and high frequency power, while beta adrenergic blockade *raises* it, by up to 194 % in the low frequency band. Interrupting the cardiac sympathetic supply leaves resting power unchanged, under thoracic epidural anaesthesia and in chronic cervical cord injury. In healthy participants the indices show no association with recorded sympathetic discharge, and sympathetic transfer to the RR interval is negligible beyond 0.15 Hz. The practice is not declining.
+  **Results.** Muscarinic blockade suppresses 77.6 % to 99.9 % of resting low and high frequency power, while beta adrenergic blockade *raises* it, by up to 193.5 % in the low frequency band. Interrupting the cardiac sympathetic supply leaves resting power unchanged, under thoracic epidural anaesthesia and in chronic cervical cord injury. In healthy participants the indices show no association with recorded sympathetic discharge, and sympathetic transfer to the RR interval is negligible beyond 0.15 Hz. The practice is not declining.
 
   **Conclusion.** No statistic computed about the mean can identify the sympathetic parameter, which explains why the failure returns with each index, and predicts that identification requires perturbation, not better resting analysis.
 ---
@@ -155,7 +155,7 @@ Network restrictions left out of reach the Europe PMC, NCBI E-utilities and Sema
 
 ## Extraction
 
-One hard rule was applied without exception, which is that no number was ever read off a figure, measured from one or deduced from one. A study whose values exist only in figures was recorded in the table of unretrieved studies together with the location of the datum. Where an article reported means without stating a percentage change, the percentage is computed in code and marked as our own calculation. That distinction matters, because the suppression figure close to 99 % that circulates in the secondary literature is not stated as such in any of the primary articles that support it.
+One hard rule was applied without exception, which is that no number was ever read off a figure, measured from one or deduced from one. A study whose values exist only in figures was recorded, together with the location of the datum, in the supplementary table of the studies this synthesis could not use. Where an article reported means without stating a percentage change, the percentage is computed in code and marked as our own calculation. That distinction matters, because the suppression figure close to 99 % that circulates in the secondary literature is not stated as such in any of the primary articles that support it.
 
 ## Quantitative synthesis
 

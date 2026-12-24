@@ -5,8 +5,17 @@ format:
     reference-doc: ../../ref.docx
 ---
 
+```{r}
+#| include: false
+source(here::here("R", "_functions.R"))
+musc <- read_output("blockade_effects")[
+  intervention == "muscarinic" & stratum == "pharmacological" &
+  center == "mean" & species == "human" & band %in% c("LF", "HF")]
+musc_max <- fmt1(max(-100 * (musc$ratio - 1)))
+```
+
 - Resting HRV indices are blind to the mean interval, where sympathetic change shows
-- Blocking the vagus removes up to 99.9 % of resting power; beta blockade raises it
+- Blocking the vagus removes up to `r musc_max` % of resting power; beta blockade raises it
 - Cutting the cardiac sympathetic supply leaves resting spectral power unchanged
 - Sympathetic transfer to the heart period is negligible above 0.15 Hz
 - Identifying the sympathetic parameter needs perturbation, not a new resting index

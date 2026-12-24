@@ -262,7 +262,7 @@ plot_kinetics <- function(kinetics) {
                                    Sympathetic = PAL[["secondary"]]), guide = "none") +
     scale_fill_manual(values = c(Vagal = PAL[["primary"]],
                                  Sympathetic = PAL[["secondary"]]), guide = "none") +
-    labs(x = "Frequency (Hz)", y = "Gain (fraction of DC)") +
+    labs(x = "Frequency (Hz)", y = "Gain (fraction of gain at 0 Hz)") +
     theme_review_y() +
     theme(panel.grid.major.x = element_line(colour = INK[["grid"]], linewidth = 0.25))
 }
