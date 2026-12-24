@@ -47,6 +47,9 @@ corr        <- read_data("correlations_extraction")
 corr_eff    <- read_output("correlation_effects")
 kinetics    <- read_data("sa_node_kinetics")
 counts      <- read_data("prevalence_counts")
+## The stored queries carry the quotation marks of the PubMed field syntax,
+## doubled by the csv escape, so they are collapsed back to the literal query.
+counts[, query := gsub('""', '"', query, fixed = TRUE)]
 examples    <- read_data("prevalence_examples")
 unretrieved <- read_data("unretrieved_studies")
 bibliography <- read_bibliography()
@@ -91,7 +94,7 @@ extraction <- function(rows) {
 kable(extraction(effects[stratum == "pharmacological"]))
 ```
 
-Three studies in the main text are recorded on a scale of their own, and the code handles each according to the scale stored in its row. Cacioppo et al. [-@cacioppo1994] tabulates power as the natural logarithm of the variance rather than in ms², so on that scale the effect size is a difference of means and not a ratio, its variance is exact, and there is no delta method to correct. Its figures were read from the text layer of the PDF and are flagged as awaiting comparison against the printed copy. Castiglioni et al. [-@castiglioni2011] and Cysarz et al. [-@cysarz2015] publish medians, so a ratio of medians is kept as description and no variance is computed from it.
+Three studies in the main text are recorded on a scale of their own, and the code handles each according to the scale stored in its row. Cacioppo et al. [-@cacioppo1994] tabulates power as the natural logarithm of the variance rather than in ms², so on that scale the effect size is a difference of means and not a ratio, its variance is exact, and there is no delta method to correct. Its figures were read from the text layer of the PDF and are flagged as not yet checked against the typeset table. Castiglioni et al. [-@castiglioni2011] and Cysarz et al. [-@cysarz2015] publish medians, so a ratio of medians is kept as description and no variance is computed from it.
 
 ## Effect sizes
 
@@ -113,7 +116,7 @@ kable(
 
 The second order correction and the variance diverge visibly in the rows where the post blockade mean approaches zero. That is not a defect of the computation but the signal that the estimator is inappropriate in that regime.
 
-In the rows from Cacioppo et al. [-@cacioppo1994] the lnRR and its corrected version coincide, and the delta method is not flagged as unreliable, by construction. The article publishes power as the natural logarithm of the variance, so the lnRR is a difference of means rather than a ratio. It is exact, so is its variance, and there is no delta method to correct.
+In the rows from Cacioppo et al. [-@cacioppo1994] the lnRR and its corrected version coincide, and the delta method is not flagged as unreliable, because that article's scale is already logarithmic, as the extraction section above records.
 
 ## Why k no longer decides the matter
 
@@ -123,11 +126,11 @@ In the rows from Cacioppo et al. [-@cacioppo1994] the lnRR and its corrected ver
 kable(read_output("study_counts"))
 ```
 
-@tbl-k counts rows against independent studies. The prespecified threshold was five independent studies per subgroup. When this supplement was first written no subgroup reached it. After fifteen full texts were obtained on 23 December 2026, three subgroups do: muscarinic blockade in humans with eight independent studies, beta adrenergic blockade in humans with six, and double blockade in humans with five. The threshold is therefore met and the decision not to pool no longer rests on it. That change is stated here rather than quietly absorbed, because the earlier version of the main text argued from the count.
+@tbl-k counts rows against independent studies. The prespecified threshold was five independent studies per subgroup, and three subgroups reach it: muscarinic blockade in humans with eight independent studies, beta adrenergic blockade in humans with six, and double blockade in humans with five. The threshold is therefore met, and the decision not to pool does not rest on the number of studies.
 
-What the decision now rests on is the quantity that would be pooled. The outcomes are not the same quantity across studies: they mix spectral density in ms²/Hz, integrated power in ms², power in (beats/min)², undeclared units scaled by a power of ten, normalised percentages and the natural logarithm of the variance, over band limits that differ from article to article. Several post blockade means sit at or near zero, where the variance of the log ratio is not approximated by the delta method, and one cell, the low frequency band under ganglionic blockade, has a dispersion of exactly zero. And the spread of the muscarinic range is itself largely an artefact of baseline: its floor is the older group of Craft and Schwartz [-@craft1995], whose resting high frequency power was 0.584 (beats/min)² before any drug was given. A random effects mean over those rows would be a number without an estimand. The model that a reviewer might ask for is the one in the chunk below, which is left unrun for that reason and not for want of studies.
+What it rests on is the quantity that would be pooled. The outcomes are not the same quantity across studies: they mix spectral density in ms²/Hz, integrated power in ms², power in (beats/min)², undeclared units scaled by a power of ten, normalised percentages and the natural logarithm of the variance, over band limits that differ from article to article. Several post blockade means sit at or near zero, where the variance of the log ratio is not approximated by the delta method, and one cell, the low frequency band under ganglionic blockade, has a dispersion of exactly zero. And the spread of the muscarinic range is itself largely an artefact of baseline: its floor is the older group of Craft and Schwartz [-@craft1995], whose resting high frequency power was 0.584 (beats/min)² before any drug was given. A random effects mean over those rows would be a number without an estimand. The model that a reviewer might ask for is the one in the chunk below, which is left unrun for that reason and not for want of studies.
 
-The count is made by intervention **and by species**. Beckers et al. [-@beckers2006] tabulates means with standard deviations in the rat and is counted on its own. Counting the species together would be an error of a different order from the threshold itself, because averaging one rodent experiment with eight human ones estimates the effect of blocking the vagus in neither species, and in the LF band the two populations do not even move in the same direction under beta blockade. The main text therefore restricts the ranges it quotes to the human rows and describes the animal stratum separately.
+The count is made by intervention **and by species**. Beckers et al. [-@beckers2006] tabulates means with standard deviations in the rat and is counted on its own. Counting the species together would be an error of a different order from the threshold itself, because averaging one rodent experiment with eight human ones estimates the effect of blocking the vagus in neither species, and in the low frequency (LF) band the two populations do not even move in the same direction under beta blockade. The main text therefore restricts the ranges it quotes to the human rows and describes the animal stratum separately.
 
 The count is made only over the rows with a published mean. Castiglioni et al. [-@castiglioni2011], Cysarz et al. [-@cysarz2015], Clemson et al. [-@clemson2022] and Elstad et al. [-@elstad2011] publish medians, with the standard error of the median or with percentiles. Their ratios remain in @tbl-effects as description, with the centre recorded as a median and the delta method flagged as unreliable, and they do not count toward the threshold, because a median yields no variance to the model.
 
@@ -190,7 +193,7 @@ no synthesis, because destroying a ganglionated plexus, cutting a vagus or
 transplanting a heart is not the same intervention as occupying a receptor for
 an hour. Three of its four studies are in animals, and the fourth, Bernardi et
 al. [-@bernardi1990], compares transplant recipients against a separate control
-group rather than each subject against himself, which is recorded in the flag
+group rather than each subject against their own baseline, which is recorded in the flag
 of both of its rows. @tbl-blockade-surgical gives the extraction.
 
 ```{r}
@@ -252,9 +255,9 @@ corr_eff[meets_rest_criterion == TRUE,
 
 ## Why there is no pooled estimate
 
-Three reasons. The first was decisive when this supplement was first written and is not any more; the second and the third are what the decision now rests on.
+Three reasons. The first no longer decides the matter; the second and the third are what the decision rests on.
 
-1. The number of independent units was insufficient. It no longer is, on the count the protocol used: after the December retrieval round seven independent studies in the sympathetic group meet the resting criterion, against three in the baroreflex group, which fall into two clusters. The count that a model would actually need is smaller, because only three of those seven publish a coefficient at rest, and nine independent clusters publish one only once the rows recorded outside rest are counted in. The threshold is therefore met in the terms the protocol set and not in the terms a random effects model would need, and the change is recorded here rather than absorbed into the text.
+1. The number of independent units was the prespecified obstacle, and on the count the protocol used it is no longer one: seven independent studies in the sympathetic group meet the resting criterion, against three in the baroreflex group, which fall into two clusters. The count that a model would actually need is smaller, because only three of those seven publish a coefficient at rest, and nine independent clusters publish one only once the rows recorded outside rest are counted in. The threshold is therefore met in the terms the protocol set and not in the terms a random effects model would need.
 2. The reference measures are not interchangeable. Muscle sympathetic nerve activity (MSNA), recorded with a microelectrode in a peripheral nerve, measures discharge rate in one muscle bed; the two nuclear imaging methods, scintigraphy with metaiodobenzylguanidine (MIBG) and positron emission tomography (PET), measure innervation density; and noradrenaline spillover measures transmitter release. Pooling them assumes they are the same construct, which is what this work questions.
 3. The indices are not interchangeable either. The cleanest null results come from LF alone, while the significant correlations are mostly with ratios, as @tbl-by-index shows. Averaging them destroys the informative distinction.
 
@@ -318,7 +321,7 @@ kable(kinetics)
 
 Three traceability warnings are needed about @tbl-kinetics. The first is that the figure of 0.15 Hz which circulates as the sympathetic corner is in fact the vagal corner, while the sympathetic one is an order of magnitude lower. The second is that the only numerical values of corner frequency, damping and delay published by the transfer function review belong to the peripheral arc in the rat and not to heart rate control, so they should not be cited as the sympathetic corner of the sinoatrial node.
 
-The third concerns two rows of that table which cannot both be right, and it was found while preparing the bandwidth figure of the main text. The secondary source gives a vagal corner of 0.12 to 0.15 Hz and, separately, a vagal gain of 80 % of direct current retained at 0.5 Hz. Under the first order low pass form that the same literature assigns to the vagal branch, a corner in that interval implies a retained gain at 0.5 Hz of
+The third concerns two rows of that table which cannot both be right, and it was found while preparing the bandwidth figure of the main text. The secondary source gives a vagal corner of 0.12 to 0.15 Hz and, separately, a vagal gain at 0.5 Hz of 80 % of its gain at zero frequency. Under the first order low pass form that the same literature assigns to the vagal branch, a corner in that interval implies a retained gain at 0.5 Hz of
 
 ```{r}
 #| label: vagal-gain-check
@@ -342,7 +345,11 @@ kable(counts[, .(query, filter, year, annual_count)])
 #| tbl-cap: "Fraction of the field that mentions the sympathetic inference in title or abstract."
 num <- counts[query %like% "sympathetic activity" & query %like% "heart rate variability",
               .(year, numerator = annual_count)]
-den <- counts[query == '"heart rate variability"[tiab]', .(year, denominator = annual_count)]
+## The denominator is selected by what the query says rather than by its
+## exact text, because the stored string carries the quotation marks of the
+## PubMed field syntax.
+den <- counts[query %like% "heart rate variability" & !(query %like% "sympathetic"),
+              .(year, denominator = annual_count)]
 frac <- merge(num, den, by = "year")
 frac[, percentage := round(100 * numerator / denominator, 1)]
 kable(frac)
@@ -373,7 +380,7 @@ kable(
 
 Blocked by the search environment were the programmatic interfaces of Europe PMC, NCBI E-utilities, Semantic Scholar and arXiv, together with the domains of the American Physiological Society, the American Heart Association journals, ScienceDirect, part of Wiley and Oxford University Press. Blocked by the site itself were the search interfaces of Semantic Scholar, CORE, Europe PMC and bioRxiv, and the individual article pages of PubMed.
 
-A second attempt on 23 December reached the record pages of PubMed, the scanned full texts in PubMed Central and the author copies deposited in Zenodo, which is where the two full texts recovered that day came from. The article domains of the American Physiological Society, the American Heart Association, Wiley and Elsevier answered the browser with a bot verification page rather than with the article, and the institutional repositories that hold the Melbourne and Bologna records of Martelli 2014 publish metadata without a file, so the remaining entries of @tbl-unretrieved stand as they were.
+A second attempt on 23 December 2026 reached the record pages of PubMed, the scanned full texts in PubMed Central and the author copies deposited in Zenodo, which is where the two full texts recovered that day came from. The article domains of the American Physiological Society, the American Heart Association, Wiley and Elsevier answered the browser with a bot verification page rather than with the article, and the institutional repositories that hold the Melbourne and Bologna records of Martelli 2014 publish metadata without a file, so the remaining entries of @tbl-unretrieved stand as they were.
 
 # Verification of the bibliography
 
@@ -400,8 +407,7 @@ Everything else in an entry is generated from the metadata the publisher
 deposited with Crossref, so no author, title, journal, volume, page or year is
 typed by hand. `R/check-references.R` resolves every digital object identifier
 again and fails if a record has drifted from what the publisher deposits; it is
-the check that found two identifiers in an earlier version of this
-bibliography pointing at an entirely different article. The works read in
+the check that caught two identifiers in this bibliography pointing at an entirely different article. The works read in
 abstract or not read at all are listed in @tbl-unread, because a reader is
 entitled to know which claims rest on a full text and which do not.
 
