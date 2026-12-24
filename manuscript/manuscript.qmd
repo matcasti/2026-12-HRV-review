@@ -520,7 +520,7 @@ The query that does cover all seven years gives a nuance that has to be declared
 plot_prevalence(counts)
 ```
 
-Three caveats prevent these figures from being read as a real prevalence, and all of them point the same way, toward underestimation. The sympathetic inference is usually declared in methods or discussion rather than in the abstract, where a title and abstract field does not reach. The queries do not capture variants such as sympathetic predominance or the commercial stress indices. And the denominator includes the whole HRV literature, including work that does not measure rest.
+Three caveats prevent these figures from being read as a real prevalence, and all of them point the same way, toward underestimation. The sympathetic inference is usually declared in methods or discussion rather than in the abstract, where a title and abstract field does not reach. The queries do not capture variants such as sympathetic predominance or the commercial stress indices. And the denominator includes the whole HRV literature, including work that does not measure rest. One further point belongs with them: the counts for 2026 are those PubMed had indexed on the day of the search, so that year is incomplete on both sides of the fraction, and its absolute count can only rise.
 
 ## Where the practice persists
 

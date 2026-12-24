@@ -425,3 +425,8 @@ Verificación final sobre los archivos construidos: `make check` sin fallos (119
 - Paquete de envío revisado entero: carta, portada, seis palabras clave, cinco viñetas. Sin cambios.
 - Corregido en el suplementario un error de la razón 3: decía que las correlaciones significativas eran casi todas con razones de bandas, y no es así. En el grupo simpático las únicas que suben con la medida directa son las dos razones LF/HF de Sayegh; los resultados significativos de Notarius en insuficiencia cardíaca van al revés, la potencia cae cuando sube la actividad simpática, que es lo que predice la retirada vagal.
 - Además, el agrupamiento contaba como razón al recíproco 1/log10 PL de Notarius, que es potencia de una sola banda. Corregido el criterio y dicho en el texto.
+
+## Ronda cuádruple AP (24 dic 2026)
+
+- Kienzle 1992 comprobado entero: las ocho filas coinciden con su Tabla II, y los tamaños son los correctos, dieciséis con microneurografía de veintitrés pacientes. Cierto también que no se relaciona con fracción de eyección ni clase funcional.
+- Añadido al recuento de prevalencia que las cifras de 2026 son las indexadas el día de la búsqueda, así que ese año está incompleto por los dos lados de la fracción. Un revisor lo habría pedido.
