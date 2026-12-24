@@ -195,3 +195,45 @@ Verificación final sobre los archivos construidos: `make check` sin fallos (119
 - El protocolo registra la desviación que el artículo ya declara: no hay estimador combinado aunque el umbral de cinco estudios sí se alcanzó.
 - Se explicita que la unidad de conteo es el primer autor, no el artículo (Taylor 1998 y 2001 cuentan una vez).
 - Arreglos del repositorio: alcances de las dos licencias, doble licencia y sexta palabra clave en CITATION.cff, columnas de prevalencia en el diccionario de datos, `3-submission.R` en `R/README.md`, y las 127 referencias con DOI de 129 en las notas de envío.
+
+## Ronda cuádruple B (24 dic 2026)
+
+- El resumen vive en la cabecera YAML, que Quarto evalúa antes de cualquier bloque, así que sus cifras no pueden calcularse en línea como las del cuerpo. Se comprueban ahora en `R/check-data.R`: el chequeo falla si 77,6 %, 99,9 % o 193,5 % dejan de cuadrar con los datos.
+- Tabla de estudios no recuperados: nueve de los trece están leídos en texto completo y no aportan fila; se dice por qué en cada uno, en lugar de dejarlos como no leídos.
+
+## Ronda cuádruple C (24 dic 2026)
+
+- El resultado beta adrenérgico contaba artículos. Taylor 1998 y Taylor 2001 son el mismo laboratorio, así que ahora cuenta laboratorios, como ya hacía el resto del artículo.
+- Cifras de Jokkel, Taylor 1998 y Bernardi comprobadas contra los PDF originales, valor por valor.
+
+## Ronda cuádruple D (24 dic 2026)
+
+- Suplemento: un bloque de código partía una frase en dos; reparada.
+
+## Ronda cuádruple E (24 dic 2026)
+
+- Figura 2: tres comparaciones de Taylor y cuatro brazos de Craft compartían fila, con las etiquetas encimadas, y la leyenda se cortaba en el borde derecho. Cada comparación tiene ahora su fila, distinguida por lo que de verdad las separa (dosis, año, brazo, tamaño muestral), y las 90 filas son únicas.
+- Figura 3: diez pares de puntos quedaban uno encima de otro (Kienzle MSNA frente a norepinefrina, Asghar MIBG temprano frente a tardío, reposo frente a Valsalva, secuencias ascendentes frente a descendentes). Misma regla, y la leyenda en tres líneas.
+- Figura 4: el eje decía "fraction of DC"; ahora dice fracción de la ganancia a frecuencia cero.
+
+## Ronda cuádruple F (24 dic 2026)
+
+- La declaración de IA pasa a sección propia, con el encabezado exacto que pide Elsevier, y los métodos dicen lo mismo del código de los análisis.
+- Agradecimientos: se agradece al servicio de biblioteca que consiguió los textos completos.
+- Pie de la figura 3: se explica qué es HMR temprano y tardío.
+
+## Ronda cuádruple G (24 dic 2026)
+
+- Notas de envío y README al día con la nueva sección 18.
+- La verificación de los DOI contra Crossref no corre desde aquí (el proxy rechaza su interfaz); queda `make check-references` en local antes de enviar.
+
+## Ronda cuádruple H (24 dic 2026)
+
+- Los recuentos de estudios independientes del flujo de correlaciones se calculan desde la extracción en los dos documentos, en lugar de ir escritos a mano.
+- Pie de la tabla 9: se dice que solo tienen fila los estudios que publican coeficiente.
+
+## Ronda cuádruple I (24 dic 2026)
+
+- Los dos extremos del rango muscarínico del resumen comprobados contra el PDF de Craft 1995: 4,523 a 0,094 en el grupo joven y 0,584 a 0,131 en el mayor, respiración pautada, supino, atropina sola. Cuadran exactamente.
+- Sección 11: decía que ningún estudio de bloqueo con desenlace espectral se había hecho en adultos mayores, cuando Craft 1995 es justo eso y la sección 4 lo discute. Ahora dice lo que sí es cierto: el contraste por edad descansa en un solo experimento, con su grupo mayor en 68,5 años.
+- La misma tabla nombra los tres términos del nivel en lugar de contarlos.
