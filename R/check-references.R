@@ -64,8 +64,26 @@ reference_row <- function(key, doi, status, stored, crossref) {
 bibliography <- read_bibliography()
 with_doi     <- bibliography[!is.na(doi)]
 
+## Keys of the journal entries with no `pages` field. A numeric reference list
+## needs a locator, which is a page range in most journals and an article
+## number in the ones that publish without pagination; both belong in `pages`.
+## The `number` field is the issue and is not a locator. read_bibliography()
+## does not keep the field, so the file is read again here.
+entries_without_pages <- function() {
+  bib <- paste(readLines(here::here("manuscript", "misc", "ref.bib"),
+                         encoding = "UTF-8", warn = FALSE), collapse = "\n")
+  records <- strsplit(bib, "\n@", fixed = TRUE)[[1]]
+  records <- records[grepl("^@?article\\{", records)]
+  keys <- sub("^@?article\\{([^,]+),.*$", "\\1", sub("\n.*$", "", records))
+  keys[!grepl("\n[[:space:]]*pages[[:space:]]*=", records)]
+}
+
+no_pages <- entries_without_pages()
+
 cat(sprintf("Resolving %d of %d entries against Crossref.\n",
             nrow(with_doi), nrow(bibliography)))
+
+crossref_pages <- list()
 
 checked <- rbindlist(lapply(seq_len(nrow(with_doi)), function(i) {
   entry <- with_doi[i]
@@ -99,6 +117,11 @@ checked <- rbindlist(lapply(seq_len(nrow(with_doi)), function(i) {
   if (!is.na(crossref_year) && abs(as.integer(entry$year) - crossref_year) > 1) {
     mismatches <- c(mismatches, "year")
   }
+
+  ## Crossref gives either a page range or an article number, and which of the
+  ## two it is depends on the journal. Both are collected for the report below.
+  page <- c(work$page, work$`article-number`)
+  crossref_pages[[entry$key]] <<- if (length(page)) as.character(page[1]) else NA_character_
 
   reference_row(
     entry$key,
@@ -149,6 +172,23 @@ if (nrow(uncited)) {
 
 if (length(unmarked)) {
   cat("\nEntries with no verification marker:", paste(unmarked, collapse = ", "), "\n")
+}
+
+## Entries with no page range and no article number are reported rather than
+## written into the file, because the bibliography is edited by hand and a
+## value fetched from the network should be read before it is entered.
+if (length(no_pages)) {
+  pages <- data.table(
+    key = no_pages,
+    doi = bibliography$doi[match(no_pages, bibliography$key)],
+    crossref_pages = unlist(lapply(no_pages, function(key) {
+      value <- crossref_pages[[key]]
+      if (is.null(value)) NA_character_ else value
+    }))
+  )
+  fwrite(pages, here::here("output", "reference-pages.csv"))
+  cat(sprintf("\n%d entries carry no page range and no article number; Crossref offers one for %d of them (output/reference-pages.csv).\n",
+              nrow(pages), sum(!is.na(pages$crossref_pages))))
 }
 
 if (nrow(mismatched) || nrow(uncited) || length(unmarked)) quit(status = 1)

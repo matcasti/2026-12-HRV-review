@@ -237,3 +237,9 @@ Verificación final sobre los archivos construidos: `make check` sin fallos (119
 - Los dos extremos del rango muscarínico del resumen comprobados contra el PDF de Craft 1995: 4,523 a 0,094 en el grupo joven y 0,584 a 0,131 en el mayor, respiración pautada, supino, atropina sola. Cuadran exactamente.
 - Sección 11: decía que ningún estudio de bloqueo con desenlace espectral se había hecho en adultos mayores, cuando Craft 1995 es justo eso y la sección 4 lo discute. Ahora dice lo que sí es cierto: el contraste por edad descansa en un solo experimento, con su grupo mayor en 68,5 años.
 - La misma tabla nombra los tres términos del nivel en lugar de contarlos.
+
+## Ronda cuádruple J (24 dic 2026)
+
+- Los 14 valores de Baumert 2009 comprobados contra su tabla 3 en el PDF original: coinciden uno a uno, signo y p incluidos.
+- Esa comprobación trajo un hallazgo: Baumert publica coeficientes de Spearman y Kienzle el r de una regresión lineal, así que los coeficientes de la tabla 9 no son todos del mismo tipo. Es una cuarta razón, ahora dicha en el suplemento, para dar las filas tal cual y no promediarlas.
+- 30 de las 129 referencias no tienen páginas ni número de artículo. `R/check-references.R` las reporta ahora y escribe lo que Crossref da para cada una en `output/reference-pages.csv`, para completarlas a mano. Las dos entradas sin DOI (Bieberle 2001 y Bootsma 2003) sí están completas y explican por qué no lo tienen.
