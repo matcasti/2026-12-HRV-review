@@ -294,11 +294,44 @@ check(all(!is.na(bibliography$marker)),
 
 # Report ------------------------------------------------------------------
 
+# The date of the prevalence search ------------------------------------------
+
+## Both documents write that date out in prose, so a search run again must not
+## leave those sentences behind. Only the date of the second retrieval attempt,
+## which is a past event and not the search, is written out besides it
+prevalence <- read_data("prevalence_counts")
+months_en  <- c("January", "February", "March", "April", "May", "June", "July",
+                "August", "September", "October", "November", "December")
+consulted  <- unique(prevalence$consulted_on)
+check(length(consulted) == 1L,
+      "prevalence: the counts carry more than one date of consultation")
+consulted   <- as.Date(consulted[1])
+search_date <- paste(as.integer(format(consulted, "%d")),
+                     months_en[as.integer(format(consulted, "%m"))],
+                     format(consulted, "%Y"))
+retrieval_date <- "23 December 2026"
+for (document in c("manuscript.qmd", "supplement.qmd")) {
+  text  <- paste(readLines(here::here("manuscript", document),
+                           encoding = "UTF-8", warn = FALSE), collapse = " ")
+  dates <- unique(unlist(regmatches(
+    text,
+    gregexpr(paste0("[0-9]{1,2} (", paste(months_en, collapse = "|"), ") [0-9]{4}"),
+             text))))
+  check(search_date %in% dates,
+        paste0(document, ": the date of the search, ", search_date,
+               ", is not written anywhere in it"))
+  stale <- setdiff(dates, c(search_date, retrieval_date))
+  check(length(stale) == 0L,
+        paste0(document, ": ", paste(stale, collapse = ", "),
+               " is written out and is neither the search nor the retrieval attempt"))
+}
+
 if (length(problems)) {
   cat("FAILURES:\n")
   cat(paste0("  - ", problems, collapse = "\n"), "\n")
   quit(status = 1)
 }
+
 
 cat("Data: every check passed.\n")
 cat(sprintf("  blockade: %d rows, %d articles, %d independent units\n",

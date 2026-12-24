@@ -527,3 +527,9 @@ Revisado sin cambio: las cuentas del flujo de bloqueo ya usan el primer autor co
 ### Ronda BF
 
 Cambio: el párrafo decía que el artículo de 2009 en Cleveland Clinic Journal of Medicine es una reimpresión autorizada del de 2007 en Heart Rhythm, con el mismo coeficiente y la misma muestra de 98, y no citaba nada: ese artículo no estaba en la bibliografía. Lo busqué y existe (Moak y cols., vol. 76, supl. 2, S51-S59, doi 10.3949/ccjm.76.s2.11). La página de la revista muestra el mismo título, los mismos autores y el mismo coeficiente de 0,72, y lo publica en un suplemento que revisa los artículos clave del año, pero en ninguna parte dice "reimpresión" y el resumen no da la muestra. Así que agregué la entrada con marcador [R] y la frase ahora afirma solo lo que la página muestra, con el coeficiente calculado desde la extracción.
+
+### Ronda BG
+
+Cambio: la fecha de la búsqueda de prevalencia, el 7 de diciembre de 2026, estaba escrita a mano cinco veces en el manuscrito y una en el suplementario, sin nada que la atara al dato. Ahora un chequeo nuevo toma la fecha de prevalence_counts.csv, exige que aparezca en los dos documentos y falla si queda escrita cualquier otra fecha que no sea esa ni la del segundo intento de recuperación del 23 de diciembre. Probado al revés: con otra fecha en los datos, los tres avisos salen.
+
+Revisado sin cambio: las tres cifras del resumen (77,6, 99,9 y 193,5) ya estaban vigiladas contra los datos, porque el resumen vive en el encabezado y no admite R en línea; la carta de presentación y la portada no llevan ninguna cifra que pueda quedar vieja; y los otros tres chequeos sí terminan con estado distinto de cero cuando algo falla.
