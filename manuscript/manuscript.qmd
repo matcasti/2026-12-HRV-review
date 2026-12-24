@@ -63,7 +63,9 @@ musc <- effects[intervention == "muscarinic" & stratum == "pharmacological" &
 musc_lfhf <- musc[band %in% c("LF", "HF"), -100 * (ratio - 1)]
 musc_all  <- musc[outcome == "spectral_power", -100 * (ratio - 1)]
 musc_vlf  <- musc[band == "VLF", -100 * (ratio - 1)]
-musc_k    <- uniqueN(musc[, paste(author, year)])
+## The unit of the count is the first author and not the article, which is the
+## rule stated in the supplement: two articles from one laboratory count once
+musc_k    <- uniqueN(musc$author)
 
 ## Every figure quoted in the text is looked up by its study_id, so a
 ## correction to an extraction row reaches the prose as well
@@ -73,6 +75,14 @@ pc <- function(id) fmt1(abs(effects[study_id == id, pct_change]))
 bet <- effects[intervention == "beta" & stratum == "pharmacological" &
                outcome == "spectral_power" & species == "human"]
 bet_val <- function(autor, banda) fmt1(abs(bet[author %like% autor & band == banda, pct_change]))
+
+## The direction of the beta adrenergic result, counted in laboratories and not
+## in articles, and over every outcome that admits a mean rather than the
+## spectral bands alone, which is why it is not taken from `bet`
+bet_dir    <- effects[intervention == "beta" & stratum == "pharmacological" &
+                        center == "mean" & species == "human"]
+n_bet_up   <- uniqueN(bet_dir[pct_change > 0, author])
+n_bet_down <- uniqueN(bet_dir[pct_change < 0, author])
 
 rob_rand <- sub(" et al\\.$", "", rob[randomised_blockade_order == "yes", study])
 rob_rand_txt <- paste(paste(rob_rand[-length(rob_rand)], collapse = ", "),
@@ -191,7 +201,7 @@ The founding claim was contested almost immediately by the same method. Jokkel, 
 
 The first instance of it sits in the article that founded the sympathetic reading. Pagani and colleagues [-@pagani1986] tabulate a supine RR interval variance of 4,097 ± 361 ms^2^ at baseline, 8,255 ± 1,676 under acute intravenous propranolol and 7,180 ± 1,712 after six days of the oral drug, which is a rise of `r pc("PAG86-VAR-PROPA")` % and `r pc("PAG86-VAR-PROPC")` %. The baseline there is the mean of the whole group of thirty rather than a paired value, and that is recorded against both rows. The article publishes those figures without remarking on them, in the same tables from which the normalised low frequency index was proposed.
 
-In Fontolliet et al. [-@fontolliet2018], metoprolol increases total power by `r bet_val("Fontolliet", "total")` %, LF by `r bet_val("Fontolliet", "LF")` % and HF by `r bet_val("Fontolliet", "HF")` %. In Cacioppo, metoprolol raises HF by `r bet_val("Cacioppo", "HF")` %, and in Castiglioni, whose values are medians and enter no count, propranolol raises LF by `r bet_val("Castiglioni", "LF")` % and HF by `r bet_val("Castiglioni", "HF")` %. In Taylor, Carr, Myers and Eckberg [-@taylor1998] atenolol takes supine LF power from 7,335 to 21,526 ms^2^, a rise of `r bet_val("Taylor", "LF")` %, and respiratory frequency power from 18,927 to 37,928 ms^2^, the latter significantly, and in Taylor, Myers, Halliwill, Seidel and Eckberg [-@taylor2001] beta blockade raises respiratory sinus arrhythmia, the rise and fall of heart rate with the breath, at every breathing rate tested, from 13,392 to 49,499 ms^2^ with increasing tidal volume. Two studies go the other way. In Reyes del Paso et al. [-@reyesdelpaso2013] metoprolol barely reduces the bands, by `r bet_val("Reyes", "LF")` % in LF and `r bet_val("Reyes", "HF")` % in HF, with standard deviations that exceed the means. In Warren, Jaffe, Wraa and Stebbins [-@warren1997] esmolol lowers resting respiratory band power by `r pc("WAR97-HF-ESM")` %, from 3,953 to 2,627 in the undeclared units of that article, against its own placebo day. Five independent studies that publish means find that resting power grows when the sympathetic branch is blocked, those of Pagani, Fontolliet, Cacioppo and the two of Taylor, and two find that it falls, by a fifth and by a third. An index that behaves in this way cannot be a measure of sympathetic activity, and that conclusion requires no statistical model.
+In Fontolliet et al. [-@fontolliet2018], metoprolol increases total power by `r bet_val("Fontolliet", "total")` %, LF by `r bet_val("Fontolliet", "LF")` % and HF by `r bet_val("Fontolliet", "HF")` %. In Cacioppo, metoprolol raises HF by `r bet_val("Cacioppo", "HF")` %, and in Castiglioni, whose values are medians and enter no count, propranolol raises LF by `r bet_val("Castiglioni", "LF")` % and HF by `r bet_val("Castiglioni", "HF")` %. In Taylor, Carr, Myers and Eckberg [-@taylor1998] atenolol takes supine LF power from 7,335 to 21,526 ms^2^, a rise of `r bet_val("Taylor", "LF")` % that the article's own table does not mark as significant, and respiratory frequency power from 18,927 to 37,928 ms^2^, which it does, and in Taylor, Myers, Halliwill, Seidel and Eckberg [-@taylor2001] beta blockade raises respiratory sinus arrhythmia, the rise and fall of heart rate with the breath, at every breathing rate tested, from 13,392 to 49,499 ms^2^ with increasing tidal volume. Two studies go the other way. In Reyes del Paso et al. [-@reyesdelpaso2013] metoprolol barely reduces the bands, by `r bet_val("Reyes", "LF")` % in LF and `r bet_val("Reyes", "HF")` % in HF, with standard deviations that exceed the means. In Warren, Jaffe, Wraa and Stebbins [-@warren1997] esmolol lowers resting respiratory band power by `r pc("WAR97-HF-ESM")` %, from 3,953 to 2,627 in the undeclared units of that article, against its own placebo day. Resting power grows when the sympathetic branch is blocked in `r n_bet_up` independent laboratories that publish means, those of Pagani, Fontolliet, Cacioppo and Taylor, whose two articles count once between them, and falls in `r n_bet_down`, by a fifth and by a third. An index that behaves in this way cannot be a measure of sympathetic activity, and that conclusion requires no statistical model.
 
 The sharpest case of all comes from Eckberg's own laboratory. Clemson, Hoag, Cooke, Eckberg and Stefanovska [-@clemson2022] publish total RR interval power for seven volunteers under saline, atropine, propranolol and double blockade, as medians with percentiles. Atropine takes it from 2,153 to 14 ms^2^, a fall of `r fmt1(abs(effects[study_id == "CLE22-total-ATR", pct_change]))` %. Propranolol raises it to 4,647 ms^2^, a rise of `r fmt1(effects[study_id == "CLE22-total-PROP", pct_change])` %. And double blockade leaves it at 11 ms^2^, so that adding propranolol to atropine changes nothing further. A second saline control, on another day, gives 2,241 ms^2^, which is `r fmt1(effects[study_id == "CLE22-total-SAL2", pct_change])` % relative to the first, so the measurement is stable and the increase under propranolol is not drift.
 
