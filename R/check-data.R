@@ -339,7 +339,8 @@ cat(sprintf("  blockade: %d rows, %d articles, %d independent units\n",
 cat(sprintf("  correlations: %d rows, %d studies, %d clusters\n",
             nrow(correlations), uniqueN(correlations$study), uniqueN(correlations$cluster_id)))
 cat(sprintf("  risk of bias: %d studies assessed in five domains\n", nrow(risk_of_bias)))
-cat(sprintf("  unretrieved: %d\n", nrow(unretrieved)))
+cat(sprintf("  works meeting the criteria with no extracted row: %d, of which %d read in full\n",
+            nrow(unretrieved), sum(unretrieved$priority == "closed")))
 cat(sprintf("  references: %d entries, all cited; markers [TC] %d, [R] %d, [S] %d\n",
             nrow(bibliography),
             sum(bibliography$marker == "TC"),

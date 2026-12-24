@@ -533,3 +533,9 @@ Cambio: el párrafo decía que el artículo de 2009 en Cleveland Clinic Journal 
 Cambio: la fecha de la búsqueda de prevalencia, el 7 de diciembre de 2026, estaba escrita a mano cinco veces en el manuscrito y una en el suplementario, sin nada que la atara al dato. Ahora un chequeo nuevo toma la fecha de prevalence_counts.csv, exige que aparezca en los dos documentos y falla si queda escrita cualquier otra fecha que no sea esa ni la del segundo intento de recuperación del 23 de diciembre. Probado al revés: con otra fecha en los datos, los tres avisos salen.
 
 Revisado sin cambio: las tres cifras del resumen (77,6, 99,9 y 193,5) ya estaban vigiladas contra los datos, porque el resumen vive en el encabezado y no admite R en línea; la carta de presentación y la portada no llevan ninguna cifra que pueda quedar vieja; y los otros tres chequeos sí terminan con estado distinto de cero cuando algo falla.
+
+### Ronda BH
+
+Cambio: el repositorio llamaba "estudios no recuperados" a una tabla en la que nueve de las trece entradas sí se leyeron completas y no aportan filas porque publican medianas, direcciones de cambio o tablas como imagen. El resumen de los chequeos y la guía de datos ahora dicen lo que la tabla es: trabajos que cumplen los criterios y no aportan ninguna fila extraída, con cuántos se leyeron completos. El suplementario ya lo explicaba bien, así que el texto no cambió.
+
+Revisado sin cambio: el riesgo de sesgo. Las dos cifras del párrafo se calculan desde los datos, los dos estudios con respiración pautada en todo el registro siguen siendo los de Taylor, y ninguna fila de la tabla reúne los tres controles que importan, como afirma el texto.

@@ -18,7 +18,7 @@ A correction is made by editing the CSV, never by a script, and its commit messa
 | `prevalence_counts.csv` | One year of one literal PubMed query |
 | `prevalence_examples.csv` | One audited article that reads a resting index as sympathetic |
 | `risk_of_bias.csv` | One blockade study, across the five prespecified domains |
-| `unretrieved_studies.csv` | One study that meets the criteria and whose data could not be obtained |
+| `unretrieved_studies.csv` | One work that meets the criteria and contributes no extracted row, whether or not its full text was read |
 
 ## blockade_extraction.csv
 
