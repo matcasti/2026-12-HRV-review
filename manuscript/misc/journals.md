@@ -571,3 +571,41 @@ Revisor del área: la figura del bloqueo filtra lo que su pie declara, la de cor
 Lector de la revista: todas las tablas tienen ahora texto que las presenta, y las referencias cruzadas resuelven.
 
 Lector de otra área: la ecuación del modelo generativo se explica en palabras en la misma línea, y el lnRR se define donde aparece por primera vez.
+
+### Ronda BM: consistencia y auditabilidad (24 dic 2026)
+
+Revisión pedida sobre la consistencia interna de las cifras y sobre si un
+lector puede rastrear cada una hasta su fuente.
+
+**Tamaños muestrales.** Los diecinueve tamaños escritos en palabras se
+cotejaron con la extracción: Niewinski 10, Clemson 7, Kingwell 16, Tygesen 15
+y el resto coinciden. La frase "ocho animales por grupo" corresponde a Silva
+et al. 2009, no a Beckers, que trabaja con cuatro y cinco ratas; está bien
+atribuida en el texto.
+
+**Cifras del texto.** Ninguna de las dieciséis obras no recuperadas sostiene
+una cifra del artículo: las únicas cifras junto a esas citas son 0,1 Hz, que
+es la frecuencia nominal de la banda y se apoya en otras fuentes. Los
+porcentajes escritos a mano son de dos clases, los del resumen (controlados
+contra los datos por un chequeo, porque viven en la cabecera) y los citados de
+un artículo que no aporta fila. La declaración de disponibilidad decía que
+*todo* porcentaje se calcula al renderizar, lo que no era cierto; ahora
+distingue los derivados de los citados y nombra el chequeo del resumen.
+
+**Trazabilidad.** Las dos tablas de extracción no tienen ni una celda vacía de
+ubicación ni de DOI (121 y 59 filas). Las otras cuatro tablas trazan por su
+propia vía: la de cinética declara en `verified_in` las dos filas atribuidas a
+una tesis no recuperada y las marca secundarias, la de prevalencia guarda la
+consulta literal, el filtro, la base y la fecha, y la de riesgo de sesgo se
+enlaza por `study_id`. El repositorio es público y la URL del artículo apunta
+al nombre actual; los dos archivos de licencia que la declaración promete
+existen (MIT y CC BY 4.0).
+
+**Lo que estaba mal.** El README del paquete decía 129 referencias y unas
+20.000 palabras; la bibliografía tiene 130 desde que se añadió la entrada de
+Cleveland Clinic y el cuerpo llega a 21.519 palabras hasta las referencias. El
+recuento de referencias quedó controlado por un chequeo contra la
+bibliografía, con su control negativo, para que no vuelva a quedarse atrás.
+Los comandos del README existen todos como objetivos del Makefile y
+`make submission` depende del suplemento y de las figuras, así que el paquete
+no puede quedar a medias.

@@ -296,6 +296,22 @@ check(all(!is.na(bibliography$marker)),
       paste("entries with no verification marker:",
             paste(bibliography[is.na(marker), key], collapse = ", ")))
 
+## The README of the submission package tells the journal how many references
+## the manuscript carries, so that number is held against the bibliography
+## rather than retyped whenever an entry is added
+submission_readme <- readLines(
+  here::here("manuscript", "submission", "nbr", "README.md"),
+  encoding = "UTF-8", warn = FALSE
+)
+stated_refs <- regmatches(
+  submission_readme,
+  regexpr("[0-9]+ references", submission_readme)
+)
+stated_refs <- as.integer(sub(" references", "", stated_refs))
+check(length(stated_refs) == 1 && stated_refs == nrow(bibliography),
+      sprintf("the submission README says %s references and the bibliography has %d",
+              paste(stated_refs, collapse = ", "), nrow(bibliography)))
+
 # Report ------------------------------------------------------------------
 
 # The date of the prevalence search ------------------------------------------
