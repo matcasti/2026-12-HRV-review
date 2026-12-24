@@ -511,3 +511,9 @@ Barrido de las cifras escritas a mano en el suplementario.
 - Los parámetros cinéticos que menciona el texto (1.200 y 600 grados por hercio, 1,7 s, 0,12 a 0,15 Hz, 80 %) son los de la tabla que va al lado y el párrafo existe justamente para decir de dónde viene cada uno. Sin cambio.
 - Cambio 1: decía que una sola celda, la banda baja bajo bloqueo ganglionar, tiene dispersión exactamente cero. Hay una segunda, la banda baja de los corazones trasplantados de Bernardi, que vive en las filas de denervación. Ahora la frase acota la afirmación a las filas farmacológicas y nombra la segunda.
 - Cambio 2: la potencia basal de 0,584 del grupo mayor de Craft estaba escrita a mano. Ahora se calcula desde la tabla de efectos.
+
+### Ronda BD
+
+Recuentos cotejados con los datos: 121 filas de bloqueo en 22 artículos de 21 primeros autores, 59 filas de correlación en 14 estudios y 12 conglomerados.
+
+Cambio: el manuscrito decía que tres estudios independientes quedan en el grupo barorreflejo con el criterio de reposo aplicado. Son tres artículos, pero dos vienen del mismo grupo y la misma cohorte, así que son dos laboratorios independientes, que es justo lo que ya tabulaba el suplementario. La frase ahora cuenta artículos y laboratorios por separado en los dos grupos, con una función nueva en el preámbulo, de modo que la palabra "independiente" diga la verdad y los dos documentos concuerden.
