@@ -334,3 +334,8 @@ Verificación final sobre los archivos construidos: `make check` sin fallos (119
 - Craft y Schwartz 1995 comprobado fila por fila en su PDF: las doce filas coinciden exactamente, incluidas las dos de atropina que dan el piso del rango muscarínico del resumen.
 - Dos hallazgos ahí. El artículo dice que tres sujetos mayores quedaron fuera de los análisis de variabilidad, así que el n de la fila de atropina en los mayores es el del subgrupo y no el de esa medición; queda anotado en la fila. Y de la Tabla 3 faltaban las dos filas de potencia total con respiración guiada, que ahora están: 121 filas en vez de 119, los mismos 22 artículos y 21 unidades independientes.
 - Las tres cifras del resumen (77,6, 99,9 y 193,5) ya tenían su comprobación automática, porque el resumen vive en la cabecera y no admite código; la probé rompiendo una a propósito y salta.
+
+## Ronda cuádruple Z (24 dic 2026)
+
+- Error corregido en el texto principal. Decía que en Pomeranz 1985, de pie, la tabla daba 79 % y la prosa 72 %, y lo presentaba como la única contradicción interna hallada en las fuentes canónicas. Leí la Tabla 1 en la imagen del PDF, no en su capa de texto: de pie la atropina da -72 y el propranolol -73, y la prosa dice lo mismo. No hay tal contradicción, así que la frase ahora dice lo que trae la tabla y para qué sirve ese dato. Las otras cifras de ese párrafo (84, 92 y 47 %) sí coinciden una a una.
+- Recordatorio para futuras comprobaciones: en los PDF escaneados de los ochenta la capa de texto confunde dígitos, así que las tablas hay que mirarlas como imagen.
