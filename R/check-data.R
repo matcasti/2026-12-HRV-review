@@ -145,6 +145,31 @@ for (figure in c(fmt1(min(musc_lfhf)), fmt1(max(musc_lfhf)), fmt1(max(beta_lf)))
         paste("abstract: the figure", figure, "no longer matches the data"))
 }
 
+## The journal caps the abstract at 250 words, the highlights at five of at
+## most 85 characters and the keywords at six, and none of those limits is
+## visible in the rendered file, so they are counted here
+abstract_text <- sub(".*abstract: \\|", "",
+                     paste(source_lines[seq_len(yaml_end)], collapse = "\n"))
+abstract_text <- gsub("[*]", "", abstract_text)
+abstract_words <- length(strsplit(trimws(abstract_text), "[[:space:]]+")[[1]])
+check(abstract_words <= 250,
+      paste("abstract:", abstract_words, "words against the limit of 250"))
+
+keyword_block <- source_lines[seq(grep("^keywords:$", source_lines) + 1, length(source_lines))]
+keyword_n <- sum(cumprod(grepl("^  - ", keyword_block)))
+check(keyword_n == 6, paste("keywords:", keyword_n, "against the six the journal asks for"))
+
+highlight_lines <- readLines(here::here("manuscript", "submission", "nbr", "highlights.qmd"),
+                             encoding = "UTF-8", warn = FALSE)
+highlight_lines <- grep("^- ", highlight_lines, value = TRUE)
+musc_max <- fmt1(max(-100 * (human[intervention == "muscarinic" &
+                                     band %in% c("LF", "HF"), ratio] - 1)))
+rendered <- sub("`r musc_max`", musc_max, highlight_lines, fixed = TRUE)
+check(length(rendered) == 5,
+      paste("highlights:", length(rendered), "against the five the journal asks for"))
+check(all(nchar(sub("^- ", "", rendered)) <= 85),
+      "highlights: a line longer than the 85 characters the journal allows")
+
 ## The caption of the argument figure states the fall in the mean RR interval
 ## that both simulated conditions share. The conditions are a constant of the
 ## figure code, so the caption is checked against it rather than trusted

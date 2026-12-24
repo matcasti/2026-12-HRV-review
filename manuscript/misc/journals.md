@@ -339,3 +339,10 @@ Verificación final sobre los archivos construidos: `make check` sin fallos (119
 
 - Error corregido en el texto principal. Decía que en Pomeranz 1985, de pie, la tabla daba 79 % y la prosa 72 %, y lo presentaba como la única contradicción interna hallada en las fuentes canónicas. Leí la Tabla 1 en la imagen del PDF, no en su capa de texto: de pie la atropina da -72 y el propranolol -73, y la prosa dice lo mismo. No hay tal contradicción, así que la frase ahora dice lo que trae la tabla y para qué sirve ese dato. Las otras cifras de ese párrafo (84, 92 y 47 %) sí coinciden una a una.
 - Recordatorio para futuras comprobaciones: en los PDF escaneados de los ochenta la capa de texto confunde dígitos, así que las tablas hay que mirarlas como imagen.
+
+## Ronda cuádruple AA (24 dic 2026)
+
+- El resumen se había pasado a 252 palabras contando las etiquetas de cada apartado, y la revista admite 250. Recortadas seis sin perder nada: ahora 246.
+- Añadidas tres comprobaciones automáticas para los límites de la revista, que no se ven en el archivo final: palabras del resumen, cinco destacados de 85 caracteres como mucho y seis palabras clave. Las probé rompiendo cada una.
+- Kienzle 1992 vuelto a comprobar leyendo su Tabla II como imagen: las ocho correlaciones y sus p coinciden, y el pie confirma la transformación logarítmica. Lo mismo con el pasaje de atropina de Craft 1995, que es el piso del rango del resumen.
+- Reconstrucción desde cero en 52 segundos, paquete completo, y la sección de prevalencia leída entera sin nada que cambiar.
