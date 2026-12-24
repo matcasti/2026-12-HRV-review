@@ -354,7 +354,7 @@ With the resting criterion applied strictly, `r n_symp_rest` studies remain in t
 
 The coefficient of 0.74 attributed to Rahman et al. [-@rahman2011] does not exist. That study reports 0.61 and 0.47 at rest, and 0.69 and 0.60 during Valsalva. The value of 0.74 comes from Goldstein et al. [-@goldstein2011] and corresponds to log LF against log HF, an internal correlation between two HRV indices, not a correlation with the baroreflex.
 
-The 2009 article in *Cleveland Clinic Journal of Medicine* is not an independent study. It is an authorised reprint of the 2007 article in *Heart Rhythm*, with the same coefficient and the same sample of 98.
+The 2009 article in *Cleveland Clinic Journal of Medicine* [@moak2009] is not an independent study. It carries the title and the author list of the 2007 article in *Heart Rhythm* and reports the same coefficient of `r fmt2(corr[study %like% "Moak" & hrv_index == "log LF", r])`, and the journal printed it in a supplement reviewing the key papers of the year, so the two are counted once.
 
 ## The pre-ejection period gap, confirmed
 

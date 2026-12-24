@@ -523,3 +523,7 @@ Cambio: el manuscrito decía que tres estudios independientes quedan en el grupo
 Cambio: los métodos fijaban el umbral de agrupamiento en cinco estudios independientes sin decir nunca qué hace independiente a un estudio, y la ronda anterior mostró que la definición cambia la cuenta. Ahora los métodos dicen que la unidad es el laboratorio y la cohorte, no el artículo, y remiten a la tabla del suplementario que separa filas, artículos y conglomerados.
 
 Revisado sin cambio: las cuentas del flujo de bloqueo ya usan el primer autor como unidad (22 artículos, 21 unidades), y el texto ya advierte en la sección de límites que Moak y Rahman vienen del mismo grupo.
+
+### Ronda BF
+
+Cambio: el párrafo decía que el artículo de 2009 en Cleveland Clinic Journal of Medicine es una reimpresión autorizada del de 2007 en Heart Rhythm, con el mismo coeficiente y la misma muestra de 98, y no citaba nada: ese artículo no estaba en la bibliografía. Lo busqué y existe (Moak y cols., vol. 76, supl. 2, S51-S59, doi 10.3949/ccjm.76.s2.11). La página de la revista muestra el mismo título, los mismos autores y el mismo coeficiente de 0,72, y lo publica en un suplemento que revisa los artículos clave del año, pero en ninguna parte dice "reimpresión" y el resumen no da la muestra. Así que agregué la entrada con marcador [R] y la frase ahora afirma solo lo que la página muestra, con el coeficiente calculado desde la extracción.
