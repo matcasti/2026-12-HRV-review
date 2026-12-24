@@ -99,6 +99,8 @@ study_label <- function(author, doi) {
 
 ## Extraction
 
+@tbl-blockade-raw holds every row taken from the pharmacological blockade studies, `r nrow(effects[stratum == "pharmacological"])` of them from `r uniqueN(effects[stratum == "pharmacological", author])` first authors, each with the place in the article it was read from, so that any value in the main text can be traced to its source.
+
 ```{r}
 #| label: tbl-blockade-raw
 #| tbl-cap: "Extraction from the pharmacological blockade studies at steady resting state. Dispersion is reported exactly as each article publishes it."
@@ -237,6 +239,8 @@ The five domains were chosen because they can reverse the conclusion and not bec
 # Concurrent validity, extraction and effect sizes
 
 ## Extraction
+
+@tbl-correlations holds the `r nrow(corr_eff)` reported correlations, with the population and the reference measure of each. Rows that share a cluster come from one laboratory and one cohort, and are not independent of one another.
 
 ```{r}
 #| label: tbl-correlations

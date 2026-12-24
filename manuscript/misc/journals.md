@@ -545,3 +545,9 @@ Revisado sin cambio: el riesgo de sesgo. Las dos cifras del párrafo se calculan
 Dos cambios de claridad, vistos con el ojo del lector de otra área y del revisor del área. El texto hablaba de "esta coherencia" y de "la coherencia entre laboratorios" para decir que los hallazgos concuerdan, y en un artículo de variabilidad la coherencia es una cantidad espectral concreta, así que en ambos lugares dice ahora "concordancia"; la única coherencia que queda está dentro del título de un artículo citado. Y la función de transferencia aparecía por primera vez sin explicación: ahora se dice en la misma frase que mide cuánto de una entrada a cada frecuencia llega a la frecuencia cardíaca.
 
 Revisado sin cambio: los demás términos del oficio se explican donde aparecen por primera vez, entre ellos la maniobra de Valsalva, la microneurografía, el desborde de noradrenalina y el primer momento de la serie.
+
+### Ronda BJ
+
+Cambio: las dos tablas de extracción del suplementario, la del bloqueo y la de las correlaciones, colgaban de un título sin una sola línea que las presentara, y eran las únicas del documento a las que el texto no remitía por su número. Ahora cada una tiene una frase que la nombra, dice cuántas filas y de cuántos primeros autores vienen, calculado desde los datos, y recuerda que las filas de un mismo conglomerado no son independientes.
+
+Revisado sin cambio: los trece usos de "significativo" son todos estadísticos y remiten a lo que marca cada artículo; los verbos fuertes del texto están acotados, y en dos lugares se dice expresamente que la proposición se enuncia y no se demuestra; todas las referencias cruzadas resuelven y las únicas etiquetas sin remisión son las secciones que la revista exige.
