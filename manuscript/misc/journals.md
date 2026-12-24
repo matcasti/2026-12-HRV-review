@@ -436,3 +436,10 @@ Verificación final sobre los archivos construidos: `make check` sin fallos (119
 - Craft 1995 comprobado hasta el detalle: 0,584 a 0,131 en el grupo mayor y 4,523 a 0,094 en el joven, con respiración guiada, y la Tabla 3 confirma que el bloqueo doble borra la diferencia por edad.
 - Pomeranz 1985 leído otra vez en imagen. Las cinco cifras del texto están bien, pero el +47 % del propranolol en decúbito no lleva marca de significación en la tabla y los propios autores lo llaman inconsistente. Ahora se dice, porque apoyarse en esa cifra sin decirlo era un flanco abierto.
 - Además quedaba en la ficha de Pomeranz una frase de la afirmación que se retiró en la ronda Z, la del supuesto desacuerdo entre su texto y su tabla. Borrada y sustituida por lo que sí se comprobó.
+
+## Ronda cuádruple AR (24 dic 2026)
+
+- Identificados tres PDF que no tenían capa de texto en la lista: Jokkel 1995, Martelli 2014 y Elstad 2011. Los tres ya estaban marcados como leídos enteros, así que los marcadores estaban bien.
+- Error corregido: el texto decía que Jokkel bloqueó a dieciséis hombres sanos. Son ocho hombres y ocho mujeres de veinte a veinticuatro años. La ficha decía diez hombres, peor todavía. Importa porque el artículo sostiene en las limitaciones que los sexos nunca se han comparado dentro de una misma muestra.
+- Esa limitación se afina ahora: la muestra de Jokkel está repartida por mitades y aun así no publica ningún análisis por sexo, que es justamente la forma del vacío.
+- Comprobadas también sus cifras: 1458 ± 960 a 86 ± 122 ms², con error estándar como dice el artículo, y el 94 % que él mismo declara.
