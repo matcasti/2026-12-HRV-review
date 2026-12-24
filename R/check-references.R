@@ -107,8 +107,12 @@ checked <- rbindlist(lapply(seq_len(nrow(with_doi)), function(i) {
   }
 
   ## The first author is checked too, because a wrong DOI can carry a title
-  ## close enough to pass while belonging to another group
-  if (simplify(first_author) != simplify(stored_first)) {
+  ## close enough to pass while belonging to another group. A corporate author
+  ## is written as one name with no comma and has no family part to compare,
+  ## and Crossref spells such names differently from the journal itself, so for
+  ## those entries the title and the year carry the check.
+  corporate <- !grepl(",", entry$author, fixed = TRUE)
+  if (!corporate && simplify(first_author) != simplify(stored_first)) {
     mismatches <- c(mismatches, "first author")
   }
 

@@ -243,3 +243,15 @@ Verificación final sobre los archivos construidos: `make check` sin fallos (119
 - Los 14 valores de Baumert 2009 comprobados contra su tabla 3 en el PDF original: coinciden uno a uno, signo y p incluidos.
 - Esa comprobación trajo un hallazgo: Baumert publica coeficientes de Spearman y Kienzle el r de una regresión lineal, así que los coeficientes de la tabla 9 no son todos del mismo tipo. Es una cuarta razón, ahora dicha en el suplemento, para dar las filas tal cual y no promediarlas.
 - 30 de las 129 referencias no tienen páginas ni número de artículo. `R/check-references.R` las reporta ahora y escribe lo que Crossref da para cada una en `output/reference-pages.csv`, para completarlas a mano. Las dos entradas sin DOI (Bieberle 2001 y Bootsma 2003) sí están completas y explican por qué no lo tienen.
+
+## Ronda cuádruple K (24 dic 2026)
+
+- Lista de referencias leída entrada por entrada en el Word construido. Seis defectos visibles, todos arreglados en `ref.bib`:
+  - La referencia 11 salía como "Electrophysiology TF of the ES of C the NA": el autor institucional del Task Force estaba además truncado. Ahora sale con su nombre completo.
+  - Silva 2009 salía "Silva Gjj": las iniciales estaban en minúscula.
+  - Beckers 2006 salía entero en mayúsculas.
+  - Poincaré, Fourier, Mayer, Laguerre y Ca 2+ salían en minúscula, porque el estilo pasa los títulos a minúscula de oración y no sabe que son nombres propios.
+  - Sassi 2015 salía con "european heart rhythm association" y "asia pacific heart rhythm society" en minúscula, y su lista de autores arrastraba un "Document Reviewers:" que no es un autor.
+  - Bolea 2014: el nombre del congreso, en minúscula.
+- El verificador ya no compara el primer autor cuando el autor es institucional, porque no tiene apellido que comparar y Crossref lo escribe de otra forma.
+- Comprobado y sin cambios: ningún DOI repetido, ningún año imposible, y los dos títulos idénticos (Jose 1970 y Opthof 2000) son dos trabajos distintos en la misma revista.

@@ -51,7 +51,7 @@ read_bibliography <- function() {
       data.table(
         sub("^@\\w+\\{([^,]+),.*$", "\\1", entry[1]),
         field(entry, "year"),
-        field(entry, "author"),
+        gsub("[{}]", "", field(entry, "author")),
         gsub("[{}]", "", field(entry, "title")),
         field(entry, "doi"),
         if (grepl("^\\[(TC|R|S)\\]", note)) sub("^\\[(\\w+)\\].*$", "\\1", note) else NA_character_,
