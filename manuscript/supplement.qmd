@@ -136,7 +136,7 @@ The second order correction and the variance diverge visibly in the rows where t
 
 In the rows from Cacioppo et al. [-@cacioppo1994] the lnRR and its corrected version coincide, and the delta method is not flagged as unreliable, because that article's scale is already logarithmic, as the extraction section above records.
 
-## Why k no longer decides the matter
+## Why the number of studies no longer decides the matter
 
 ```{r}
 #| label: tbl-k

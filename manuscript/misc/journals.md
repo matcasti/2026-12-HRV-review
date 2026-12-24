@@ -303,3 +303,9 @@ Verificación final sobre los archivos construidos: `make check` sin fallos (119
 - El suplemento llevaba el título del artículo con un punto y mayúscula, y el paquete lo lleva con dos puntos. Ahora los dos dicen lo mismo, que es lo que verá el revisor.
 - Reconstrucción desde cero (make clean y make all): 49 segundos, todo se regenera, como dice el README. Ninguna referencia cruzada rota en los dos documentos: 49 a secciones, 17 a figuras, 3 a tablas.
 - Leídas enteras la sección formal, la agenda y las limitaciones, y comprobada la estructura del suplemento contra lo que el artículo promete: cuatro partes, las cuatro donde dice. Sin cambios.
+
+## Ronda cuádruple U (24 dic 2026)
+
+- Un título del suplemento decía "Why k no longer decides the matter". La "k" es jerga de metaanálisis y aparecía en el índice; ahora dice el número de estudios, como lo dice el propio párrafo.
+- El 193,5 % del resumen sale de Taylor 1998, comprobado en su tabla 3 (7335 a 21526), y el 99,9 % de Fontolliet 2018, cuya entrada declara tabla, n y lectura del texto completo; su PDF ya no está en la carpeta, así que esa fila queda con la trazabilidad que declara.
+- Numeración de secciones comprobada contra lo que dicen los dos archivos de instrucciones del paquete: disponibilidad 14, financiamiento 15, conflictos 16, agradecimientos 17, IA 18. Coinciden.
