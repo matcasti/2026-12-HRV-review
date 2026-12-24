@@ -274,3 +274,9 @@ Verificación final sobre los archivos construidos: `make check` sin fallos (119
 - El resumen cerraba los resultados con "la práctica no está en retroceso", sin decir cuál. Ahora dice que lo que no retrocede es ese uso de los índices. Quedó en 249 palabras, bajo el tope de 250.
 - El 11 % del pie de la figura 1 era un número escrito a mano contra una constante del código. Ahora el chequeo de datos lo compara con la simulación y avisa si alguien mueve la constante; probado forzando el error.
 - Sección 2 y fechas de búsqueda leídas de nuevo: la búsqueda del 7 de diciembre aparece igual en las tres partes donde se declara, y el argumento no se contradice con el modelo de la sección 4.
+
+## Ronda cuádruple O (24 dic 2026)
+
+- La columna del tipo de medida de referencia usaba dos nombres para lo mismo: "cardiac NE spillover" y "cardiac noradrenaline spillover", y además "norepinephrine" en una fila. Las tablas del suplemento imprimen esa columna, así que el lector veía dos nombres de una misma cosa. Ahora todas dicen noradrenaline, como el texto.
+- Comprobado contra los datos: los tres estudios de spillover que nombra la sección 8 son esos tres, y los recuentos de riesgo de sesgo (22 estudios, 2 con respiración guiada, ambos del mismo laboratorio, 6 con orden aleatorizado) salen todos calculados.
+- README, archivo de citación y la dirección del repositorio en el artículo: los recuentos de scripts, chequeos y figuras cuadran, y la dirección es la que responde hoy.
