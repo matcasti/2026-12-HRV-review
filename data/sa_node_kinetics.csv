@@ -4,9 +4,9 @@ gain_retained_at_0.5Hz,vagal,80,percent_of_gain_at_0Hz,Quigley et al. 2024 secti
 cutoff_frequency,sympathetic,0.01-0.02,Hz,Berger et al. 1989 p H147,primary,10.1152/ajpheart.1989.256.1.H142,primary
 useful_gain_band,sympathetic,below 0.12,Hz,Quigley et al. 2024 Fig 10,none cited in that sentence,10.1111/psyp.14604,secondary
 pure_delay,sympathetic,1.7,s,Berger et al. 1989 abstract; Quigley et al. 2024,primary,10.1152/ajpheart.1989.256.1.H142,primary
-pure_delay,sympathetic,2-3,s,Berger 1987 MIT thesis ch 5,primary,NA,primary
-phase_slope,sympathetic,1200,deg_per_Hz,Berger 1987 MIT thesis ch 5,primary,NA,primary
-pure_delay,vagal,no detectable delay,s,Berger 1987; Quigley et al. 2024,primary,NA,primary
+pure_delay,sympathetic,2-3,s,Not retrieved; attributed to Berger 1987 MIT thesis ch 5,primary,NA,secondary
+phase_slope,sympathetic,1200,deg_per_Hz,Not retrieved; attributed to Berger 1987 MIT thesis ch 5,primary,NA,secondary
+pure_delay,vagal,no detectable delay,s,Berger et al. 1989 p H146,primary,10.1152/ajpheart.1989.256.1.H142,primary
 time_to_plateau,sympathetic,20-30,s,Shaffer et al. 2014,Hainsworth 1995,10.3389/fpsyg.2014.01040,secondary
 filter_form,sympathetic,second order low-pass with pure delay,NA,Kawada and Sugimachi 2015 eq 14,Kawada 1996; Nakahara 1999; Mizuno 2010,10.1007/s12576-015-0412-5,secondary
 filter_form,vagal,first order low-pass with pure delay,NA,Kawada and Sugimachi 2015 eq 15,same,10.1007/s12576-015-0412-5,secondary

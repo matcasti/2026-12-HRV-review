@@ -386,3 +386,9 @@ Verificación final sobre los archivos construidos: `make check` sin fallos (119
 - Taylor 2001 comprobado: 13.392 y 49.499 son las dos celdas que cita el manuscrito, control y betabloqueo con volumen creciente.
 - Schiffers 2010 comprobado entero: las quince filas, la razón que pasa de 0,9 a 2,9 con p = 0,007 y los diez sujetos por brazo.
 - El artículo publica medianas, y eso no se decía. Como con Castiglioni, ahora el texto lo dice y aclara que esas filas no entran en los recuentos.
+
+## Ronda cuádruple AI (24 dic 2026)
+
+- Berger 1989 comprobado en su PDF, que es la cita de la que más depende el artículo: la frecuencia de corte simpática entre 0,01 y 0,02 Hz, el retardo de 1,7 s, la pendiente de fase de 600 grados por hercio y la magnitud despreciable más allá de 0,15 Hz están tal cual.
+- Su texto también dice que la respuesta vagal no tiene retardo, así que esa fila deja de apoyarse en una tesis de 1987 y pasa a apoyarse en el artículo leído.
+- Dos cifras simpáticas que venían atribuidas a esa tesis, que no se consiguió, quedan marcadas como secundarias y el suplemento lo advierte.
