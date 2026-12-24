@@ -380,3 +380,9 @@ Verificación final sobre los archivos construidos: `make check` sin fallos (119
 - Bernardi 1990 comprobado: el grupo de comparación son nueve sedentarios de su Tabla I y los seis trasplantados de su Tabla III. Ya constaba que la comparación no es pareada; ahora consta también que el "n" de la fila son los seis trasplantados.
 - Craft 1995: comprobadas las edades que cita el manuscrito, 30 y 68,5 años.
 - Leídas enteras las secciones de limitaciones y de agenda. Nada que corregir.
+
+## Ronda cuádruple AH (24 dic 2026)
+
+- Taylor 2001 comprobado: 13.392 y 49.499 son las dos celdas que cita el manuscrito, control y betabloqueo con volumen creciente.
+- Schiffers 2010 comprobado entero: las quince filas, la razón que pasa de 0,9 a 2,9 con p = 0,007 y los diez sujetos por brazo.
+- El artículo publica medianas, y eso no se decía. Como con Castiglioni, ahora el texto lo dice y aclara que esas filas no entran en los recuentos.
