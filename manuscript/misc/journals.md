@@ -373,3 +373,10 @@ Verificación final sobre los archivos construidos: `make check` sin fallos (119
 
 - El cambio de banda de Warren dejó dos cifras sueltas en el texto, 3.953 y 2.627, que ya no correspondían. Corregidas a 1.447 y 927.
 - Para que eso no vuelva a pasar: los checks ahora comparan cada par "from A to B" escrito a mano en el manuscrito contra la tabla de extracción, y fallan si no coincide. Probado rompiendo una cifra a propósito.
+
+## Ronda cuádruple AG (24 dic 2026)
+
+- Randall 1991 comprobado en su PDF: las tres filas y los seis perros coinciden, y las unidades son arbitrarias como dice la extracción.
+- Bernardi 1990 comprobado: el grupo de comparación son nueve sedentarios de su Tabla I y los seis trasplantados de su Tabla III. Ya constaba que la comparación no es pareada; ahora consta también que el "n" de la fila son los seis trasplantados.
+- Craft 1995: comprobadas las edades que cita el manuscrito, 30 y 68,5 años.
+- Leídas enteras las secciones de limitaciones y de agenda. Nada que corregir.
