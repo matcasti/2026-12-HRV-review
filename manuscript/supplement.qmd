@@ -116,6 +116,8 @@ Three studies in the main text are recorded on a scale of their own, and the cod
 
 ## Effect sizes
 
+The effect size is the log response ratio, written lnRR below, which is the natural logarithm of the post blockade mean divided by the pre blockade mean. Zero is no change, a negative value a fall and a positive one a rise, and the two directions are symmetric, which a percentage is not. For the rows whose own scale is already logarithmic it is the difference of the two means instead, as the section above records. Its variance is that of a paired design, which needs the correlation between the pre and the post measurement; no study reports that correlation, so the table gives the variance under the two assumptions used here, no correlation at all and a correlation of 0.5, which is what rho stands for in the columns and in the figure below.
+
 ```{r}
 #| label: tbl-effects
 #| tbl-cap: "Ratio, lnRR, lnRR with the second order correction, and paired variance under two assumptions about the pre to post correlation."

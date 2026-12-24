@@ -309,3 +309,9 @@ Verificación final sobre los archivos construidos: `make check` sin fallos (119
 - Un título del suplemento decía "Why k no longer decides the matter". La "k" es jerga de metaanálisis y aparecía en el índice; ahora dice el número de estudios, como lo dice el propio párrafo.
 - El 193,5 % del resumen sale de Taylor 1998, comprobado en su tabla 3 (7335 a 21526), y el 99,9 % de Fontolliet 2018, cuya entrada declara tabla, n y lectura del texto completo; su PDF ya no está en la carpeta, así que esa fila queda con la trazabilidad que declara.
 - Numeración de secciones comprobada contra lo que dicen los dos archivos de instrucciones del paquete: disponibilidad 14, financiamiento 15, conflictos 16, agradecimientos 17, IA 18. Coinciden.
+
+## Ronda cuádruple V (24 dic 2026)
+
+- El suplemento usaba "lnRR" y "rho" sin decir nunca qué son, desde el título de su tabla 2. Ahora los explica antes: el logaritmo del cociente entre la media con bloqueo y la media sin él, y las dos suposiciones sobre la correlación entre ambas medidas.
+- Al escribir esa explicación dije "los tres estudios en escala logarítmica" y los datos dicen dos: los tres son estudios con escala propia, uno logarítmico y dos con medianas. Corregido antes de dejarlo.
+- Bolea 2014 comprobado en su PDF: su única tabla compara parasimpático puro contra simpático puro con medianas y cuartiles, los valores de control contra bloqueo están solo en una figura, y son 13 hombres. Queda fuera de la extracción con razón, como dice su ficha.
