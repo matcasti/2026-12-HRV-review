@@ -261,3 +261,10 @@ Verificación final sobre los archivos construidos: `make check` sin fallos (119
 - Kingwell 1994 y DeBeck 2010 comprobados en sus PDF: ninguno publica coeficiente (Kingwell lo deja en una figura, DeBeck solo hace ANOVA), así que las filas sin r están bien y la tabla 11 las recoge.
 - Kienzle 1992 comprobado valor por valor contra su tabla II, incluidos los signos y las p. De paso: ese artículo transforma la potencia a logaritmo antes de la regresión, y eso ya se dice en la razón 4 del suplemento.
 - Discusión y sección 9 leídas enteras, sin cambios. La página 13 del suplemento revisada en imagen: las tablas entran y el código se muestra a propósito, como dice su primer párrafo.
+
+## Ronda cuádruple M (24 dic 2026)
+
+- Carta de presentación: ahora declara también el uso de la IA (código de análisis y redacción), con la responsabilidad del contenido en tus manos. Antes solo lo decía la sección 18 del manuscrito, y al editor conviene verlo desde la primera página.
+- Destacados y portada comprobados contra las normas de la revista: cinco destacados, el más largo de 82 caracteres, seis palabras clave, tipo de artículo declarado.
+- La tabla 12 del suplemento decía "percent_of_DC". "DC" es jerga de ingeniería; la unidad pasa a leerse como porcentaje de la ganancia a 0 Hz, igual que en la figura.
+- Cifras de la sección 11 comprobadas una a una contra los datos de cinética: esquina simpática 0,01 a 0,02 Hz, retardo de 1,7 a 3 s, fase de unos 600 grados por Hz, respuesta despreciable sobre 0,15 Hz.

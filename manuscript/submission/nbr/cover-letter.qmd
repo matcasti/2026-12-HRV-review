@@ -56,13 +56,17 @@ number. The manuscript is not under consideration anywhere else, and no part of
 it has been published before except for the preprint cited in the text, which is
 my own earlier theoretical work and is declared as such.
 
-Two things the article says about itself should be visible to you from the
+Three things the article says about itself should be visible to you from the
 start. Screening and extraction were carried out by one reviewer, without
 independent duplication, which is the review's heaviest limitation and is
 stated in the abstract, the methods and the limitations.
-And the conclusion points toward the class of models I develop, which is a risk
+The conclusion points toward the class of models I develop, which is a risk
 of confirmation bias; the manuscript carries a declaration of that intellectual
-interest.
+interest. And a generative artificial intelligence assistant was used to write
+the analysis code and to improve the wording, which the manuscript declares in
+its own section under the heading your guidelines prescribe; I read and verified
+every line of that code and every number it produces, and I take responsibility
+for the content.
 
 I have no competing financial interests. I can suggest reviewers if that
 would help.
