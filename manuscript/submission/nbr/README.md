@@ -74,9 +74,10 @@ description, so they travel with it.
 - A funding statement and a declaration of competing interest in the manuscript:
   sections 15 and 16. The funding sentence is the journal's own "no specific
   grant" wording and is yours to confirm.
-- A declaration of generative AI use in the acknowledgements: written in your
-  words and already in the manuscript, as `declarations.md` section 4 records.
-  Read it once before you submit, because it speaks in your name.
+- A declaration of generative AI use: section 18 of the manuscript, under the
+  heading Elsevier asks for and last before the references, as `declarations.md`
+  section 4 records. Read it once before you submit, because it speaks in your
+  name and it names the tool.
 
 ## What is yours before you submit
 
