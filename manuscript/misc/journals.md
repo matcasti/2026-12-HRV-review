@@ -403,3 +403,8 @@ Verificación final sobre los archivos construidos: `make check` sin fallos (119
 - Taylor 1998 comprobado: 7.335 y 21.526 en supino con atenolol, sin asterisco, y 18.927 a 37.928 en la banda respiratoria, con asterisco. Tal como lo cuenta el texto.
 - Akbari 2014 comprobado: las dos filas y los ocho sujetos coinciden, y son medianas.
 - Seis artículos publican medianas. Cuatro ya se declaraban como tales; Akbari y Fazeli no. Ahora el texto lo dice de los seis.
+
+## Ronda cuádruple AL (24 dic 2026)
+
+- Fazeli 2019 comprobado: las dos filas, los diez niños, las 11,8 semanas y los dos valores de p coinciden.
+- Hallazgo: el artículo publica además su propio cambio relativo, 24,17 % y 13,00 %, que no es lo mismo que el cambio entre medianas que calcula la revisión, 19,7 % y 4,6 %. El texto ahora da las dos cifras y dice en qué se diferencian.
