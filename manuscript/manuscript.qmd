@@ -159,6 +159,7 @@ Take the RR interval to be a process fluctuating around an equilibrium level. Bo
 ```{r}
 #| label: fig-argument
 #| fig-cap: "What a variability index can and cannot see. **Simulated from the generative model of @sec-formal; these are not measured data.** (A) RR interval series under three conditions. (B) What each statistic reports, relative to baseline. Both manipulations lower the mean RR interval by the same 11 %, but a change in the sympathetic input leaves every variability index untouched, while a vagal change moves all of them. Mean RR, the one statistic that is not invariant to the level, is drawn apart from the rest."
+#| fig-alt: "Two panels of simulated data. The left panel shows three RR interval series, one at baseline and one for each manipulation; the right panel shows that a sympathetic change moves only the mean interval while a vagal change moves every variability index as well."
 #| fig-width: 7.0
 #| fig-height: 4.4
 plot_argument()
@@ -253,6 +254,7 @@ Only `r musc_k` independent studies report resting muscarinic blockade with a me
 ```{r}
 #| label: fig-blockade-ratios
 #| fig-cap: "The asymmetry that decides the question. Ratio of RR spectral power after blockade over before, on a logarithmic scale; each point is one pre to post comparison within a study. Withdrawing the vagus divides resting power by a hundred or more, while in humans withdrawing the sympathetic branch raises it. Hollow points mark studies that publish medians, which are kept as description and enter no pooled estimate. Rows carrying a species are not human and are discussed separately, since in the rat beta blockade lowers LF power. Only the rows that cross to the right of unity and the two ends of the human muscarinic range are labelled; every other value is read from the axis. No confidence intervals are drawn, because in almost every row the post blockade mean approaches zero and its variance is unreliable."
+#| fig-alt: "A dot plot on a logarithmic scale. Each point is the ratio of spectral power after blockade to before, grouped by study; muscarinic blockade falls far below one, while beta blockade in humans sits above it."
 #| fig-width: 6.8
 #| fig-height: 8.4
 plot_blockade_ratios(effects)
@@ -313,6 +315,7 @@ No prior meta analysis of this question exists, nor any systematic review of the
 ```{r}
 #| label: fig-correlations
 #| fig-cap: "Reported coefficients between a resting HRV index and a reference measure, separated by the class of reference. Dot area is the sample size. Where one study reports the same index against two references, or in two conditions, the row name carries what separates them; HMR early and HMR late are the heart to mediastinum ratio of the MIBG scan, measured shortly after injection and again some hours later. Hollow dots are rows that do not meet the resting criterion, or whose recording condition the article does not declare; they are drawn rather than dropped so that the weight resting on non-resting conditions is visible. No pooled estimate is shown, for the reasons given in the text."
+#| fig-alt: "A dot plot of reported correlation coefficients against zero, grouped by the class of reference measure, with the area of each dot proportional to its sample size."
 #| fig-width: 6.3
 #| fig-height: 5.6
 plot_correlations(corr_eff)
@@ -389,6 +392,7 @@ That asymmetry appears again in the frequency domain. Sympathetic transfer to th
 ```{r}
 #| label: fig-kinetics
 #| fig-cap: "Why the LF band cannot carry a sympathetic signal. Gain of each branch against frequency, as a fraction of its gain at zero frequency, which is its steady effect on the interval. **These are the canonical filter forms of the transfer function literature evaluated at the corner frequencies tabulated in the supplementary material, not a fit to data**, and the shaded ribbon spans the published interval of each corner rather than an uncertainty. Across the LF band, where the sympathetic claim is made, the vagal branch transmits almost unattenuated while the sympathetic branch has already fallen close to zero. Where the sympathetic branch does transmit, below roughly 0.04 Hz, it shares the band with every other slow regulator."
+#| fig-alt: "Two gain curves against frequency on a logarithmic axis, each as a fraction of its gain at zero frequency. The vagal curve stays near one across the low and high frequency bands, while the sympathetic curve has already fallen away below them, with a shaded ribbon over the published range of each corner frequency."
 #| fig-width: 6.0
 #| fig-height: 3.2
 plot_kinetics(kinetics)
@@ -524,6 +528,7 @@ The query that does cover all seven years gives a nuance that has to be declared
 ```{r}
 #| label: fig-prevalence
 #| fig-cap: "The label retreats and the inference does not. Annual PubMed records for each query, title and abstract fields, run on 7 December 2026. The two series were counted over different windows, which is why one spans 2020 to 2026 and the other 2024 to 2026; they are raw search results rather than screened records, so each is a floor and not a prevalence. The last point of each series is the part of 2026 that PubMed had indexed on the day of the search, so that year is incomplete and its counts can only rise."
+#| fig-alt: "Two series of annual PubMed record counts from 2020 to 2026, one for the ratio of low to high frequency power and one for the sympathetic reading of heart rate variability, neither of which declines."
 #| fig-width: 5.6
 #| fig-height: 3.0
 plot_prevalence(counts)

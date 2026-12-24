@@ -182,6 +182,7 @@ No study reports the correlation between the pre and the post measurement, so th
 ```{r}
 #| label: fig-rho-sensitivity
 #| fig-cap: "Variance of the lnRR under rho = 0 and rho = 0.5. The difference shows how much any model depends on an assumption that no study reports."
+#| fig-alt: "A dot plot with one row per study and band, and two points on each row: the paired variance of the log response ratio under a pre to post correlation of zero and the same variance under a correlation of one half, which is the smaller of the two on every row."
 musc <- effects[intervention == "muscarinic" & stratum == "pharmacological" &
                   delta_unreliable == FALSE & species == "human"]
 long <- data.table::melt(

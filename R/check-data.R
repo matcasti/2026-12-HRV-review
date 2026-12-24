@@ -229,7 +229,11 @@ stop  <- start - 1 + grep("^\\)$", figure_lines[start:length(figure_lines)])[1]
 conditions <- eval(parse(text = paste(figure_lines[start:stop], collapse = "\n")))
 mu <- vapply(conditions, `[[`, numeric(1), "mu")
 drop <- fmt0(100 * (mu[1] - mu[2]) / mu[1])
-caption <- source_lines[grep("label: fig-argument", source_lines) + 1]
+## The caption is found by its own key rather than by its distance from the
+## label, so that another chunk option may be added above or below it
+chunk_start <- grep("label: fig-argument", source_lines)
+caption <- grep("^#[|] fig-cap:", source_lines[chunk_start:length(source_lines)])[1]
+caption <- source_lines[chunk_start - 1 + caption]
 check(grepl(paste0("same ", drop, " %"), caption, fixed = TRUE),
       paste("fig-argument: the caption no longer states the", drop,
             "% fall in the mean interval that the simulation produces"))

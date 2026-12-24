@@ -551,3 +551,11 @@ Revisado sin cambio: los demás términos del oficio se explican donde aparecen 
 Cambio: las dos tablas de extracción del suplementario, la del bloqueo y la de las correlaciones, colgaban de un título sin una sola línea que las presentara, y eran las únicas del documento a las que el texto no remitía por su número. Ahora cada una tiene una frase que la nombra, dice cuántas filas y de cuántos primeros autores vienen, calculado desde los datos, y recuerda que las filas de un mismo conglomerado no son independientes.
 
 Revisado sin cambio: los trece usos de "significativo" son todos estadísticos y remiten a lo que marca cada artículo; los verbos fuertes del texto están acotados, y en dos lugares se dice expresamente que la proposición se enuncia y no se demuestra; todas las referencias cruzadas resuelven y las únicas etiquetas sin remisión son las secciones que la revista exige.
+
+### Ronda BK
+
+Cambio: ninguna de las seis figuras llevaba texto alternativo, y el archivo que va a la revista es un .docx, donde ese texto es lo único que recibe quien usa un lector de pantalla. Cada figura tiene ahora una descripción propia, distinta del pie, y comprobé que las cinco del manuscrito llegan al campo de descripción de la imagen dentro del .docx.
+
+De paso apareció algo del repositorio: el chequeo del pie de la primera figura leía la línea siguiente a la etiqueta, así que cualquier opción nueva en ese bloque lo rompía, y de hecho lo rompió. Ahora busca la línea del pie por su propia clave.
+
+Revisado sin cambio: las demás tablas del suplementario sí tienen texto que las presenta y las nombra, después de la tabla, que es el estilo del documento.
