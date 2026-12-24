@@ -186,3 +186,12 @@ Verificación final sobre los archivos construidos: `make check` sin fallos (119
 - Secciones 4, 5, 6, 12 y 17 y el suplemento: se dice lo que vale ahora, sin referencias a versiones anteriores del texto.
 - Suplemento: low frequency desarrollado en su primer uso, cada trasplantado comparado contra su propia línea de base, y la segunda ronda de recuperación fechada.
 - Sección 16: los intereses en competencia y los agradecimientos sin pronombre.
+
+## Ronda cuádruple A (24 dic 2026)
+
+- Siete estudios de bloqueo no tenían fila en la tabla de riesgo de sesgo (Jokkel 1995, Craft 1995, Taylor 1998 y 2001, Warren 1997, Randall 1991, Bernardi 1990). Se extrajeron sus cinco dominios de los textos completos: ya cubre los 22.
+- `R/check-data.R` ahora falla si un estudio extraído no tiene fila de riesgo de sesgo, o si hay una fila sin estudio.
+- El párrafo de riesgo de sesgo cuenta desde la tabla: respiración pautada en 2, orden aleatorizado en 6, completitud verificada en 3 (Zhang, Jokkel y Randall, no solo Zhang).
+- El protocolo registra la desviación que el artículo ya declara: no hay estimador combinado aunque el umbral de cinco estudios sí se alcanzó.
+- Se explicita que la unidad de conteo es el primer autor, no el artículo (Taylor 1998 y 2001 cuentan una vez).
+- Arreglos del repositorio: alcances de las dos licencias, doble licencia y sexta palabra clave en CITATION.cff, columnas de prevalencia en el diccionario de datos, `3-submission.R` en `R/README.md`, y las 127 referencias con DOI de 129 en las notas de envío.
