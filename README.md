@@ -30,7 +30,7 @@ Five rules, each enforced by a check rather than by discipline.
 4. **Flags are columns, not filters.** A problematic row is marked and kept, so a reader sees what was excluded and why.
 5. **No pooled estimate across outcomes that are not the same quantity.** A threshold of five independent studies per subgroup was fixed in the protocol before searching, and `output/study_counts.csv` states which subgroups reach it. Three of them do, and no pooled estimate is published all the same, because the outcomes mix units, band limits and centres that cannot be averaged. The departure is declared in the article.
 
-Percentages quoted in the article are computed from the tables at render time, never typed, so a correction to a row reaches the prose.
+Percentages quoted in the article are computed from the tables at render time, never typed, so a correction to a row reaches the prose. A handful of pre and post figures are written out in the prose, where the sentence needs the quantity itself rather than its change; `R/check-data.R` matches each of those pairs against a row of the extraction, so one of them cannot go stale either.
 
 ## How to reproduce
 

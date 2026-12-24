@@ -453,3 +453,9 @@ Verificación final sobre los archivos construidos: `make check` sin fallos (119
 
 - Repasadas todas las obras marcadas como no conseguidas o leídas solo en resumen, buscando afirmaciones que fueran más allá de lo que esa lectura permite. Casi todas son citas de encuadre que el resumen o el título sostienen.
 - Tres sí pedían decir de dónde salen: la conclusión de Skyschally está en su título, los datos de Hopf vienen de su resumen, y los tres estudios excluidos lo fueron por lo que dice su resumen, no por haberlos conseguido enteros. El texto decía "tras conseguirlos", que no era exacto.
+
+## Ronda cuádruple AU (24 dic 2026)
+
+- Ronda del repositorio. Clonado limpio en otra carpeta y reconstruido entero desde cero: las comprobaciones pasan, los tres CSV de resultados salen idénticos byte a byte y el texto del documento de Word también. El paquete queda completo.
+- El README decía que ninguna cifra del artículo está escrita a mano. No era del todo cierto: unas pocas parejas de antes y después sí lo están, porque la frase necesita la cantidad y no su cambio. Ahora lo dice, y dice también que una comprobación las contrasta con la tabla.
+- Comprobado de paso que lo demás del README cuadra: tres guiones numerados y cuatro comprobaciones en R, y tres subgrupos llegan al umbral de cinco estudios.
