@@ -315,3 +315,9 @@ Verificación final sobre los archivos construidos: `make check` sin fallos (119
 - El suplemento usaba "lnRR" y "rho" sin decir nunca qué son, desde el título de su tabla 2. Ahora los explica antes: el logaritmo del cociente entre la media con bloqueo y la media sin él, y las dos suposiciones sobre la correlación entre ambas medidas.
 - Al escribir esa explicación dije "los tres estudios en escala logarítmica" y los datos dicen dos: los tres son estudios con escala propia, uno logarítmico y dos con medianas. Corregido antes de dejarlo.
 - Bolea 2014 comprobado en su PDF: su única tabla compara parasimpático puro contra simpático puro con medianas y cuartiles, los valores de control contra bloqueo están solo en una figura, y son 13 hombres. Queda fuera de la extracción con razón, como dice su ficha.
+
+## Ronda cuádruple W (24 dic 2026)
+
+- La sección de la transformación de Fisher era la única del suplemento sin una sola línea de texto: iba del título a la tabla. Ahora dice para qué sirve y qué son sus dos columnas de p.
+- Al escribirlo comparé las p publicadas con las que implican el coeficiente y el n, y en tres estudios la publicada es bastante menor. Marchi junta cinco ángulos de siete sujetos, y eso ya estaba anotado en su ficha; Valenza junta dos condiciones; en Sayegh no se puede reconciliar con lo extraído. El suplemento lo dice ahora, y ninguna p entra en cálculo alguno.
+- "Delta method" explicado donde aparece por primera vez. Barrido de los 24 pies de tabla y figura de los dos documentos: los demás se sostienen solos.

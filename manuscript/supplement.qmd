@@ -112,7 +112,7 @@ extraction <- function(rows) {
 kable(extraction(effects[stratum == "pharmacological"]))
 ```
 
-Three studies in the main text are recorded on a scale of their own, and the code handles each according to the scale stored in its row. Cacioppo et al. [-@cacioppo1994] tabulates power as the natural logarithm of the variance rather than in ms², so on that scale the effect size is a difference of means and not a ratio, its variance is exact, and there is no delta method to correct. Its figures were read from the text layer of the PDF and are flagged as not yet checked against the typeset table. Castiglioni et al. [-@castiglioni2011] and Cysarz et al. [-@cysarz2015] publish medians, so a ratio of medians is kept as description and no variance is computed from it.
+Three studies in the main text are recorded on a scale of their own, and the code handles each according to the scale stored in its row. Cacioppo et al. [-@cacioppo1994] tabulates power as the natural logarithm of the variance rather than in ms², so on that scale the effect size is a difference of means and not a ratio, its variance is exact, and there is no delta method to correct, the delta method being the approximation that carries the dispersion of the two means over to the ratio between them. Its figures were read from the text layer of the PDF and are flagged as not yet checked against the typeset table. Castiglioni et al. [-@castiglioni2011] and Cysarz et al. [-@cysarz2015] publish medians, so a ratio of medians is kept as description and no variance is computed from it.
 
 ## Effect sizes
 
@@ -249,6 +249,8 @@ kable(
 
 ## Fisher transformation
 
+The variance of a correlation coefficient depends on the coefficient itself, which makes two coefficients hard to weigh against each other. Fisher's transformation turns each r into a quantity written z whose variance depends on the sample size alone and is exact. @tbl-fisher gives both, together with the p value each article publishes and the one that its own coefficient and sample size imply, so that a published p which does not follow from them is visible.
+
 ```{r}
 #| label: tbl-fisher
 #| tbl-cap: "Reported coefficients with their z transformation and exact variance."
@@ -258,6 +260,8 @@ kable(
                p_published = p, p_implied = signif(p_implied, 2))]
 )
 ```
+
+The two p values do not always agree, and where they differ the published one is the smaller. The widest case is Marchi et al. [-@marchi2016], whose coefficient pools the five tilt angles of seven subjects, so that its p value agrees with about thirty five observations rather than seven independent ones. The coefficient of Valenza et al. [-@valenza2018] likewise pools two conditions, which is why its row does not meet the resting criterion. In Sayegh et al. [-@sayegh2017] the gap cannot be reconciled from what the extraction records, which may be a one sided or a rank test. The extraction keeps both figures and rests on neither, and no p value from this table enters any computation.
 
 ## Counting independent units
 
