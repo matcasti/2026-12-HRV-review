@@ -296,3 +296,10 @@ Verificación final sobre los archivos construidos: `make check` sin fallos (119
 - "DFA" aparecía una sola vez en el texto, sin decir nunca qué es. Ahora se escribe entero y con una explicación de una línea: cómo crece la fluctuación con la longitud del tramo examinado. La sigla ya no aparece.
 - Barrido de siglas y de términos técnicos: todas las demás se explican donde aparecen por primera vez. Las mayúsculas que parecían códigos sueltos del texto son llaves de búsqueda dentro del código, no palabras impresas.
 - Archivo de declaraciones comprobado contra el manuscrito: financiamiento sección 15, conflictos 16, agradecimientos 17 y uso de IA 18, igual que dice.
+
+## Ronda cuádruple S-T (24 dic 2026)
+
+- Taylor 1998 comprobado fila por fila contra sus tablas 2, 3 y 4: las nueve filas extraídas, con sus errores estándar, coinciden exactamente, y cada control de solución salina es el de la sesión del fármaco que le corresponde.
+- El suplemento llevaba el título del artículo con un punto y mayúscula, y el paquete lo lleva con dos puntos. Ahora los dos dicen lo mismo, que es lo que verá el revisor.
+- Reconstrucción desde cero (make clean y make all): 49 segundos, todo se regenera, como dice el README. Ninguna referencia cruzada rota en los dos documentos: 49 a secciones, 17 a figuras, 3 a tablas.
+- Leídas enteras la sección formal, la agenda y las limitaciones, y comprobada la estructura del suplemento contra lo que el artículo promete: cuatro partes, las cuatro donde dice. Sin cambios.

@@ -1,6 +1,6 @@
 ---
 title: "Supplementary material"
-subtitle: "Sympathetic influence does not live in the variance. A specification error in resting heart rate variability"
+subtitle: "Sympathetic influence does not live in the variance: a specification error in resting heart rate variability"
 author:
   - name: Matías Castillo-Aguilar
     orcid: 0000-0001-7291-247X
