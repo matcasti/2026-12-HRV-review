@@ -443,3 +443,8 @@ Verificación final sobre los archivos construidos: `make check` sin fallos (119
 - Error corregido: el texto decía que Jokkel bloqueó a dieciséis hombres sanos. Son ocho hombres y ocho mujeres de veinte a veinticuatro años. La ficha decía diez hombres, peor todavía. Importa porque el artículo sostiene en las limitaciones que los sexos nunca se han comparado dentro de una misma muestra.
 - Esa limitación se afina ahora: la muestra de Jokkel está repartida por mitades y aun así no publica ningún análisis por sexo, que es justamente la forma del vacío.
 - Comprobadas también sus cifras: 1458 ± 960 a 86 ± 122 ms², con error estándar como dice el artículo, y el 94 % que él mismo declara.
+
+## Ronda cuádruple AS (24 dic 2026)
+
+- Elstad 2011 comprobado: diez voluntarios sanos, cinco mujeres, y las medianas 21 (9 a 42) y 0 (0 a 0) están tal cual. Su intervalo es de Wilcoxon al 96 %, no al 95, y ahora se dice.
+- Martelli 2014 comprobado contra su resumen: la LF no se correlaciona ni con la actividad nerviosa cardíaca ni con la sensibilidad barorrefleja, y el período cardíaco la supera. El matiz de que esa correlación aparece al juntar los dos grupos ya estaba declarado como límite.
