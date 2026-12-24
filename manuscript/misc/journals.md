@@ -486,3 +486,9 @@ Sin cambios. Cotejo de tamaños muestrales de toda la extracción contra los PDF
 - Figuras 1, 2 y 5 revisadas como imagen a tamaño completo. La 2 ya rotula los dos subgrupos de Craft como n = 11 y n = 9, así que la corrección de la ronda AV llegó hasta la figura. La etiqueta extrema "/1601" se lee bien y no se encima con nada.
 - Tablas del .docx: las dos tablas reales salen con encabezado y todas sus columnas, y las referencias cruzadas resuelven.
 - Cambio: el pie de la figura de prevalencia no decía que 2026 está incompleto. Quien solo mire la figura podía leer la caída de 91 a 78 como un descenso real. Ahora el pie dice que el último punto de cada serie es la parte de 2026 que PubMed tenía indexada el día de la búsqueda y que solo puede subir. El texto ya lo decía desde la ronda AP; faltaba en la figura, que viaja sola.
+
+### Ronda AZ
+
+- Carta de presentación, portada y archivo de declaraciones leídos enteros: correctos, y la declaración de uso de IA nombra la herramienta como pide la revista.
+- Resumen leído en frío: las dos cifras que da siguen siendo las de los datos y el alcance ("en participantes sanos") es el correcto.
+- Cambio en el repositorio: el guardián que compara las cifras escritas en la prosa con la extracción saltaba cualquier par con un número menor que diez, así que dejaba sin vigilar cuatro pares reales, entre ellos el de Craft (0,584 a 0,131) y el de Fontolliet (1441,0 a 0,9). Ahora solo se saltan las bandas escritas en hercios y los pares de años; la tolerancia sigue el tamaño de la cifra, y los pocos pares legítimos sin fila propia están nombrados con su fuente. Probado al revés: alterando una cifra, el guardián falla.

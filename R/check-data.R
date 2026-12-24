@@ -157,21 +157,29 @@ check(abstract_words <= 250,
 
 ## Pre and post figures written out in the prose, rather than reached through
 ## inline R, are checked against the extraction, so that a correction to a row
-## cannot leave a stale number in the text. Years and ratios below ten are
-## skipped, and the one pair that is right but has no extraction row of its own
-## is named here with its source.
-prose_pairs_without_a_row <- c("from 160 to 127")  # Beckers Table 2, mean RR under alpha blockade
+## cannot leave a stale number in the text. A band written as a frequency range
+## and a pair of years are not measurements and are skipped. Every other pair is
+## checked, however small its figures, and the few that are right but have no
+## extraction row of their own are named here with their sources. The tolerance
+## follows the size of the figure, so that a value below one is held to three
+## decimals rather than to half a unit.
+prose_pairs_without_a_row <- c(
+  "from 160 to 127",    # Beckers Table 2, mean RR under alpha blockade
+  "from 1.1 to 8.4",    # Billman 2013, LF/HF under parasympathectomy plus beta blockade
+  "from 0.9 to 2.9",    # Schiffers Table 1, the LF/HF ratio, which is not an extracted band
+  "from 0.71 to 0.78")  # a range of MIBG coefficients, not a pre to post pair
 prose_pairs <- unlist(regmatches(
   source_lines,
-  gregexpr("from ([0-9][0-9,]*[.]?[0-9]*) to ([0-9][0-9,]*[.]?[0-9]*)", source_lines)))
+  gregexpr("from ([0-9][0-9,]*[.]?[0-9]*) to ([0-9][0-9,]*[.]?[0-9]*)( Hz)?", source_lines)))
+prose_pairs <- grep(" Hz$", prose_pairs, value = TRUE, invert = TRUE)
 for (pair in setdiff(prose_pairs, prose_pairs_without_a_row)) {
   figures <- as.numeric(gsub(",", "", regmatches(
     pair, gregexpr("[0-9][0-9,]*[.]?[0-9]*", pair))[[1]]))
   if (length(figures) != 2) next
-  if (any(figures < 10)) next
   if (all(figures >= 1900 & figures <= 2100 & figures == round(figures))) next
-  check(any(abs(blockade$mean_pre - figures[1]) < 0.5 &
-              abs(blockade$mean_post - figures[2]) < 0.5),
+  tolerance <- pmax(0.0005, 0.005 * figures)
+  check(any(abs(blockade$mean_pre - figures[1]) < tolerance[1] &
+              abs(blockade$mean_post - figures[2]) < tolerance[2]),
         paste("manuscript:", pair, "matches no row of the blockade extraction"))
 }
 
