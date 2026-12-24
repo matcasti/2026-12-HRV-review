@@ -328,3 +328,9 @@ Verificación final sobre los archivos construidos: `make check` sin fallos (119
 - Pomeranz 1985 comprobado en su PDF: su Tabla 1 es de cambio porcentual con error estándar y el texto solo da las áreas basales, así que no hay media post que extraer. La ficha del estudio lo dice ahora con esa precisión.
 - Revisadas todas las secciones de los dos documentos en busca de alguna sin una sola línea de texto: solo quedaba el entorno de cómputo, que ahora dice de dónde salen las versiones.
 - Las tablas del Word son texto editable, sin líneas verticales; las cinco imágenes son las figuras.
+
+## Ronda cuádruple Y (24 dic 2026)
+
+- Craft y Schwartz 1995 comprobado fila por fila en su PDF: las doce filas coinciden exactamente, incluidas las dos de atropina que dan el piso del rango muscarínico del resumen.
+- Dos hallazgos ahí. El artículo dice que tres sujetos mayores quedaron fuera de los análisis de variabilidad, así que el n de la fila de atropina en los mayores es el del subgrupo y no el de esa medición; queda anotado en la fila. Y de la Tabla 3 faltaban las dos filas de potencia total con respiración guiada, que ahora están: 121 filas en vez de 119, los mismos 22 artículos y 21 unidades independientes.
+- Las tres cifras del resumen (77,6, 99,9 y 193,5) ya tenían su comprobación automática, porque el resumen vive en la cabecera y no admite código; la probé rompiendo una a propósito y salta.
