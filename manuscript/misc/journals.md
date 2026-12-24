@@ -397,3 +397,9 @@ Verificación final sobre los archivos construidos: `make check` sin fallos (119
 
 - El texto principal decía que las dos cifras de la tesis se dejaban al lado de las publicadas "porque se midieron a distintas tasas de estimulación", algo que no se puede sostener sin la tesis. Ahora dice que no se consiguió y que el argumento usa la cifra publicada.
 - Las advertencias de trazabilidad del texto y las del suplemento vuelven a coincidir.
+
+## Ronda cuádruple AK (24 dic 2026)
+
+- Taylor 1998 comprobado: 7.335 y 21.526 en supino con atenolol, sin asterisco, y 18.927 a 37.928 en la banda respiratoria, con asterisco. Tal como lo cuenta el texto.
+- Akbari 2014 comprobado: las dos filas y los ocho sujetos coinciden, y son medianas.
+- Seis artículos publican medianas. Cuatro ya se declaraban como tales; Akbari y Fazeli no. Ahora el texto lo dice de los seis.
