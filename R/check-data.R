@@ -183,6 +183,27 @@ for (pair in setdiff(prose_pairs, prose_pairs_without_a_row)) {
         paste("manuscript:", pair, "matches no row of the blockade extraction"))
 }
 
+## A mean written out with its dispersion is held to the same rule: it has to be
+## one of the pre or post values of a row of the extraction, so that correcting a
+## row cannot leave a stale pair in the prose. The three that are right and have
+## no row of their own are named here with their sources.
+prose_dispersions_without_a_row <- c(
+  "1,015 \u00b1 62",   # Bernardi Table 2, mean RR interval, which is not an extracted outcome
+  "1,007 \u00b1 47",   # Bernardi Table 2, the same measure after the night
+  "3.769 \u00b1 2.32") # Craft Table 3, LF after propranolol alone, read but not extracted
+prose_dispersions <- unlist(regmatches(
+  source_lines,
+  gregexpr("[0-9][0-9,]*[.]?[0-9]* \u00b1 [0-9][0-9,]*[.]?[0-9]*", source_lines)))
+for (pair in setdiff(unique(prose_dispersions), prose_dispersions_without_a_row)) {
+  figures <- as.numeric(gsub(",", "", strsplit(pair, " \u00b1 ")[[1]]))
+  if (length(figures) != 2 || anyNA(figures)) next
+  near <- function(x, y) abs(x - y) < pmax(0.0005, 0.005 * abs(y))
+  check(any((near(blockade$mean_pre, figures[1]) & near(blockade$disp_pre, figures[2])) |
+              (near(blockade$mean_post, figures[1]) & near(blockade$disp_post, figures[2])),
+            na.rm = TRUE),
+        paste("manuscript:", pair, "matches no row of the blockade extraction"))
+}
+
 keyword_block <- source_lines[seq(grep("^keywords:$", source_lines) + 1, length(source_lines))]
 keyword_n <- sum(cumprod(grepl("^  - ", keyword_block)))
 check(keyword_n == 6, paste("keywords:", keyword_n, "against the six the journal asks for"))

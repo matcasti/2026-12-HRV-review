@@ -492,3 +492,8 @@ Sin cambios. Cotejo de tamaños muestrales de toda la extracción contra los PDF
 - Carta de presentación, portada y archivo de declaraciones leídos enteros: correctos, y la declaración de uso de IA nombra la herramienta como pide la revista.
 - Resumen leído en frío: las dos cifras que da siguen siendo las de los datos y el alcance ("en participantes sanos") es el correcto.
 - Cambio en el repositorio: el guardián que compara las cifras escritas en la prosa con la extracción saltaba cualquier par con un número menor que diez, así que dejaba sin vigilar cuatro pares reales, entre ellos el de Craft (0,584 a 0,131) y el de Fontolliet (1441,0 a 0,9). Ahora solo se saltan las bandas escritas en hercios y los pares de años; la tolerancia sigue el tamaño de la cifra, y los pocos pares legítimos sin fila propia están nombrados con su fuente. Probado al revés: alterando una cifra, el guardián falla.
+
+### Ronda BA
+
+- Revisadas las cuatro comprobaciones en busca de más saltos silenciosos como el de la ronda AZ: los que quedan (años, columnas de identificador, bandas en hercios) están justificados. El suplementario no escribe cifras de antes y después, así que no le falta guardián.
+- Cambio: las medias escritas en la prosa con su dispersión, veintitrés en total, no estaban vigiladas. Ahora cada una tiene que ser un valor de antes o de después de una fila de la extracción; veinte lo son, y las tres que no (dos intervalos RR de Bernardi y la LF de Craft tras propranolol solo, leída pero no extraída) quedan nombradas con su fuente. Probado al revés. El README se ajustó para decir exactamente lo que hacen los dos guardianes.
