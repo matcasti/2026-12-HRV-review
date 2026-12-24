@@ -352,3 +352,8 @@ Verificación final sobre los archivos construidos: `make check` sin fallos (119
 - Revisadas las afirmaciones con cifras que se apoyan en estudios leídos solo por su resumen. Son dos, y las dos se sostienen: Hopf 1995 (diez sujetos, bloqueo sensitivo de C6 a T6, potencia sin cambios en decúbito, razón LF/HF menor en la mesa basculante) y Notarius 1999 (34 sanos y 35 con insuficiencia cardíaca). Las fichas de ambos ahora dicen qué trae el resumen, incluida la dirección inversa en Notarius, que es lo que usa el argumento.
 - Jokkel 1995 comprobado en su PDF: 1458 +/- 960 a 86 +/- 122 ms2, error estándar, 16 sujetos, y el propio artículo habla de una reducción del 94 %.
 - La sección de prevalencia y los destacados, sin nada que cambiar.
+
+## Ronda cuádruple AC (24 dic 2026)
+
+- Baumert 2009 comprobado en su PDF: los catorce coeficientes de su Tabla 3 y sus p coinciden uno a uno con la extracción, y son de Spearman.
+- Hallazgo: el propio artículo da -0,37 y 0,34 en su resumen y en la discusión donde su tabla da -0,38 y 0,37. La extracción sigue la tabla, que es lo correcto, pero esa regla no estaba escrita en ningún sitio. Ahora los métodos la dicen y la ficha de Baumert deja constancia del caso.

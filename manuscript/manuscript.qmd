@@ -179,7 +179,7 @@ Network restrictions left out of reach the Europe PMC, NCBI E-utilities and Sema
 
 ## Extraction
 
-One hard rule was applied without exception, which is that no number was ever read off a figure, measured from one or deduced from one. A study whose values exist only in figures was recorded, together with the location of the datum, in the supplementary table of the studies this synthesis could not use. Where an article reported means without stating a percentage change, the percentage is computed in code and marked as our own calculation. That distinction matters, because the suppression figure close to 99 % that circulates in the secondary literature is not stated as such in any of the primary articles that support it.
+One hard rule was applied without exception, which is that no number was ever read off a figure, measured from one or deduced from one. A study whose values exist only in figures was recorded, together with the location of the datum, in the supplementary table of the studies this synthesis could not use. Where an article reported means without stating a percentage change, the percentage is computed in code and marked as our own calculation. Where an article's own text and its table give different figures for the same quantity, the table was taken and the difference recorded in the bibliography entry. That distinction matters, because the suppression figure close to 99 % that circulates in the secondary literature is not stated as such in any of the primary articles that support it.
 
 ## Quantitative synthesis
 
