@@ -280,3 +280,8 @@ Verificación final sobre los archivos construidos: `make check` sin fallos (119
 - La columna del tipo de medida de referencia usaba dos nombres para lo mismo: "cardiac NE spillover" y "cardiac noradrenaline spillover", y además "norepinephrine" en una fila. Las tablas del suplemento imprimen esa columna, así que el lector veía dos nombres de una misma cosa. Ahora todas dicen noradrenaline, como el texto.
 - Comprobado contra los datos: los tres estudios de spillover que nombra la sección 8 son esos tres, y los recuentos de riesgo de sesgo (22 estudios, 2 con respiración guiada, ambos del mismo laboratorio, 6 con orden aleatorizado) salen todos calculados.
 - README, archivo de citación y la dirección del repositorio en el artículo: los recuentos de scripts, chequeos y figuras cuadran, y la dirección es la que responde hoy.
+
+## Ronda cuádruple P (24 dic 2026)
+
+- Barrido de todas las columnas de las cuatro tablas en busca de una misma cosa escrita de dos maneras. Apareció una: la dosis de atropina iba como "mg/kg iv" en tres filas y "mg/kg IV" en las demás, y el suplemento imprime esa columna.
+- El chequeo de datos ahora detecta solo eso: dos valores que difieren apenas en mayúsculas o puntuación, y "norepinephrine" o "NE" donde el texto dice noradrenaline. Probado forzando los dos errores.

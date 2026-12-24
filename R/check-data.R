@@ -46,6 +46,33 @@ check(all(correlations$meets_rest_criterion %in% c("TRUE", "FALSE", "UNCLEAR")),
 check(all(kinetics$verification_status %in% c("primary", "secondary")),
       "kinetics: verification_status outside the vocabulary")
 
+## The open columns have no closed vocabulary, because a new study brings a
+## measure nobody listed. What can still be checked is that one thing is not
+## written two ways: two values that differ only in case or punctuation, and
+## the American spelling of noradrenaline, which the prose does not use
+for (table in list(blockade = blockade, correlations = correlations,
+                   kinetics = kinetics, unretrieved = unretrieved)) {
+  for (column in names(table)) {
+    values <- unique(table[[column]])
+    values <- values[!is.na(values) & nzchar(values)]
+    if (!is.character(values) || length(values) < 2) next
+    collapsed <- gsub("[^a-z0-9]", "", tolower(values))
+    if (anyDuplicated(collapsed)) {
+      twice <- values[collapsed %in% collapsed[duplicated(collapsed)]]
+      problems <- c(problems, paste("one value written two ways:",
+                                    paste(twice, collapse = " / ")))
+    }
+    ## Row identifiers are keys rather than prose, so the spelling rule
+    ## does not reach them
+    if (endsWith(column, "_id")) next
+    american <- grepl("norepinephrine|\\bNE\\b", values, ignore.case = TRUE)
+    if (any(american)) {
+      problems <- c(problems, paste("noradrenaline spelled the American way:",
+                                    paste(values[american], collapse = ", ")))
+    }
+  }
+}
+
 ## A median does not come with an SD around a mean, and the other way round
 check(all(blockade[center == "median", disp_type] %in% c("SE_median", "IQR")),
       "blockade: a median row declaring SD or SEM")
