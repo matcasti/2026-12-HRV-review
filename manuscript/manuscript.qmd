@@ -45,7 +45,21 @@ source(here::here("R", "_figures.R"))
 blockade <- load_blockade()
 effects  <- read_output("blockade_effects")
 corr_eff <- read_output("correlation_effects")
+corr     <- read_data("correlations_extraction")
 counts   <- read_data("prevalence_counts")
+
+## Independent units of the correlation stream under the resting criterion. A
+## study that states a null without publishing a coefficient is one of them,
+## which is why the count is taken from the extraction and not from the effects
+rest_units <- function(class, with_r = NULL) {
+  rows <- corr[reference_class == class & meets_rest_criterion == TRUE]
+  if (!is.null(with_r)) rows <- rows[r_reported == with_r]
+  uniqueN(rows$study)
+}
+n_symp_rest      <- rest_units("sympathetic_direct")
+n_symp_rest_r    <- rest_units("sympathetic_direct", with_r = TRUE)
+n_symp_rest_null <- n_symp_rest - n_symp_rest_r
+n_baro_rest      <- rest_units("baroreflex")
 ## The stored queries carry the quotation marks of the PubMed field syntax,
 ## doubled by the csv escape, so they are collapsed back to the literal query.
 counts[, query := gsub('""', '"', query, fixed = TRUE)]
@@ -325,7 +339,7 @@ That result explains why the correlation between the two measures is unstable wi
 
 The way the current microneurography literature handles HRV is itself evidence about the state of the question. Bigalke and colleagues [-@bigalke2026] recorded resting muscle sympathetic nerve activity and the electrocardiogram in 130 adults, which is an order of magnitude more than any study in @fig-correlations, and used HRV not as a sympathetic measure but as an estimate of cardiac vagal activity moderating the relation between trait anxiety and sympathetic traffic. Where the two measures are now acquired together in quantity, the index is read as vagal and the nerve recording supplies the sympathetic term. The discipline that could most easily have validated the sympathetic reading has instead stopped asking it to, and its methodological reviews treat the direct techniques and the derived indices as answering different questions [@li2022].
 
-With the resting criterion applied strictly, seven independent studies remain in the sympathetic group, of which three publish a coefficient and four state a null without publishing one, and three remain in the baroreflex group, so there is no pooled estimate here either. The reason is not the count, which the December retrieval round raised past the prespecified threshold of five in the sympathetic group. It is the deeper one, and it is the one that motivates this review. The reference measures are not interchangeable. Peroneal microneurography measures discharge rate in a muscle bed, MIBG imaging and positron emission tomography measure innervation density, and spillover measures transmitter release. Pooling them into a common coefficient assumes they are the same construct, which is exactly what this work questions.
+With the resting criterion applied strictly, `r n_symp_rest` independent studies remain in the sympathetic group, of which `r n_symp_rest_r` publish a coefficient and `r n_symp_rest_null` state a null without publishing one, and `r n_baro_rest` remain in the baroreflex group, so there is no pooled estimate here either. The reason is not the count, which the December retrieval round raised past the prespecified threshold of five in the sympathetic group. It is the deeper one, and it is the one that motivates this review. The reference measures are not interchangeable. Peroneal microneurography measures discharge rate in a muscle bed, MIBG imaging and positron emission tomography measure innervation density, and spillover measures transmitter release. Pooling them into a common coefficient assumes they are the same construct, which is exactly what this work questions.
 
 ## Two corrections to figures in circulation
 
