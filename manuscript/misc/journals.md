@@ -430,3 +430,9 @@ Verificación final sobre los archivos construidos: `make check` sin fallos (119
 
 - Kienzle 1992 comprobado entero: las ocho filas coinciden con su Tabla II, y los tamaños son los correctos, dieciséis con microneurografía de veintitrés pacientes. Cierto también que no se relaciona con fracción de eyección ni clase funcional.
 - Añadido al recuento de prevalencia que las cifras de 2026 son las indexadas el día de la búsqueda, así que ese año está incompleto por los dos lados de la fracción. Un revisor lo habría pedido.
+
+## Ronda cuádruple AQ (24 dic 2026)
+
+- Craft 1995 comprobado hasta el detalle: 0,584 a 0,131 en el grupo mayor y 4,523 a 0,094 en el joven, con respiración guiada, y la Tabla 3 confirma que el bloqueo doble borra la diferencia por edad.
+- Pomeranz 1985 leído otra vez en imagen. Las cinco cifras del texto están bien, pero el +47 % del propranolol en decúbito no lleva marca de significación en la tabla y los propios autores lo llaman inconsistente. Ahora se dice, porque apoyarse en esa cifra sin decirlo era un flanco abierto.
+- Además quedaba en la ficha de Pomeranz una frase de la afirmación que se retiró en la ronda Z, la del supuesto desacuerdo entre su texto y su tabla. Borrada y sustituida por lo que sí se comprobó.
