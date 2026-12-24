@@ -413,3 +413,8 @@ Verificación final sobre los archivos construidos: `make check` sin fallos (119
 
 - Kingwell 1994 comprobado: los dieciséis sujetos sanos de 18 a 75 años y la ausencia de relación en unidades absolutas y normalizadas están tal cual, sin coeficiente publicado.
 - Hallazgo útil: en ese mismo párrafo las dos medidas directas sí se correlacionan entre sí, 0,57. Eso responde de antemano a quien diga que el patrón de referencia es demasiado ruidoso. Añadido al texto y a la ficha.
+
+## Ronda cuádruple AN (24 dic 2026)
+
+- DeBeck 2010 comprobado en su PDF, y aquí había un error de bulto. El texto decía que, bajo los tres estímulos, la LF normalizada bajaba con respiración espontánea y no se movía con respiración pautada. Eso solo vale para el presor frío. Con ejercicio la LF normalizada sube en las dos condiciones, que es justo el caso a favor de la lectura simpática, y con hipoxia sube solo con respiración pautada.
+- Corregido: el texto da ahora los tres estímulos por separado y las dos mitades de la conclusión de sus autores, la favorable incluida. La ficha también.
