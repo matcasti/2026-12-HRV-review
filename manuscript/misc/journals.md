@@ -480,3 +480,9 @@ Sin cambios. Cotejo de tamaños muestrales de toda la extracción contra los PDF
 - Abreviaturas: todas se definen en su primer uso.
 - Extracción de Baumert et al. (2009) cotejada con la Tabla 3: los catorce coeficientes coinciden y n = 27 (ocho sanos, doce con depresión, siete con trastorno de pánico). La nota bibliográfica ya registraba que el resumen y la discusión dan -0,37 y 0,34 donde la tabla da -0,38 y 0,37, y que se tomó la tabla.
 - Cambio: el párrafo decía que ninguno de los catorce coeficientes alcanza significación y daba los dos valores simbólicos con su p, pero callaba cómo leen eso los autores. Ahora dice que ellos los leen como una correlación moderada entre la complejidad del ritmo y el derrame de noradrenalina, y que su conclusión separa los dos tipos de medida. La distinción favorece al artículo y era suya, no nuestra.
+
+### Ronda AY
+
+- Figuras 1, 2 y 5 revisadas como imagen a tamaño completo. La 2 ya rotula los dos subgrupos de Craft como n = 11 y n = 9, así que la corrección de la ronda AV llegó hasta la figura. La etiqueta extrema "/1601" se lee bien y no se encima con nada.
+- Tablas del .docx: las dos tablas reales salen con encabezado y todas sus columnas, y las referencias cruzadas resuelven.
+- Cambio: el pie de la figura de prevalencia no decía que 2026 está incompleto. Quien solo mire la figura podía leer la caída de 91 a 78 como un descenso real. Ahora el pie dice que el último punto de cada serie es la parte de 2026 que PubMed tenía indexada el día de la búsqueda y que solo puede subir. El texto ya lo decía desde la ronda AP; faltaba en la figura, que viaja sola.

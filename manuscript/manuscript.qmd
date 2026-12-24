@@ -514,7 +514,7 @@ The query that does cover all seven years gives a nuance that has to be declared
 
 ```{r}
 #| label: fig-prevalence
-#| fig-cap: "The label retreats and the inference does not. Annual PubMed records for each query, title and abstract fields, run on 7 December 2026. The two series were counted over different windows, which is why one spans 2020 to 2026 and the other 2024 to 2026; they are raw search results rather than screened records, so each is a floor and not a prevalence."
+#| fig-cap: "The label retreats and the inference does not. Annual PubMed records for each query, title and abstract fields, run on 7 December 2026. The two series were counted over different windows, which is why one spans 2020 to 2026 and the other 2024 to 2026; they are raw search results rather than screened records, so each is a floor and not a prevalence. The last point of each series is the part of 2026 that PubMed had indexed on the day of the search, so that year is incomplete and its counts can only rise."
 #| fig-width: 5.6
 #| fig-height: 3.0
 plot_prevalence(counts)
