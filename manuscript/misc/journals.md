@@ -408,3 +408,8 @@ Verificación final sobre los archivos construidos: `make check` sin fallos (119
 
 - Fazeli 2019 comprobado: las dos filas, los diez niños, las 11,8 semanas y los dos valores de p coinciden.
 - Hallazgo: el artículo publica además su propio cambio relativo, 24,17 % y 13,00 %, que no es lo mismo que el cambio entre medianas que calcula la revisión, 19,7 % y 4,6 %. El texto ahora da las dos cifras y dice en qué se diferencian.
+
+## Ronda cuádruple AM (24 dic 2026)
+
+- Kingwell 1994 comprobado: los dieciséis sujetos sanos de 18 a 75 años y la ausencia de relación en unidades absolutas y normalizadas están tal cual, sin coeficiente publicado.
+- Hallazgo útil: en ese mismo párrafo las dos medidas directas sí se correlacionan entre sí, 0,57. Eso responde de antemano a quien diga que el patrón de referencia es demasiado ruidoso. Añadido al texto y a la ficha.
