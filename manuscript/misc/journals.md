@@ -285,3 +285,8 @@ Verificación final sobre los archivos construidos: `make check` sin fallos (119
 
 - Barrido de todas las columnas de las cuatro tablas en busca de una misma cosa escrita de dos maneras. Apareció una: la dosis de atropina iba como "mg/kg iv" en tres filas y "mg/kg IV" en las demás, y el suplemento imprime esa columna.
 - El chequeo de datos ahora detecta solo eso: dos valores que difieren apenas en mayúsculas o puntuación, y "norepinephrine" o "NE" donde el texto dice noradrenaline. Probado forzando los dos errores.
+
+## Ronda cuádruple Q (24 dic 2026)
+
+- Las figuras del paquete van numeradas por el orden en que el texto las llama, y los nombres de archivo conservan el orden en que se dibujaron, así que la correspondencia vivía solo en un comentario. Ahora el chequeo compara esa correspondencia con el orden real del manuscrito y falla si alguien mueve una sección; probado intercambiando dos.
+- Comprobado para la revista: las cinco figuras van en PDF vectorial y en PNG a 320 puntos por pulgada, sobre el mínimo de 300 que pide Elsevier, y con los nombres Figure_1 a Figure_5.

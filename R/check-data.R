@@ -162,6 +162,22 @@ check(grepl(paste0("same ", drop, " %"), caption, fixed = TRUE),
 check(mu[2] == mu[3],
       "fig-argument: the two conditions no longer share one mean interval")
 
+## The submitted artwork is numbered by the order in which the text calls each
+## figure, while the file names keep the order they were drafted in, so the
+## mapping in R/3-submission.R is checked against the text rather than trusted
+submission_lines <- readLines(here::here("R", "3-submission.R"),
+                              encoding = "UTF-8", warn = FALSE)
+start <- grep("^artwork <- c\\($", submission_lines)
+stop  <- start - 1 + grep("^\\)$", submission_lines[start:length(submission_lines)])[1]
+artwork <- eval(parse(text = paste(submission_lines[start:stop], collapse = "\n")))
+called <- sub(".*label: fig-", "",
+              grep("label: fig-", source_lines, value = TRUE))
+drafted <- sub("^fig[0-9]+-", "", artwork)
+check(length(called) == length(artwork) && all(called == drafted),
+      paste("the submitted figures are not in the order the text calls them:",
+            paste(drafted, collapse = ", "), "against",
+            paste(called, collapse = ", ")))
+
 # Citations ---------------------------------------------------------------
 
 ## Every citation in the text has an entry, and every entry is cited. Quarto
