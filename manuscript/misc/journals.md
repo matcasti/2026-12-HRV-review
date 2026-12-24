@@ -268,3 +268,9 @@ Verificación final sobre los archivos construidos: `make check` sin fallos (119
 - Destacados y portada comprobados contra las normas de la revista: cinco destacados, el más largo de 82 caracteres, seis palabras clave, tipo de artículo declarado.
 - La tabla 12 del suplemento decía "percent_of_DC". "DC" es jerga de ingeniería; la unidad pasa a leerse como porcentaje de la ganancia a 0 Hz, igual que en la figura.
 - Cifras de la sección 11 comprobadas una a una contra los datos de cinética: esquina simpática 0,01 a 0,02 Hz, retardo de 1,7 a 3 s, fase de unos 600 grados por Hz, respuesta despreciable sobre 0,15 Hz.
+
+## Ronda cuádruple N (24 dic 2026)
+
+- El resumen cerraba los resultados con "la práctica no está en retroceso", sin decir cuál. Ahora dice que lo que no retrocede es ese uso de los índices. Quedó en 249 palabras, bajo el tope de 250.
+- El 11 % del pie de la figura 1 era un número escrito a mano contra una constante del código. Ahora el chequeo de datos lo compara con la simulación y avisa si alguien mueve la constante; probado forzando el error.
+- Sección 2 y fechas de búsqueda leídas de nuevo: la búsqueda del 7 de diciembre aparece igual en las tres partes donde se declara, y el argumento no se contradice con el modelo de la sección 4.

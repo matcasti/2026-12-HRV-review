@@ -118,6 +118,23 @@ for (figure in c(fmt1(min(musc_lfhf)), fmt1(max(musc_lfhf)), fmt1(max(beta_lf)))
         paste("abstract: the figure", figure, "no longer matches the data"))
 }
 
+## The caption of the argument figure states the fall in the mean RR interval
+## that both simulated conditions share. The conditions are a constant of the
+## figure code, so the caption is checked against it rather than trusted
+figure_lines <- readLines(here::here("R", "_figures.R"), encoding = "UTF-8",
+                          warn = FALSE)
+start <- grep("^ARGUMENT_CONDITIONS <- list\\($", figure_lines)
+stop  <- start - 1 + grep("^\\)$", figure_lines[start:length(figure_lines)])[1]
+conditions <- eval(parse(text = paste(figure_lines[start:stop], collapse = "\n")))
+mu <- vapply(conditions, `[[`, numeric(1), "mu")
+drop <- fmt0(100 * (mu[1] - mu[2]) / mu[1])
+caption <- source_lines[grep("label: fig-argument", source_lines) + 1]
+check(grepl(paste0("same ", drop, " %"), caption, fixed = TRUE),
+      paste("fig-argument: the caption no longer states the", drop,
+            "% fall in the mean interval that the simulation produces"))
+check(mu[2] == mu[3],
+      "fig-argument: the two conditions no longer share one mean interval")
+
 # Citations ---------------------------------------------------------------
 
 ## Every citation in the text has an entry, and every entry is cited. Quarto
