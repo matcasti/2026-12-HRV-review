@@ -362,3 +362,9 @@ Verificación final sobre los archivos construidos: `make check` sin fallos (119
 
 - Cysarz 2015 comprobado en su PDF: las seis filas coinciden, incluida la convención de anotar el rango intercuartílico como ancho, y el artículo no dice en qué postura midió, así que la extracción hace bien en dejarlo sin indicar.
 - Lector de fuera del área: SD1 y SD2 aparecían sin explicar. Ahora se dice qué miden. El apartado "Self priority" pasa a llamarse "Priority of our own earlier work", que es lo que dice.
+
+## Ronda cuádruple AE (24 dic 2026)
+
+- Beckers 2006 comprobado en su PDF: las doce filas y los tres tamaños de muestra coinciden, y la dispersión es desviación estándar como dice la extracción.
+- Warren 1997 leído como imagen: su tabla publica dos bandas de alta frecuencia, 0,1 a 1,0 Hz y 0,15 a 1,0 Hz, y la extracción tomaba la ancha, que se mete en el rango de baja frecuencia. Ahora usa la convencional, de 0,15 a 1,0 Hz, y deja constancia de la otra. El dato que no encaja baja de 33,5 % a 35,9 %, misma dirección.
+- Los propios autores llaman inesperada esa caída y la atribuyen a la hipotensión del esmolol. El manuscrito ya lo dice.
