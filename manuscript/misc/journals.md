@@ -290,3 +290,9 @@ Verificación final sobre los archivos construidos: `make check` sin fallos (119
 
 - Las figuras del paquete van numeradas por el orden en que el texto las llama, y los nombres de archivo conservan el orden en que se dibujaron, así que la correspondencia vivía solo en un comentario. Ahora el chequeo compara esa correspondencia con el orden real del manuscrito y falla si alguien mueve una sección; probado intercambiando dos.
 - Comprobado para la revista: las cinco figuras van en PDF vectorial y en PNG a 320 puntos por pulgada, sobre el mínimo de 300 que pide Elsevier, y con los nombres Figure_1 a Figure_5.
+
+## Ronda cuádruple R (24 dic 2026)
+
+- "DFA" aparecía una sola vez en el texto, sin decir nunca qué es. Ahora se escribe entero y con una explicación de una línea: cómo crece la fluctuación con la longitud del tramo examinado. La sigla ya no aparece.
+- Barrido de siglas y de términos técnicos: todas las demás se explican donde aparecen por primera vez. Las mayúsculas que parecían códigos sueltos del texto son llaves de búsqueda dentro del código, no palabras impresas.
+- Archivo de declaraciones comprobado contra el manuscrito: financiamiento sección 15, conflictos 16, agradecimientos 17 y uso de IA 18, igual que dice.
