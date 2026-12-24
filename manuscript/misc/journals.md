@@ -392,3 +392,8 @@ Verificación final sobre los archivos construidos: `make check` sin fallos (119
 - Berger 1989 comprobado en su PDF, que es la cita de la que más depende el artículo: la frecuencia de corte simpática entre 0,01 y 0,02 Hz, el retardo de 1,7 s, la pendiente de fase de 600 grados por hercio y la magnitud despreciable más allá de 0,15 Hz están tal cual.
 - Su texto también dice que la respuesta vagal no tiene retardo, así que esa fila deja de apoyarse en una tesis de 1987 y pasa a apoyarse en el artículo leído.
 - Dos cifras simpáticas que venían atribuidas a esa tesis, que no se consiguió, quedan marcadas como secundarias y el suplemento lo advierte.
+
+## Ronda cuádruple AJ (24 dic 2026)
+
+- El texto principal decía que las dos cifras de la tesis se dejaban al lado de las publicadas "porque se midieron a distintas tasas de estimulación", algo que no se puede sostener sin la tesis. Ahora dice que no se consiguió y que el argumento usa la cifra publicada.
+- Las advertencias de trazabilidad del texto y las del suplemento vuelven a coincidir.
