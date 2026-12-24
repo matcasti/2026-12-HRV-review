@@ -176,3 +176,13 @@ Lenguaje y verificación final.
 - Comprobado y sin cambios: ningún guion largo, ninguna palabra repetida, ninguna comilla tipográfica, sin frases vetadas en lo que va a nombre tuyo, "beta adrenergic", "low frequency", "high frequency", "RR interval" y "pre-ejection period" uniformes en los tres archivos. Los seis superíndices Unicode del suplemento se quedan: en typst se ven igual que ms^2^ y el documento es coherente consigo mismo.
 
 Verificación final sobre los archivos construidos: `make check` sin fallos (119 filas de bloqueo, 21 estudios; 59 correlaciones, 14 estudios, 12 conglomerados; 129 referencias, todas citadas; sin datos personales); resumen de 249 palabras; 17 secciones numeradas y Referencias sin numerar, con los agradecimientos justo antes; cinco puntos destacados, el más largo de 82 caracteres; seis palabras clave; siete tablas en el Word, ninguna de datos; las figuras llamadas en el orden del mapeo Figure_1 a Figure_5; 17 archivos en el paquete.
+
+## Ronda cuádruple final (24 dic 2026)
+
+- Suplemento: la tabla de la fracción del campo salía vacía, porque la consulta guardada conserva las comillas dobladas del escape csv y el denominador nunca coincidía. Consultas devueltas a su forma literal y denominador elegido por lo que dice la consulta.
+- Sección 9: la fracción del campo se calcula de los mismos conteos, 4,1 % en 2024 a 3,1 % en 2026, en lugar de una cifra escrita a mano.
+- Sección 6: la modulación vagal opera en la banda en cuestión; la frase anterior le ponía un techo por debajo de su propia frecuencia de corte. La señal simpática que sobrevive al filtro se da en un solo umbral, 0,04 Hz, con las dos ganancias calculadas.
+- Ambos documentos: ganancia vagal a 0,5 Hz como fracción de la ganancia a frecuencia cero, en lugar de corriente continua.
+- Secciones 4, 5, 6, 12 y 17 y el suplemento: se dice lo que vale ahora, sin referencias a versiones anteriores del texto.
+- Suplemento: low frequency desarrollado en su primer uso, cada trasplantado comparado contra su propia línea de base, y la segunda ronda de recuperación fechada.
+- Sección 16: los intereses en competencia y los agradecimientos sin pronombre.
