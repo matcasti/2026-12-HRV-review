@@ -255,3 +255,9 @@ Verificación final sobre los archivos construidos: `make check` sin fallos (119
   - Bolea 2014: el nombre del congreso, en minúscula.
 - El verificador ya no compara el primer autor cuando el autor es institucional, porque no tiene apellido que comparar y Crossref lo escribe de otra forma.
 - Comprobado y sin cambios: ningún DOI repetido, ningún año imposible, y los dos títulos idénticos (Jose 1970 y Opthof 2000) son dos trabajos distintos en la misma revista.
+
+## Ronda cuádruple L (24 dic 2026)
+
+- Kingwell 1994 y DeBeck 2010 comprobados en sus PDF: ninguno publica coeficiente (Kingwell lo deja en una figura, DeBeck solo hace ANOVA), así que las filas sin r están bien y la tabla 11 las recoge.
+- Kienzle 1992 comprobado valor por valor contra su tabla II, incluidos los signos y las p. De paso: ese artículo transforma la potencia a logaritmo antes de la regresión, y eso ya se dice en la razón 4 del suplemento.
+- Discusión y sección 9 leídas enteras, sin cambios. La página 13 del suplemento revisada en imagen: las tablas entran y el código se muestra a propósito, como dice su primer párrafo.
