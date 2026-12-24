@@ -357,3 +357,8 @@ Verificación final sobre los archivos construidos: `make check` sin fallos (119
 
 - Baumert 2009 comprobado en su PDF: los catorce coeficientes de su Tabla 3 y sus p coinciden uno a uno con la extracción, y son de Spearman.
 - Hallazgo: el propio artículo da -0,37 y 0,34 en su resumen y en la discusión donde su tabla da -0,38 y 0,37. La extracción sigue la tabla, que es lo correcto, pero esa regla no estaba escrita en ningún sitio. Ahora los métodos la dicen y la ficha de Baumert deja constancia del caso.
+
+## Ronda cuádruple AD (24 dic 2026)
+
+- Cysarz 2015 comprobado en su PDF: las seis filas coinciden, incluida la convención de anotar el rango intercuartílico como ancho, y el artículo no dice en qué postura midió, así que la extracción hace bien en dejarlo sin indicar.
+- Lector de fuera del área: SD1 y SD2 aparecían sin explicar. Ahora se dice qué miden. El apartado "Self priority" pasa a llamarse "Priority of our own earlier work", que es lo que dice.

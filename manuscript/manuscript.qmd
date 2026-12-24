@@ -496,7 +496,7 @@ A recent experiment puts that prediction to the test without meaning to. Miyabar
 
 The same species marks the limit of extrapolation in the opposite direction, and it is worth drawing the boundary precisely. In the rat, propranolol reduces LF power instead of raising it, so the asymmetry that decides the question in humans does not appear there, for the reasons of band homology set out in @sec-blockade. What generalises and what does not are two different claims. The proposition advanced here, that at rest sympathetic influence lives in the first moment of the series and not in the second, is a claim about the structure of the model and ought to hold in any species. The concrete direction of change of each band under each drug depends on where that band falls relative to respiration and to basal tone in the species at hand, and does not generalise. The argument should not be asked to carry more reach than it has.
 
-Two clarifications are needed so as not to overclaim. The algebraic redundancy within this class has already been demonstrated, with $SD1^2 + SD2^2 = 2\,SDNN^2$ and $RMSSD \approx \sqrt{2}\,SD1$ [@vanroon2025; @ciccone2017], so grouping the indices is not the contribution here. Attributing their shared deficit to a property of the generative model, rather than to redundancy between formulas, is. And location invariance is exact in SDNN, RMSSD and the spectral indices, and only approximate in sample entropy and in the Poincaré indices when they are computed without centring.
+Two clarifications are needed so as not to overclaim. The algebraic redundancy within this class has already been demonstrated, with $SD1^2 + SD2^2 = 2\,SDNN^2$ and $RMSSD \approx \sqrt{2}\,SD1$ [@vanroon2025; @ciccone2017], so grouping the indices is not the contribution here. Attributing their shared deficit to a property of the generative model, rather than to redundancy between formulas, is. And location invariance is exact in SDNN, RMSSD and the spectral indices, and only approximate in sample entropy and in the Poincaré indices, SD1 and SD2, which summarise the width and the length of the cloud obtained by plotting each interval against the next, when they are computed without centring.
 
 More importantly, invariance to $\mu$ in the algebraic sense does not imply statistical independence of $\mu$, because the variance of the RR interval depends on the level of rate for biophysical reasons unrelated to autonomic tone. That dependence is the subject of the next section, and far from weakening the argument it completes it.
 
@@ -563,7 +563,7 @@ The verdict itself was already written in a recent review. Maki, Goodyke, Rasmus
 
 Detrended fluctuation analysis, which measures how the size of the fluctuation grows with the length of the stretch of recording examined, has been criticised as an autonomic measure since 2011 [@lombardi2011], and the criticism comes from one of the historical defenders of spectral analysis.
 
-## Self priority
+## Priority of our own earlier work
 
 The non separability of the two branches from RR data under simple linear dynamics is already stated in a preprint of our own from November 2026 [@state2026]. To claim in this review that nobody has formulated it would be false even counting only our own earlier work. This review therefore cites it and presents itself as the formalisation and the empirical grounding of a result already announced.
 
