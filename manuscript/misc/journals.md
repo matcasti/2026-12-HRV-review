@@ -459,3 +459,13 @@ Verificación final sobre los archivos construidos: `make check` sin fallos (119
 - Ronda del repositorio. Clonado limpio en otra carpeta y reconstruido entero desde cero: las comprobaciones pasan, los tres CSV de resultados salen idénticos byte a byte y el texto del documento de Word también. El paquete queda completo.
 - El README decía que ninguna cifra del artículo está escrita a mano. No era del todo cierto: unas pocas parejas de antes y después sí lo están, porque la frase necesita la cantidad y no su cambio. Ahora lo dice, y dice también que una comprobación las contrasta con la tabla.
 - Comprobado de paso que lo demás del README cuadra: tres guiones numerados y cuatro comprobaciones en R, y tres subgrupos llegan al umbral de cinco estudios.
+
+### Ronda AV
+
+Revisión cuádruple sobre el manuscrito, el suplementario y el repositorio.
+
+- Figuras 3 y 4 revisadas como imagen: legibles, bien rotuladas y con una paleta azul/naranja segura para daltonismo. Sin cambios.
+- Sección del modelo generativo leída con ojos ajenos al área: la ecuación está glosada en palabras llanas. Sin cambios.
+- Barrido tipográfico de los dos .qmd (palabras repetidas, espacio antes de puntuación, espacios dobles): nada en la prosa.
+- Las dos cifras del resumen contrastadas con los datos: el bloqueo beta llega a +193,5 % y el muscarínico suprime entre 77,6 % y 99,9 %. Las dieciséis filas muscarínicas humanas son todas reducciones, así que ni el resumen ni la frase del texto que habla de "reducciones" excluyen nada.
+- Error encontrado en la extracción: el subgrupo mayor de Craft et al. (1995) que recibió atropina sola es de nueve personas, no de diez. El pie de la tabla de bloqueo único dice "n = 11 and 9 for young and old". Corregido en `data/blockade_extraction.csv`, con una nota que dice de dónde sale ese n, porque el artículo no da un tamaño propio para el espectro. Cambia la varianza de esa fila y el n que aparece en la tabla de extracción del suplementario; los porcentajes no se mueven.
