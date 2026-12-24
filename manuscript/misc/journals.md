@@ -346,3 +346,9 @@ Verificación final sobre los archivos construidos: `make check` sin fallos (119
 - Añadidas tres comprobaciones automáticas para los límites de la revista, que no se ven en el archivo final: palabras del resumen, cinco destacados de 85 caracteres como mucho y seis palabras clave. Las probé rompiendo cada una.
 - Kienzle 1992 vuelto a comprobar leyendo su Tabla II como imagen: las ocho correlaciones y sus p coinciden, y el pie confirma la transformación logarítmica. Lo mismo con el pasaje de atropina de Craft 1995, que es el piso del rango del resumen.
 - Reconstrucción desde cero en 52 segundos, paquete completo, y la sección de prevalencia leída entera sin nada que cambiar.
+
+## Ronda cuádruple AB (24 dic 2026)
+
+- Revisadas las afirmaciones con cifras que se apoyan en estudios leídos solo por su resumen. Son dos, y las dos se sostienen: Hopf 1995 (diez sujetos, bloqueo sensitivo de C6 a T6, potencia sin cambios en decúbito, razón LF/HF menor en la mesa basculante) y Notarius 1999 (34 sanos y 35 con insuficiencia cardíaca). Las fichas de ambos ahora dicen qué trae el resumen, incluida la dirección inversa en Notarius, que es lo que usa el argumento.
+- Jokkel 1995 comprobado en su PDF: 1458 +/- 960 a 86 +/- 122 ms2, error estándar, 16 sujetos, y el propio artículo habla de una reducción del 94 %.
+- La sección de prevalencia y los destacados, sin nada que cambiar.
