@@ -22,8 +22,8 @@ worded the way Elsevier words it. The file the tool produces is still uploaded
 separately, and the two have to say the same thing.
 
 The intellectual interest is a different thing from a financial one, and the
-manuscript already carries it in its own declaration, directly before the
-references: the conclusion of the review points toward the class of models its
+manuscript already carries it in its own declaration, at the close of the
+limitations: the conclusion of the review points toward the class of models its
 corresponding author develops, and that alignment is a risk of confirmation
 bias. Leave that paragraph in the manuscript whatever the tool returns.
 

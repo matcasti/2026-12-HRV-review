@@ -34,7 +34,7 @@ execute:
   message: false
 ---
 
-This document holds the material withdrawn from the main text, in the order in which the article invokes it. Section 1 covers the autonomic blockade evidence, section 2 the correlational evidence, section 3 the search protocol, the kinetic parameters and the prevalence audit, and section 4 what was read of every work cited. All searches were run on 7 December 2026. The code is deliberately on view, because the decision not to aggregate is a result rather than an omission.
+This document holds the material withdrawn from the main text, in the order in which the article invokes it. Section 1 covers the autonomic blockade evidence, section 2 the correlational evidence, section 3 the search protocol, the kinetic parameters and the prevalence audit, and section 4 what was read of every work cited. The prespecified queries were run on 7 December 2026, and the main text dates what was added after them. The code is deliberately on view, because the decision not to aggregate is a result rather than an omission.
 
 ```{r}
 #| label: setup
@@ -73,8 +73,9 @@ n_symp_clusters  <- corr_eff[reference_class == "sympathetic_direct", data.table
 bibliography <- read_bibliography()
 
 ## Every extracted row is joined to its bibliography entry through the DOI, so
-## each line of the tables below carries the citation of the work it was read
-## in. R/check-references.R verifies that the join leaves nothing unmatched.
+## each line of the extraction tables below carries the citation of the work it
+## was read in. R/check-data.R verifies that the join leaves nothing unmatched.
+## Most prevalence examples are not cited, so that table prints the DOI itself.
 ## Typst breaks a line only where the text gives it room, so a value such as
 ## conscious_restrained runs into the next column instead of wrapping. Every
 ## table below is printed through this wrapper, which spaces the underscores
@@ -114,7 +115,7 @@ extraction <- function(rows) {
 kable(extraction(effects[stratum == "pharmacological"]))
 ```
 
-Three studies in the main text are recorded on a scale of their own, and the code handles each according to the scale stored in its row. Cacioppo et al. [-@cacioppo1994] tabulates power as the natural logarithm of the variance rather than in ms², so on that scale the effect size is a difference of means and not a ratio, its variance is exact, and there is no delta method to correct, the delta method being the approximation that carries the dispersion of the two means over to the ratio between them. Its figures were read from the text layer of the PDF and are flagged as not yet checked against the typeset table. Castiglioni et al. [-@castiglioni2011] and Cysarz et al. [-@cysarz2015] publish medians, so a ratio of medians is kept as description and no variance is computed from it.
+Some studies are recorded on a scale or with a centre of their own, and the code handles each according to what is stored in its row. Cacioppo et al. [-@cacioppo1994] tabulates power as the natural logarithm of the variance rather than in ms², so on that scale the effect size is a difference of means and not a ratio, its variance is exact, and there is no delta method to correct, the delta method being the approximation that carries the dispersion of the two means over to the ratio between them. Its figures were read from the text layer of the PDF and are flagged as not yet checked against the typeset table. Six studies, among them Castiglioni et al. [-@castiglioni2011] and Cysarz et al. [-@cysarz2015], publish medians, so a ratio of medians is kept as description and no variance is computed from it.
 
 ## Effect sizes
 
@@ -154,7 +155,7 @@ What it rests on is the quantity that would be pooled. The outcomes are not the 
 
 The count is made by intervention **and by species**. Beckers et al. [-@beckers2006] tabulates means with standard deviations in the rat and is counted on its own. Counting the species together would be an error of a different order from the threshold itself, because averaging one rodent experiment with eight human ones estimates the effect of blocking the vagus in neither species, and in the low frequency (LF) band the two populations do not even move in the same direction under beta blockade. The main text therefore restricts the ranges it quotes to the human rows and describes the animal stratum separately.
 
-The count is made only over the rows with a published mean. Castiglioni et al. [-@castiglioni2011], Cysarz et al. [-@cysarz2015], Clemson et al. [-@clemson2022] and Elstad et al. [-@elstad2011] publish medians, with the standard error of the median or with percentiles. Their ratios remain in @tbl-effects as description, with the centre recorded as a median and the delta method flagged as unreliable, and they do not count toward the threshold, because a median yields no variance to the model.
+The count is made only over the rows with a published mean. Castiglioni et al. [-@castiglioni2011], Cysarz et al. [-@cysarz2015], Clemson et al. [-@clemson2022], Schiffers et al. [-@schiffers2010], Akbari et al. [-@akbari2014] and Fazeli et al. [-@fazeli2019] publish medians, with the standard error of the median or with percentiles. Their ratios remain in @tbl-effects as description, with the centre recorded as a median and the delta method flagged as unreliable, and they do not count toward the threshold, because a median yields no variance to the model. Elstad et al. [-@elstad2011] publish medians as well, but every value after blockade rounds to zero, so no ratio exists and the study has no row.
 
 ```{r}
 #| label: k-check
@@ -246,9 +247,10 @@ The five domains were chosen because they can reverse the conclusion and not bec
 ```{r}
 #| label: tbl-correlations
 #| tbl-cap: "Reported correlations between HRV indices and reference measures. The cluster column marks rows that are not independent of each other."
+#| tbl-colwidths: [11, 4, 18, 11, 16, 7, 8, 8, 8, 9]
 kable(
   corr_eff[, .(Study = study_label(study, doi), n, population, reference_class, hrv_index,
-               r, p, meets_rest_criterion, cluster_id)]
+               r, p, meets_rest_criterion, cluster_id, source = source_location)]
 )
 ```
 
@@ -391,8 +393,9 @@ kable(frac)
 ```{r}
 #| label: tbl-prevalence-examples
 #| tbl-cap: "Verified articles whose digital object identifier was checked on the article page."
+#| tbl-colwidths: [12, 5, 16, 11, 13, 17, 26]
 kable(examples[, .(Study = study_label(study, doi), year, journal, field,
-                          index, recording_condition)])
+                          index, recording_condition, doi)])
 ```
 
 ## Studies the synthesis could not use

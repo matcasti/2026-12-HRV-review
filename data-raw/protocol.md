@@ -46,6 +46,14 @@ Prespecified: a random-effects model only if **five independent studies** are re
 
 ## Protocol deviations
 
+- **2026-12-18 and 2026-12-22. The corpus was widened after the prespecified
+  queries.** Streams 1 and 2 were searched again on 18 December, and the table
+  of included studies of Maki et al. 2023 was read for candidates; on
+  22 December the bibliography was widened by targeted searches. The criteria
+  above decided what was extracted, but no fixed query produced those
+  additions. The log records each one with its date and route, and the methods
+  section of the article says so.
+
 - **2026-12-23. No pooled estimate, although the threshold was reached.** The
   rule above made a random-effects model conditional on five independent
   studies per subgroup, and three subgroups reach it: muscarinic blockade in

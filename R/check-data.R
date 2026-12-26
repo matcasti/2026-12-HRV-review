@@ -282,6 +282,15 @@ cited_in_tables <- unlist(lapply(
 ))
 citations <- union(citations, cited_in_tables[!is.na(cited_in_tables)])
 
+## Every extracted row must find its article in the bibliography, or the
+## supplement would print it with no citation. The prevalence examples are not
+## held to this: most are not cited, and their table prints the DOI instead
+for (name in c("blockade_extraction", "correlations_extraction")) {
+  orphan <- setdiff(tolower(read_data(name)$doi), tolower(bibliography$doi))
+  check(length(orphan) == 0,
+        paste0(name, ": DOI with no bibliography entry: ", paste(orphan, collapse = ", ")))
+}
+
 broken <- setdiff(citations, bibliography$key)
 check(length(broken) == 0,
       paste("citations with no entry:", paste(broken, collapse = ", ")))
@@ -312,6 +321,18 @@ check(length(stated_refs) == 1 && stated_refs == nrow(bibliography),
       sprintf("the submission README says %s references and the bibliography has %d",
               paste(stated_refs, collapse = ", "), nrow(bibliography)))
 
+## The same README repeats that count, and the count of identifiers, in its list
+## of what the journal requires
+readme_text <- paste(submission_readme, collapse = " ")
+stated_number <- function(pattern) {
+  as.integer(gsub("[^0-9]", "", regmatches(readme_text, regexpr(pattern, readme_text))))
+}
+check(identical(stated_number("confirms [0-9]+ entries"), nrow(bibliography)),
+      "the submission README states a number of entries that is not the bibliography's")
+check(identical(stated_number("the [0-9]+ that carry a DOI"),
+                sum(!is.na(bibliography$doi))),
+      "the submission README states a number of DOIs that is not the bibliography's")
+
 # Report ------------------------------------------------------------------
 
 # The date of the prevalence search ------------------------------------------
@@ -330,6 +351,9 @@ search_date <- paste(as.integer(format(consulted, "%d")),
                      months_en[as.integer(format(consulted, "%m"))],
                      format(consulted, "%Y"))
 retrieval_date <- "23 December 2026"
+## The two dates on which the corpus was widened after the prespecified queries,
+## as data-raw/search-log.md records them
+widening_dates <- c("18 December 2026", "22 December 2026")
 for (document in c("manuscript.qmd", "supplement.qmd")) {
   text  <- paste(readLines(here::here("manuscript", document),
                            encoding = "UTF-8", warn = FALSE), collapse = " ")
@@ -340,10 +364,10 @@ for (document in c("manuscript.qmd", "supplement.qmd")) {
   check(search_date %in% dates,
         paste0(document, ": the date of the search, ", search_date,
                ", is not written anywhere in it"))
-  stale <- setdiff(dates, c(search_date, retrieval_date))
+  stale <- setdiff(dates, c(search_date, retrieval_date, widening_dates))
   check(length(stale) == 0L,
         paste0(document, ": ", paste(stale, collapse = ", "),
-               " is written out and is neither the search nor the retrieval attempt"))
+               " is written out and is not a date of the search log"))
 }
 
 if (length(problems)) {

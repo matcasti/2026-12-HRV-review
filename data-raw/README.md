@@ -8,6 +8,6 @@ This directory holds no data. There is no raw export to keep, because the rawest
 | `queries-novelty.txt` | The fifty one literal queries of that novelty check, verbatim |
 | `search-log.md` | What was run, on which date and what it returned, including the audits of the bibliography and the decisions each one forced |
 
-The protocol was written before the searches of 7 December 2026 and has not been edited since, so a reader can see what was prespecified and what came later. Everything decided afterwards is in the log, with its date.
+The protocol was written before the searches of 7 December 2026, and nothing in its criteria has been edited since, so a reader can see what was prespecified and what came later. The one thing added to it afterwards is its closing section of dated deviations. Everything else decided afterwards is in the log, with its date.
 
 Two limits of the search are recorded in both documents and repeated in the article, because they bound every count in it. Several databases were unreachable, so the prevalence figures come from a single source with no triangulation. And no figure was ever read off a graph, so a study that published its values only in a plot is in `data/unretrieved_studies.csv` rather than in the dataset.

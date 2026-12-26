@@ -16,7 +16,7 @@ straight in. Peer review is single anonymised, with at least two reviewers.
 
 Article type: **Review Article**. The journal sets no word limit for that type
 and asks only that the review be in depth and comprehensive. The body runs to
-about 21,500 words with 130 references.
+about 21,700 words with 130 references.
 
 ## What goes up, and where each piece comes from
 
@@ -64,8 +64,8 @@ description, so they travel with it.
 - Tables as editable text, captioned, with no vertical rules or shading: the
   code writes the tables into the document, they are not pasted as images.
 - Every reference cited in the text and the other way round, with DOIs:
-  `make check` confirms 129 entries, all cited, and `make check-references`
-  resolves against Crossref the 127 that carry a DOI. The two that do not are
+  `make check` confirms 130 entries, all cited, and `make check-references`
+  resolves against Crossref the 128 that carry a DOI. The two that do not are
   an unindexed journal article and one the publisher never registered, and both
   say so in their bibliography entry. The journal applies its own reference style at proof stage,
   so the Vancouver style the document carries does not have to change.

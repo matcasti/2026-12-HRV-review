@@ -628,3 +628,36 @@ dicho en la predicción, en la sección de identificación y en su tabla.
 **Dos descuidos.** El corte simpático es de fuente primaria y solo el vagal es
 secundario, como ya decían la sección de cinética y las limitaciones. Y "the
 next section" apuntaba a una sección anterior; ahora es una referencia cruzada.
+
+### Última revisión de consistencia y auditabilidad (26 dic 2026)
+
+Se rehízo todo desde una copia limpia del repositorio y se leyó de corrido el
+manuscrito, el suplemento y los archivos del paquete contra las tablas. Ninguna
+cifra de resultados cambia.
+
+**Fechas de búsqueda.** El manuscrito decía que todas las búsquedas fueron el 7
+de diciembre, pero `search-log.md`, que es público, registra una segunda
+búsqueda el 18 y una ampliación de la bibliografía el 22. Los métodos ahora lo
+dicen, con los estudios que entraron por esa vía, el protocolo lo registra
+como desviación y el chequeo de fechas admite esos dos días y ninguno más.
+
+**Descuidos del texto.** Eran cuatro los estudios excluidos por su resumen, no
+tres. El retraso simpático se daba como 1,7 a 3 s aunque el suplemento dice que
+el argumento usa solo el valor primario, 1,7 s. Las correlaciones de -0,41 a
+-0,60 y los tres nulos de spillover valen en reposo, y ahora lo dicen. El texto
+alternativo de la figura 5 describía otra serie y decía que ninguna baja.
+
+**Suplemento.** La lista de estudios con medianas incluía uno sin fila (Elstad)
+y omitía tres que sí la tienen (Schiffers, Akbari, Fazeli). La tabla de
+correlaciones muestra ahora de dónde se leyó cada fila, y la de ejemplos de
+prevalencia, su DOI.
+
+**Paquete.** El README repetía 129 entradas y 127 DOI más abajo; son 130 y 128.
+`declarations.md` ubicaba mal la declaración de interés intelectual, y la carta
+decía que cada fila lleva página o tabla cuando algunas llevan sección.
+
+**Chequeos nuevos.** Los dos recuentos del README contra la bibliografía, y que
+el DOI de cada fila extraída tenga entrada.
+
+**Sin comprobar aquí.** `make check-references` necesita Crossref, que este
+entorno no alcanza.

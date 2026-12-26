@@ -49,8 +49,8 @@ to carry if the sympathetic term is the point of the study, which is why I am
 offering it to this readership rather than to a cardiology journal.
 
 The article reports no new data. Every number comes from a published source,
-every extracted row carries its page or table of origin and the DOI of the
-article it came from, and no value was read off a figure. The extraction tables,
+every extracted row names the table or the section it was read from and the DOI
+of the article it came from, and no value was read off a figure. The extraction tables,
 the analysis code and the figures are public, so a reader can rebuild each
 number. The manuscript is not under consideration anywhere else, and no part of
 it has been published before except for the preprint cited in the text, which is

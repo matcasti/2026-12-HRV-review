@@ -745,6 +745,8 @@ What each one yielded:
 - Pomeranz 1985: publishes percentage change with the standard error of the mean
   and no post blockade means, so it cannot be extracted. Its Table 1 and its
   prose disagree on the standing atropine fall, 79 % against 72 %. Prose only.
+  *Corrected on 24 December 2026:* they do not disagree. The table was read again
+  on the page image, not its text layer, and gives 72 %, as the prose does.
 - Berger 1989: the sympathetic corner frequency of 0.01 to 0.02 Hz, the 1.7 s
   delay, the phase slope near 600 degrees per Hz and the 0.15 Hz limit are on
   page H147 and are now primary in the kinetics table. The vagal corner is given
