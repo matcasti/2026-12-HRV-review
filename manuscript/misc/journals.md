@@ -609,3 +609,22 @@ bibliografía, con su control negativo, para que no vuelva a quedarse atrás.
 Los comandos del README existen todos como objetivos del Makefile y
 `make submission` depende del suplemento y de las figuras, así que el paquete
 no puede quedar a medias.
+
+### Cruce con STATE y SPARK (26 dic 2026)
+
+Cuatro correcciones, ninguna cambia una cifra ni la tesis.
+
+**Cita de STATE.** El texto lo citaba como prueba general de no separabilidad.
+Su resultado vale con tasas iguales y sin acoplamiento; con tasas distintas o
+con acoplamiento la reconstrucción es posible en principio si el modelo y los
+pesos se conocen de antemano. El texto ahora dice las dos cosas y por qué no
+chocan con la proposición.
+
+**Transitorio.** El texto daba a entender que el curso temporal basta para
+separar las ramas. Un cambio sostenido se ve igual venga de la rama que venga,
+así que las constantes de tiempo tienen que venir de fuera del registro. Queda
+dicho en la predicción, en la sección de identificación y en su tabla.
+
+**Dos descuidos.** El corte simpático es de fuente primaria y solo el vagal es
+secundario, como ya decían la sección de cinética y las limitaciones. Y "the
+next section" apuntaba a una sección anterior; ahora es una referencia cruzada.

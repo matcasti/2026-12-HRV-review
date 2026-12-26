@@ -482,7 +482,7 @@ Three predictions distinguish the two readings empirically, and all three can be
 
 ## The scope of what is claimed here
 
-The proposition is stated rather than proved. A formal proof requires fixing the observation model, the asymptotic regime and an operational definition of the noise floor of the process, and the conclusion depends critically on the sympathetic corner frequency. The primary source confirms that the corner lies well below the vagal one, which is the separation the argument needs, but the numerical intervals remain read from a secondary source, as @sec-kinetics sets out.
+The proposition is stated rather than proved. A formal proof requires fixing the observation model, the asymptotic regime and an operational definition of the noise floor of the process, and the conclusion depends critically on the sympathetic corner frequency. The primary source gives that corner directly and confirms that it lies well below the vagal one, which is the separation the argument needs, while the interval quoted for the vagal corner remains read from a secondary source, as @sec-kinetics sets out.
 
 ## Generalisation to the whole class, not the band {#sec-generalisation}
 
@@ -511,7 +511,7 @@ The same species marks the limit of extrapolation in the opposite direction, and
 
 Two clarifications are needed so as not to overclaim. The algebraic redundancy within this class has already been demonstrated, with $SD1^2 + SD2^2 = 2\,SDNN^2$ and $RMSSD \approx \sqrt{2}\,SD1$ [@vanroon2025; @ciccone2017], so grouping the indices is not the contribution here. Attributing their shared deficit to a property of the generative model, rather than to redundancy between formulas, is. And location invariance is exact in SDNN, RMSSD and the spectral indices, and only approximate in sample entropy and in the Poincaré indices, SD1 and SD2, which summarise the width and the length of the cloud obtained by plotting each interval against the next, when they are computed without centring.
 
-More importantly, invariance to $\mu$ in the algebraic sense does not imply statistical independence of $\mu$, because the variance of the RR interval depends on the level of rate for biophysical reasons unrelated to autonomic tone. That dependence is the subject of the next section, and far from weakening the argument it completes it.
+More importantly, invariance to $\mu$ in the algebraic sense does not imply statistical independence of $\mu$, because the variance of the RR interval depends on the level of rate for biophysical reasons unrelated to autonomic tone. That dependence is the subject of @sec-variance-level, and far from weakening the argument it completes it.
 
 # How current the practice still is, 2020 to 2026 {#sec-prevalence}
 
@@ -579,7 +579,7 @@ Detrended fluctuation analysis, which measures how the size of the fluctuation g
 
 ## Priority of our own earlier work
 
-The non separability of the two branches from RR data under simple linear dynamics is already stated in a preprint of our own from November 2026 [@state2026]. To claim in this review that nobody has formulated it would be false even counting only our own earlier work. This review therefore cites it and presents itself as the formalisation and the empirical grounding of a result already announced.
+The non separability of the two branches from RR data is already stated in a preprint of our own from November 2026 [@state2026], for linear dynamics in which both branches relax at the same rate and neither acts on the other. The same preprint shows that when the rates differ, or when one branch drives the other, both can in principle be reconstructed from the RR series, provided that the model and the weight with which each branch reaches the interval are known beforehand. The two results do not conflict. The reconstruction there assumes sympathetic fluctuations that reach the series without passing through an effector filter, whereas the proposition of @sec-formal concerns a resting recording in which that filter confines them, and the prior knowledge it needs is an external constraint of the kind this review asks for. To claim in this review that nobody has formulated it would be false even counting only our own earlier work. This review therefore cites it and presents itself as the formalisation and the empirical grounding of a result already announced.
 
 ## The school that still reads the band as sympathetic
 
@@ -613,20 +613,20 @@ And where the sympathetic term is the point of the study, the design has to carr
 
 ## The prediction that makes the argument falsifiable
 
-Kawada, Saku and Miyamoto [@kawada2021] show that in closed loop, and from spontaneous variability alone, the estimator of baroreflex gain does not reflect the property sought, and that an exogenous perturbation is needed to identify it. It is the same structural result in a neighbouring and better studied system. From it follows the testable prediction that the sympathetic parameter is not recoverable from a stationary resting recording and is recoverable from the transient response to a perturbation with a known onset and offset.
+Kawada, Saku and Miyamoto [@kawada2021] show that in closed loop, and from spontaneous variability alone, the estimator of baroreflex gain does not reflect the property sought, and that an exogenous perturbation is needed to identify it. It is the same structural result in a neighbouring and better studied system. From it follows the testable prediction that the sympathetic parameter is not recoverable from a stationary resting recording and becomes recoverable from the transient response to a perturbation with a known onset and offset, provided that the kinetics of the two branches are fixed from outside that recording.
 
 The cardiovascular system identification literature arrived at the same requirement by a different route and is worth citing here, because it shows the problem is one of design and not of sophistication. Closed loop identification of cardiovascular control was carried out with posture and autonomic blockade as the exogenous conditions [@mullen1997], and the methodological review of that programme is explicit that probing neural cardiovascular regulation takes multiple signals and an input that the investigator controls [@xiao2005]. The contemporary neurocardiology consensus, reviewing what the field can and cannot measure, reaches the same place from the clinical side [@ajijola2025]. What none of them did was turn the requirement on the resting HRV literature, which is the step this article takes.
 
 # What would allow the sympathetic contribution to be identified {#sec-agenda}
 
-The same kinetic asymmetry that destroys identifiability at stationary rest creates it in the transient. If the two branches differ by a decade in their time constant, then a perturbation with a known onset and offset separates them by their time course, with no need to separate them by spectral band. The critique does not end in a negative verdict but in a strategy of identification.
+The same kinetic asymmetry that destroys identifiability at stationary rest makes it possible in the transient. If the two branches differ by a decade in their time constant, then a perturbation with a known onset and offset sets a fast and a slow response apart by their time course, with no need to separate them by spectral band. The time course is not enough on its own. A change of level that is sustained for minutes looks the same in the RR series whichever branch produced it, so its division between the two follows from the time constants the model assumes, and those have to come from outside the recording, from blockade, from published transfer functions or from a concurrent sympathetic measure. The critique does not end in a negative verdict but in a strategy of identification.
 
 ## Three routes, with their external constraint
 
 | Route | External constraint | What it identifies | Principal gap |
 | --- | --- | --- | --- |
 | Pharmacological blockade with determination of intrinsic rate | Abolishes one branch and fixes $f_0$ under double blockade | Decomposition of the level into its sympathetic, vagal and intrinsic terms | One study alone contrasts age groups, and no sample compares the two sexes |
-| Non stationary rest, exercise and recovery protocol | Perturbation of known onset and offset, branches separable by time constant | Trajectory of the sympathetic input without blockade | No blockade study treats the transition as a non stationary process |
+| Non stationary rest, exercise and recovery protocol | Perturbation of known onset and offset, with the time constant of each branch fixed from outside the recording | Trajectory of the sympathetic input without blockade | No blockade study treats the transition as a non stationary process |
 | Joint modelling of the level with vagal tone and intrinsic rate | Priors informed by the blockade literature | Estimation with declared uncertainty | Available priors come from young, supine or seated samples |
 
 All three share one requirement that current practice omits, which is to report the mean RR interval alongside any index of variability, because it is the only statistic in routine use that is not blind to the parameter of interest.
